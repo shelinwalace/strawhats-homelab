@@ -1,0 +1,43 @@
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+log:
+  level: INFO
+entryPoints:
+  metrics:
+    address: ":8082"
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint: { to: websecure, scheme: https }
+  websecure:
+    address: ":443"
+    http:
+      tls:
+        certResolver: le
+        domains:
+          - main: "lab.devopscorp.co.uk"
+            sans: ["*.lab.devopscorp.co.uk"]
+certificatesResolvers:
+  le:
+    acme:
+      storage: /etc/traefik/acme.json
+      dnsChallenge:
+        provider: cloudflare
+        resolvers: ["1.1.1.1:53", "9.9.9.9:53"]
+providers:
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+accessLog:
+  filePath: /var/log/traefik/access.log
+  bufferingSize: 50
+metrics:
+  prometheus:
+    entryPoint: metrics
+    manualRouting: true
+    addRoutersLabels: true
+    addServicesLabels: true
+api:
+  dashboard: true

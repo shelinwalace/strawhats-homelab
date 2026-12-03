@@ -1,0 +1,43 @@
+http:
+  middlewares:
+    authelia:
+      forwardAuth:
+        address: "http://127.0.0.1:9091/api/authz/forward-auth"
+        trustForwardHeader: true
+        authResponseHeaders: ["Remote-User", "Remote-Groups", "Remote-Email", "Remote-Name"]
+    dash-auth:
+      basicAuth:
+        usersFile: /etc/traefik/dashboard.htpasswd
+    prom-only:
+      ipAllowList:
+        sourceRange: ["192.168.0.101/32", "127.0.0.1/32"]
+    lan-only:
+      ipAllowList:
+        sourceRange: ["192.168.0.0/24", "100.64.0.0/10", "127.0.0.1/32"]
+    secure-headers:
+      headers:
+        stsSeconds: 15552000
+        contentTypeNosniff: true
+        referrerPolicy: same-origin
+        customFrameOptionsValue: SAMEORIGIN
+  serversTransports:
+    selfsigned:
+      insecureSkipVerify: true   # backends with their own self-signed certificate
+  routers:
+    auth: { rule: "Host(`auth.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: authelia, middlewares: [lan-only, secure-headers] }
+    wikipush: { rule: "Host(`wikipush.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: wikipush, middlewares: [lan-only, authelia, secure-headers] }
+    dashboard: { rule: "Host(`traefik.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: api@internal, middlewares: [lan-only, authelia, secure-headers] }
+    metrics: { rule: "PathPrefix(`/metrics`)", entryPoints: [metrics], service: prometheus@internal, middlewares: [prom-only] }
+    proxmox: { rule: "Host(`proxmox.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: proxmox, middlewares: [lan-only, authelia, secure-headers] }
+    pbs:     { rule: "Host(`pbs.lab.devopscorp.co.uk`)",     entryPoints: [websecure], service: pbs,     middlewares: [lan-only, authelia, secure-headers] }
+    grafana: { rule: "Host(`grafana.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: grafana, middlewares: [lan-only, authelia, secure-headers] }
+    immich:  { rule: "Host(`immich.lab.devopscorp.co.uk`)",  entryPoints: [websecure], service: immich,  middlewares: [lan-only, authelia, secure-headers] }
+    wiki:    { rule: "Host(`wiki.lab.devopscorp.co.uk`)",    entryPoints: [websecure], service: wiki,    middlewares: [lan-only, authelia, secure-headers] }
+  services:
+    authelia: { loadBalancer: { servers: [{ url: "http://127.0.0.1:9091" }] } }
+    wikipush: { loadBalancer: { servers: [{ url: "https://192.168.0.104:8443" }], serversTransport: selfsigned } }
+    proxmox: { loadBalancer: { servers: [{ url: "https://192.168.0.100:8006" }], serversTransport: selfsigned, passHostHeader: false } }
+    pbs:     { loadBalancer: { servers: [{ url: "https://192.168.0.105:8007" }], serversTransport: selfsigned, passHostHeader: false } }
+    grafana: { loadBalancer: { servers: [{ url: "http://192.168.0.101:3000" }] } }
+    immich:  { loadBalancer: { servers: [{ url: "http://192.168.0.102:2283" }] } }
+    wiki:    { loadBalancer: { servers: [{ url: "https://192.168.0.103" }], serversTransport: selfsigned, passHostHeader: true } }

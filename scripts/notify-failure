@@ -1,0 +1,8 @@
+#!/bin/sh
+# Push "<unit> failed" plus the last log lines to ntfy (topic strawhats-alerts)
+unit="$1"
+curl -s -m 10 -o /dev/null -w '%{http_code}\n' \
+  -H "Authorization: Bearer $(cat /etc/ntfy-notify.token)" \
+  -H "Title: $unit failed on $(hostname)" -H "Priority: high" -H "Tags: warning" \
+  -d "$(journalctl -u "$unit" -n 5 --no-pager -o cat 2>/dev/null | tail -c 500)" \
+  http://192.168.0.101:8085/strawhats-alerts

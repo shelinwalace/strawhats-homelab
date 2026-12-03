@@ -1,0 +1,19 @@
+groups:
+  - name: authelia
+    rules:
+      - alert: AutheliaDown
+        expr: up{job="authelia"} == 0 or absent(up{job="authelia"})
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Authelia is down: every *.lab name fails"
+          description: "Prometheus can't scrape Authelia on LXC 106. Use the IP:port emergency logins; see the LXC 106 wiki page."
+      - alert: AutheliaManyFailedLogins
+        expr: ((sum(increase(authelia_authn{job="authelia",success="false"}[15m])) or vector(0)) + (sum(increase(authelia_authn_second_factor{job="authelia",success="false"}[15m])) or vector(0))) >= 10
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} failed Authelia logins in 15 minutes"
+          description: "Someone may be guessing passwords or 2FA codes. Check: pct exec 106 -- journalctl -u authelia --since -1h | grep Unsuccessful"

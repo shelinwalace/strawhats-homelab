@@ -1,0 +1,5 @@
+[Unit]
+Description=Push a failure notice for %i to ntfy
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/notify-failure %i

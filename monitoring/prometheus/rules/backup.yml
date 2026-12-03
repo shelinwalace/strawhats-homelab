@@ -1,0 +1,97 @@
+# STRAWHATS backup alert rules — /opt/monitoring/prometheus/rules/backup.yml (VM 100)
+# Data: strawhats-backup-export.py on the Proxmox host (textfile collector, every 5 min)
+groups:
+  - name: strawhats-backup
+    rules:
+      - alert: STRAWHATSBackupMetricsStale
+        expr: time() - strawhats_backup_exporter_timestamp_seconds{job="strawhats"} > 900
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Backup metrics are stale"
+          description: "backup.prom not updated for {{ $value | humanizeDuration }}. Check strawhats-backup-export.timer on the host."
+      - alert: STRAWHATSBackupMetricsMissing
+        expr: absent(strawhats_backup_exporter_timestamp_seconds{job="strawhats"})
+        for: 15m
+        labels: {severity: critical}
+        annotations:
+          summary: "Backup metrics missing"
+          description: "No strawhats_backup_* metrics. Check the exporter and Node Exporter textfile collector."
+      - alert: STRAWHATSBackupExporterDegraded
+        expr: strawhats_backup_exporter_success{job="strawhats"} == 0
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Backup exporter can't read a data source"
+          description: "journalctl -u strawhats-backup-export.service on the host shows which (PBS, storage status, tasks or systemd)."
+      - alert: STRAWHATSBackupTooOld
+        expr: time() - strawhats_backup_last_timestamp_seconds{job="strawhats"} > 26 * 3600
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "No recent backup for {{ $labels.name }}"
+          description: "Newest backup of {{ $labels.type }}/{{ $labels.id }} ({{ $labels.name }}) is {{ $value | humanizeDuration }} old."
+      - alert: STRAWHATSBackupVerifyFailed
+        expr: strawhats_backup_failed_verify_any{job="strawhats"} == 1
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Backup verification failed for {{ $labels.name }}"
+          description: "At least one kept snapshot of {{ $labels.type }}/{{ $labels.id }} failed PBS verification."
+      - alert: STRAWHATSBackupJobFailed
+        expr: strawhats_backup_job_last_success{job="strawhats"} < 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Last Proxmox backup job did not finish cleanly"
+          description: "Last vzdump task result value {{ $value }} (0.5 = warnings, 0 = failed). See Proxmox → Task History."
+      - alert: STRAWHATSHostConfigBackupFailed
+        expr: strawhats_backup_host_service_success{job="strawhats"} == 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Host configuration backup failed"
+          description: "journalctl -u strawhats-host-backup.service on the host."
+      - alert: STRAWHATSBackupDatastoreUnreachable
+        expr: strawhats_backup_datastore_active{job="strawhats"} == 0
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "Proxmox can't reach the PBS datastore"
+          description: "Storage pbs-ssd inactive. Check VM 105 (PBS) and its IP."
+      - alert: STRAWHATSBackupDatastoreFilling
+        expr: strawhats_backup_datastore_used_bytes{job="strawhats"} / strawhats_backup_datastore_total_bytes{job="strawhats"} > 0.8
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "PBS datastore above 80%"
+          description: "ssd-store is {{ $value | humanizePercentage }} full. Review retention or add capacity."
+      # ---- Off-site copy (b2-offsite -> Backblaze B2), added 29 Nov 2026 ----
+      - alert: STRAWHATSOffsiteListFailed
+        expr: strawhats_offsite_list_success{job="strawhats"} == 0
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Can't read the off-site backup datastore"
+          description: "The exporter couldn't list b2-offsite (PBS down, S3/Backblaze unreachable, or token permission). Check: journalctl -u strawhats-backup-export.service"
+      - alert: STRAWHATSOffsiteTooOld
+        expr: time() - strawhats_offsite_last_timestamp_seconds{job="strawhats"} > 32 * 3600
+        for: 15m
+        labels: {severity: critical}
+        annotations:
+          summary: "Off-site copy of {{ $labels.name }} is behind"
+          description: "Newest off-site snapshot of {{ $labels.type }}/{{ $labels.id }} is {{ $value | humanizeDuration }} old (sync runs 06:30). Check PBS -> b2-offsite -> Sync Jobs."
+      - alert: STRAWHATSOffsiteUnencrypted
+        expr: strawhats_offsite_unencrypted_snapshots{job="strawhats"} > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Unencrypted backup data in the off-site copy"
+          description: "{{ $value }} snapshot(s) in b2-offsite contain unencrypted archives. The sync job must have 'Encrypted only' enabled."
+      - alert: STRAWHATSOffsiteVerifyFailed
+        expr: strawhats_offsite_last_verify_state{job="strawhats"} == -1
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Off-site verification failed for {{ $labels.name }}"
+          description: "The newest off-site snapshot of {{ $labels.type }}/{{ $labels.id }} failed verification (weekly verify job, Sun 09:00)."

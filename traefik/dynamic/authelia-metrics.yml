@@ -1,0 +1,16 @@
+http:
+  routers:
+    authelia-metrics:
+      rule: "PathPrefix(`/authelia/metrics`)"
+      entryPoints: [metrics]
+      service: authelia-metrics
+      middlewares: [prom-only, authelia-metrics-path]
+  middlewares:
+    authelia-metrics-path:
+      replacePath:
+        path: /metrics
+  services:
+    authelia-metrics:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:9959"

@@ -1,0 +1,10 @@
+# Never commit these
+*.token
+*token*
+acme.json
+users.yml
+*.key
+*.pem
+.env
+*.bak*
+_raw/

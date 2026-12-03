@@ -1,0 +1,7 @@
+extends: relaxed
+ignore: |
+  authelia/configuration.yml
+rules:
+  line-length: disable
+  truthy:
+    check-keys: false

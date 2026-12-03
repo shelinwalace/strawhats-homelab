@@ -1,0 +1,113 @@
+theme: dark
+server:
+  address: 'tcp://127.0.0.1:9091/'
+log:
+  level: info
+totp:
+  issuer: 'STRAWHATS'
+authentication_backend:
+  password_reset:
+    disable: true
+  file:
+    path: /etc/authelia/users.yml
+access_control:
+  default_policy: deny
+  rules:
+    - domain: '*.lab.devopscorp.co.uk'
+      policy: two_factor
+session:
+  expiration: 12h
+  inactivity: 2h
+  remember_me: 1M
+  cookies:
+    - domain: 'lab.devopscorp.co.uk'
+      authelia_url: 'https://auth.lab.devopscorp.co.uk'
+      default_redirection_url: 'https://grafana.lab.devopscorp.co.uk'
+regulation:
+  max_retries: 5
+  find_time: 10m
+  ban_time: 30m
+storage:
+  local:
+    path: /var/lib/authelia/db.sqlite3
+notifier:
+  filesystem:
+    filename: /var/lib/authelia/notification.txt
+identity_providers:
+  oidc:
+    jwks:
+      - key_id: 'main'
+        algorithm: 'RS256'
+        use: 'sig'
+        key: {{ secret "/etc/authelia/secrets/oidc_jwks.key" | mindent 10 "|" | msquote }}
+    clients:
+      - client_id: 'grafana'
+        client_name: 'Grafana'
+        client_secret: 'REDACTED'
+        public: false
+        authorization_policy: 'two_factor'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris:
+          - 'https://grafana.lab.devopscorp.co.uk/login/generic_oauth'
+        scopes: ['openid', 'profile', 'groups', 'email']
+        response_types: ['code']
+        grant_types: ['authorization_code']
+        access_token_signed_response_alg: 'none'
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_basic'
+      - client_id: 'proxmox'
+        client_name: 'Proxmox VE'
+        client_secret: 'REDACTED'
+        public: false
+        authorization_policy: 'two_factor'
+        redirect_uris:
+          - 'https://proxmox.lab.devopscorp.co.uk'
+          - 'https://192.168.0.100:8006'
+        scopes: ['openid', 'profile', 'email']
+        response_types: ['code']
+        grant_types: ['authorization_code']
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_basic'
+      - client_id: 'pbs'
+        client_name: 'Proxmox Backup Server'
+        client_secret: 'REDACTED'
+        public: false
+        authorization_policy: 'two_factor'
+        redirect_uris:
+          - 'https://pbs.lab.devopscorp.co.uk'
+          - 'https://192.168.0.105:8007'
+        scopes: ['openid', 'profile', 'email']
+        response_types: ['code']
+        grant_types: ['authorization_code']
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_basic'
+      - client_id: 'wiki'
+        client_name: 'Wiki.js'
+        client_secret: 'REDACTED'
+        public: false
+        authorization_policy: 'two_factor'
+        redirect_uris:
+          - 'https://wiki.lab.devopscorp.co.uk/_api/auth/f6014d3d-d3d5-4585-92ab-8b326c22c2de/callback'
+        scopes: ['openid', 'profile', 'email']
+        response_types: ['code']
+        grant_types: ['authorization_code']
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_post'
+      - client_id: 'immich'
+        client_name: 'Immich'
+        client_secret: 'REDACTED'
+        public: false
+        authorization_policy: 'two_factor'
+        redirect_uris:
+          - 'https://immich.lab.devopscorp.co.uk/auth/login'
+          - 'https://immich.lab.devopscorp.co.uk/user-settings'
+        scopes: ['openid', 'profile', 'email']
+        response_types: ['code']
+        grant_types: ['authorization_code']
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_post'
+telemetry:
+  metrics:
+    enabled: true
+    address: 'tcp://127.0.0.1:9959/metrics'

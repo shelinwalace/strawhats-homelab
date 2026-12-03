@@ -1,0 +1,19 @@
+[Unit]
+Description=Traefik reverse proxy (*.lab.devopscorp.co.uk)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=traefik
+Group=traefik
+Environment=CF_DNS_API_TOKEN_FILE=/etc/traefik/cf_token
+ExecStart=/usr/local/bin/traefik --configFile=/etc/traefik/traefik.yml
+Restart=on-failure
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

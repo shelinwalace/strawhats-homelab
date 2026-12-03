@@ -1,0 +1,81 @@
+groups:
+  - name: strawhats-nvme
+    rules:
+      - alert: STRAWHATSNVMeHighTemperature
+        expr: strawhats_nvme_temperature_celsius > 65
+        for: 5m
+        labels:
+          severity: warning
+          server: strawhats
+        annotations:
+          summary: "NVMe {{ $labels.device }} temperature high"
+          description: "NVMe composite temperature is {{ $value }}°C."
+
+      - alert: STRAWHATSNVMeSensorHighTemperature
+        expr: strawhats_nvme_sensor_temperature_celsius > 70
+        for: 5m
+        labels:
+          severity: warning
+          server: strawhats
+        annotations:
+          summary: "NVMe {{ $labels.device }} sensor {{ $labels.sensor }} overheating"
+          description: "NVMe sensor temperature is {{ $value }}°C."
+
+      - alert: STRAWHATSNVMeCriticalWarning
+        expr: strawhats_nvme_critical_warning != 0
+        for: 1m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "NVMe {{ $labels.device }} SMART critical warning"
+          description: "The NVMe drive reports a critical SMART warning."
+
+      - alert: STRAWHATSNVMeMediaErrors
+        expr: increase(strawhats_nvme_media_errors_total[10m]) > 0
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "NVMe {{ $labels.device }} new media errors"
+          description: "New NVMe media or data integrity errors detected."
+
+      - alert: STRAWHATSNVMeEndurance
+        expr: strawhats_nvme_percentage_used >= 80
+        for: 5m
+        labels:
+          severity: warning
+          server: strawhats
+        annotations:
+          summary: "NVMe {{ $labels.device }} endurance warning"
+          description: "NVMe estimated endurance consumption is {{ $value }}%."
+
+      - alert: STRAWHATSNVMeCollectionFailed
+        expr: strawhats_nvme_scrape_success == 0
+        for: 3m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "NVMe {{ $labels.device }} SMART collection failed"
+          description: "Unable to collect SMART data from this NVMe drive."
+
+      - alert: STRAWHATSNVMeMetricsMissing
+        expr: absent(strawhats_nvme_scrape_success{device="nvme0n1"}) or absent(strawhats_nvme_scrape_success{device="nvme1n1"})
+        for: 3m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "STRAWHATS NVMe monitoring metrics missing"
+          description: "Prometheus is missing SMART metrics for at least one NVMe drive."
+
+      - alert: STRAWHATSNVMeMetricsStale
+        expr: time() - strawhats_nvme_export_timestamp_seconds > 180
+        for: 1m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "STRAWHATS NVMe monitoring data stale"
+          description: "The NVMe SMART exporter has not updated its metrics for over 3 minutes."

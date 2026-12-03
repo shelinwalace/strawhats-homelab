@@ -1,0 +1,4 @@
+https://192.168.0.103, https://wiki.lab.devopscorp.co.uk {
+    tls internal
+    reverse_proxy 127.0.0.1:3000
+}

@@ -1,0 +1,107 @@
+services:
+
+  alertmanager-ntfy:
+    image: python:3.13.18-alpine3.24
+    container_name: alertmanager-ntfy
+    restart: unless-stopped
+    working_dir: /app
+    command: ["python", "-u", "/app/bridge.py"]
+    env_file:
+      - ./alertmanager-ntfy/bridge.env
+    volumes:
+      - ./alertmanager-ntfy/bridge.py:/app/bridge.py:ro
+    expose:
+      - "8080"  
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.3.0
+    container_name: grafana
+    extra_hosts:
+      - "auth.lab.devopscorp.co.uk:192.168.0.106"
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SERVER_ROOT_URL=https://grafana.lab.devopscorp.co.uk
+      - GF_AUTH_GENERIC_OAUTH_ENABLED=true
+      - GF_AUTH_OAUTH_AUTO_LOGIN=true
+      - GF_AUTH_GENERIC_OAUTH_NAME=Authelia
+      - GF_AUTH_GENERIC_OAUTH_CLIENT_ID=grafana
+      - GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET__FILE=/run/secrets/grafana_oidc
+      - GF_AUTH_GENERIC_OAUTH_SCOPES=openid profile email groups
+      - GF_AUTH_GENERIC_OAUTH_EMPTY_SCOPES=false
+      - GF_AUTH_GENERIC_OAUTH_AUTH_URL=https://auth.lab.devopscorp.co.uk/api/oidc/authorization
+      - GF_AUTH_GENERIC_OAUTH_TOKEN_URL=https://auth.lab.devopscorp.co.uk/api/oidc/token
+      - GF_AUTH_GENERIC_OAUTH_API_URL=https://auth.lab.devopscorp.co.uk/api/oidc/userinfo
+      - GF_AUTH_GENERIC_OAUTH_LOGIN_ATTRIBUTE_PATH=preferred_username
+      - GF_AUTH_GENERIC_OAUTH_GROUPS_ATTRIBUTE_PATH=groups
+      - GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH=name
+      - GF_AUTH_GENERIC_OAUTH_USE_PKCE=true
+      - GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH=contains(groups[*], 'admins') && 'Admin' || 'Viewer'
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana-oidc-secret:/run/secrets/grafana_oidc:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  alertmanager:
+    image: prom/alertmanager:v0.34.2
+    container_name: alertmanager
+    restart: unless-stopped
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    ports:
+      - "127.0.0.1:9093:9093"
+
+  pve-exporter:
+    image: prompve/prometheus-pve-exporter:3.12.0
+    container_name: pve-exporter
+    restart: unless-stopped
+    environment:
+      REQUESTS_CA_BUNDLE: /etc/ssl/proxmox-ca.pem
+      PYTHONPATH: /opt/pve-compat
+    volumes:
+      - ./pve-exporter/pve.yml:/etc/prometheus/pve.yml:ro
+      - ./pve-exporter/proxmox-ca.pem:/etc/ssl/proxmox-ca.pem:ro
+      - ./pve-exporter/sitecustomize.py:/opt/pve-compat/sitecustomize.py:ro
+    command:
+      - '--config.file=/etc/prometheus/pve.yml'
+    expose:
+      - "9221"
+
+  ntfy:
+    image: binwiederhier/ntfy:v2.38.1
+    container_name: ntfy
+    restart: unless-stopped
+    command: serve --config /etc/ntfy/server.yml
+    environment:
+      - TZ=Europe/London
+      - NTFY_LISTEN_HTTP=:80
+      - NTFY_CACHE_FILE=/var/cache/ntfy/cache.db
+    volumes:
+      - ./ntfy/config/server.yml:/etc/ntfy/server.yml:ro
+      - ./ntfy/cache:/var/cache/ntfy
+    ports:
+      - "192.168.0.101:8085:80"
+
+volumes:
+  prometheus_data:
+  grafana_data:
+  alertmanager_data:

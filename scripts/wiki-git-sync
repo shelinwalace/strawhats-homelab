@@ -1,0 +1,17 @@
+#!/bin/bash
+# wiki-git-sync: mirror Wiki.js page files (LXC 103) to the private GitHub repo shelinwalace/strawhats-docs
+set -euo pipefail
+SRC=/opt/wikijs/data/content/en/
+REPO=/opt/wiki-git
+cd "$REPO"
+rsync -rlt --delete --exclude .git --exclude README.md "$SRC" "$REPO/"
+git add -A
+if ! git diff --cached --quiet; then
+  n=$(git diff --cached --name-only | wc -l)
+  git commit -q -m "wiki sync $(date -u '+%F %H:%M')Z: $n file(s) changed"
+  echo "committed $n file(s)"
+else
+  echo "no changes"
+fi
+git push -q -u origin main
+echo "pushed"

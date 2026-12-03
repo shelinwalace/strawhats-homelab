@@ -1,0 +1,42 @@
+groups:
+  - name: strawhats-zfs
+    rules:
+      - alert: STRAWHATSZFSPoolDegraded
+        expr: strawhats_zpool_healthy{pool="vm_storage"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "STRAWHATS ZFS pool degraded"
+          description: "ZFS pool vm_storage is no longer ONLINE. Check zpool status -v immediately."
+
+      - alert: STRAWHATSZFSHighUsage
+        expr: 100 * strawhats_zpool_allocated_bytes{pool="vm_storage"} / strawhats_zpool_size_bytes{pool="vm_storage"} > 80
+        for: 5m
+        labels:
+          severity: warning
+          server: strawhats
+        annotations:
+          summary: "STRAWHATS ZFS storage above 80%"
+          description: "ZFS pool vm_storage is running low on free capacity."
+
+      - alert: STRAWHATSZFSMetricsMissing
+        expr: absent(strawhats_zpool_healthy{pool="vm_storage",job="strawhats"})
+        for: 3m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "STRAWHATS ZFS monitoring data missing"
+          description: "Prometheus is no longer receiving ZFS health metrics. Check the ZFS exporter timer and Node Exporter."
+
+      - alert: STRAWHATSZFSMetricsStale
+        expr: time() - node_textfile_mtime_seconds{job="strawhats",file="/var/lib/node_exporter/textfile_collector/zfs.prom"} > 180
+        for: 1m
+        labels:
+          severity: critical
+          server: strawhats
+        annotations:
+          summary: "STRAWHATS ZFS metrics are stale"
+          description: "The ZFS exporter has not updated its metrics file for over 3 minutes. Check strawhats-zfs-export.timer."

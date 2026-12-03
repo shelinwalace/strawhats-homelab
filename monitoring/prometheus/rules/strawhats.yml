@@ -1,0 +1,38 @@
+groups:
+  - name: strawhats-alerts
+    rules:
+      - alert: ProxmoxHostDown
+        expr: up{job="strawhats"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "STRAWHATS host exporter is unreachable"
+          description: "Prometheus cannot scrape the STRAWHATS host exporter for over 2 minutes."
+
+      - alert: ProxmoxExporterDown
+        expr: up{job="proxmox-vms"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Proxmox API monitoring is unavailable"
+          description: "Prometheus cannot scrape the Proxmox exporter for over 2 minutes."
+
+      - alert: ProxmoxGuestStopped
+        expr: pve_up{id=~"qemu/.*|lxc/.*"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Proxmox guest {{ $labels.id }} is stopped"
+          description: "Guest {{ $labels.id }} has been reported stopped for over 2 minutes."
+
+      - alert: ProxmoxGuestHighMemory
+        expr: (pve_memory_usage_bytes{ id=~"qemu/.*|lxc/.*", id!="qemu/105" } / pve_memory_size_bytes{ id=~"qemu/.*|lxc/.*", id!="qemu/105" }) * 100 > 90
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.id }}"
+          description: "Guest {{ $labels.id }} has exceeded 90% memory usage for 15 minutes (VM 105 PBS excluded: its file cache always counts as used)."

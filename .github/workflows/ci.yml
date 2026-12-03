@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: YAML lint
+        run: pipx run yamllint .
+
+      - name: Prometheus alert rules (promtool)
+        run: |
+          docker run --rm -v "$PWD/monitoring/prometheus/rules:/rules:ro" \
+            --entrypoint /bin/sh prom/prometheus:latest \
+            -c 'promtool check rules /rules/*.yml'
+
+      - name: Shell scripts (shellcheck, errors only)
+        run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r shellcheck -S error
+
+      - name: Grafana dashboards are valid JSON
+        run: for f in monitoring/grafana/dashboards/*.json; do jq empty "$f" && echo "ok $f"; done
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
