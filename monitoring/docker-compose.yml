@@ -11,7 +11,7 @@ services:
     volumes:
       - ./alertmanager-ntfy/bridge.py:/app/bridge.py:ro
     expose:
-      - "8080"  
+      - "8080"
 
   prometheus:
     image: prom/prometheus:v3.16.0
