@@ -8,3 +8,4 @@ users.yml
 .env
 *.bak*
 _raw/
+.DS_Store
