@@ -53,6 +53,7 @@ edge /etc/traefik/dynamic/authelia-metrics.yml         traefik/dynamic/authelia-
 edge /etc/systemd/system/traefik.service               systemd/traefik.service
 edge /etc/authelia/configuration.yml                   authelia/configuration.yml
 edge /etc/systemd/system/authelia.service.d/secrets.conf  systemd/authelia.service.d/secrets.conf
+edge /etc/alloy/config.alloy                           alloy/edge.alloy
 
 echo "Proxmox host: exporters and backup unit"
 host /usr/local/sbin/zfs-prometheus.sh                 scripts/exporters/zfs-prometheus.sh
@@ -60,6 +61,8 @@ host /usr/local/sbin/strawhats-nvme-export.py          scripts/exporters/strawha
 host /usr/local/sbin/strawhats-backup-export.py        scripts/exporters/strawhats-backup-export.py
 host /usr/local/bin/export_ipmi_metrics.sh             scripts/exporters/export_ipmi_metrics.sh
 host /etc/systemd/system/strawhats-host-backup.service.d/wait-for-pbs.conf  systemd/strawhats-host-backup.service.d/wait-for-pbs.conf
+host /root/install-alloy.sh                           scripts/install-alloy.sh
+host /etc/alloy/config.alloy                          alloy/strawhats.alloy
 
 echo "Wiki (LXC 103) and docs automation (LXC 104)"
 wiki /etc/caddy/Caddyfile                              wikijs/Caddyfile
@@ -70,6 +73,14 @@ docs /etc/systemd/system/notify-failure@.service       systemd/notify-failure@.s
 echo "Monitoring (VM 100)"
 mon /opt/monitoring/docker-compose.yml                 monitoring/docker-compose.yml
 mon /opt/monitoring/prometheus/prometheus.yml          monitoring/prometheus/prometheus.yml
+mon /opt/monitoring/alertmanager/alertmanager.yml      monitoring/alertmanager/alertmanager.yml
+mon /opt/monitoring/docker-compose.override.yml        monitoring/docker-compose.override.yml
+mon /opt/monitoring/loki/loki.yml                      monitoring/loki/loki.yml
+mon /opt/monitoring/loki/rules/fake/strawhats-logs.yml monitoring/loki/rules/strawhats-logs.yml
+mon /usr/local/sbin/loki-firewall.sh                   scripts/loki-firewall.sh
+mon /etc/systemd/system/loki-firewall.service          systemd/loki-firewall.service
+mon /etc/alloy/config.alloy                            alloy/monitoring.alloy
+fetch immich "cat /etc/alloy/config.alloy"             alloy/immich.alloy
 for r in $(ssh -o BatchMode=yes grafana 'ls /opt/monitoring/prometheus/rules/*.yml' 2>/dev/null); do
   mon "$r" "monitoring/prometheus/rules/$(basename "$r")"
 done

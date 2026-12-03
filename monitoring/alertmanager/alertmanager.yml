@@ -1,0 +1,25 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: ntfy
+  group_by: ['alertname', 'id']
+  group_wait: 10s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['alertname="Watchdog"']
+      receiver: healthchecks
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 1m
+
+receivers:
+  - name: ntfy
+    webhook_configs:
+      - url: 'http://alertmanager-ntfy:8080/webhook'
+        send_resolved: true
+  - name: healthchecks
+    webhook_configs:
+      - url_file: /etc/alertmanager/healthchecks-url
+        send_resolved: false

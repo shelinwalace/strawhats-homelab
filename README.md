@@ -26,7 +26,7 @@ flowchart LR
 
         subgraph PVE["Proxmox VE host: AMD EPYC 32-core, 64 GB RAM, ZFS on NVMe"]
             EDGE["LXC 106 edge<br/>Traefik + Authelia<br/>TLS, 2FA, SSO"]
-            MON["VM 100 monitoring<br/>Prometheus, Grafana,<br/>Alertmanager, ntfy"]
+            MON["VM 100 monitoring<br/>Prometheus, Loki, Grafana,<br/>Alertmanager, ntfy"]
             IMM["VM 102 Immich<br/>photos"]
             WIKI["LXC 103 Wiki.js<br/>documentation"]
             DOCS["LXC 104 docs automation<br/>inventory + publishing"]
@@ -48,6 +48,8 @@ flowchart LR
     PBS -- "nightly encrypted sync" --> B2
     WIKI -- "hourly git push" --> GH
     MON -- "push alerts" --> CF
+    MON -- "watchdog ping every minute" --> HC["healthchecks.io<br/>dead-man's switch"]
+    EDGE -. "logs (Alloy)" .-> MON
 ```
 
 More diagrams (request flow, backup flow, alert flow): [docs/architecture.md](docs/architecture.md)
@@ -58,7 +60,7 @@ More diagrams (request flow, backup flow, alert flow): [docs/architecture.md](do
 |---|---|---|
 | **Proxmox VE 9** host | Hypervisor, ZFS storage | Firmware (BIOS/BMC) managed via IPMI; host firewall; key-only SSH |
 | **LXC 106 `edge`** | Traefik v3 + Authelia | Wildcard Let's Encrypt cert (Cloudflare DNS-01); every app behind 2FA; OIDC single sign-on |
-| **VM 100 `monitoring`** | Prometheus, Grafana, Alertmanager, ntfy | 30+ alert rules; 4 custom dashboards; push alerts to phone |
+| **VM 100 `monitoring`** | Prometheus, Loki, Grafana, Alertmanager, ntfy | 35+ alert rules (metrics + logs); 5 custom dashboards; push alerts to phone; dead-man's switch |
 | **VM 102 `immich`** | Self-hosted photos | SSO via Authelia; nightly folder → album sync |
 | **LXC 103 `wikijs`** | Documentation | Runbooks, known-issues register, changelog; mirrored hourly to GitHub |
 | **LXC 104 `docs-automation`** | Inventory + docs publishing | Generates an infrastructure inventory from the Proxmox API; small web tool to publish docs |
@@ -86,8 +88,9 @@ Backup age, verification state and off-site freshness are exported to Prometheus
 ## Monitoring
 
 - **Prometheus** scrapes node, Proxmox, Traefik and Authelia metrics, plus **custom textfile exporters** for ZFS pool health, NVMe SMART (wear, spare, temperatures) and backup status.
-- **Alertmanager → ntfy** pushes to the phone; a watchdog alert proves the alert path itself works.
-- **Grafana dashboards** (JSON in [`monitoring/grafana/dashboards`](monitoring/grafana/dashboards)): Command Deck, Fleet Control Center (incl. Traefik/Authelia), Backup Command, ZFS & NVMe Health.
+- **Central logs:** **Grafana Alloy** on all 7 machines ships the systemd journal, Docker container logs and the Traefik access log to **Loki** (30 days). Log-based alerts: failed services, OOM kills, SSH brute force, a machine that stops sending logs.
+- **Alertmanager → ntfy** pushes to the phone. An always-firing **Watchdog** alert pings **healthchecks.io** every minute: if the whole server, its internet or power dies, the pings stop and an email arrives (dead-man's switch).
+- **Grafana dashboards** (JSON in [`monitoring/grafana/dashboards`](monitoring/grafana/dashboards)): Command Deck, Fleet Control Center (incl. Traefik/Authelia), Backup Command, ZFS & NVMe Health, Logs.
 
 <!-- Add screenshots: see docs/screenshots/README.md -->
 
@@ -99,7 +102,10 @@ Backup age, verification state and off-site freshness are exported to Prometheus
 ├── monitoring/
 │   ├── grafana/dashboards/    dashboard JSON (importable)
 │   ├── prometheus/            prometheus.yml + alert rules
+│   ├── loki/                  Loki config + log alert rules
+│   ├── alertmanager/          routing (ntfy + healthchecks.io)
 │   └── docker-compose.yml     monitoring stack
+├── alloy/                 log shipper config per machine (journal, Docker, Traefik access log)
 ├── traefik/               static + dynamic configuration
 ├── authelia/              configuration (secrets redacted)
 ├── systemd/               units and drop-ins (failure notifications, wait-for-PBS, …)
@@ -119,7 +125,7 @@ Real problems and how they were found and fixed: [docs/lessons-learned.md](docs/
 - [x] Encrypted off-site backups with monitoring
 - [x] Authelia/Traefik metrics, dashboards and alerts
 - [ ] Firewalls inside each guest (only the SSO path reaches apps)
-- [ ] Central logs (Loki + Alloy)
+- [x] Central logs (Loki + Alloy) and a dead-man's switch (healthchecks.io)
 - [ ] Configuration managed with Ansible from this repo
 - [ ] Local DNS (AdGuard Home on a Raspberry Pi)
 - [ ] k3s cluster with GitOps (Argo CD)

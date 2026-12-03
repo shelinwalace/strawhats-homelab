@@ -1,0 +1,17 @@
+# Loki (logs). Docker Compose merges this file with docker-compose.yml automatically.
+services:
+  loki:
+    image: grafana/loki:3.7.11
+    container_name: loki
+    restart: unless-stopped
+    command: -config.file=/etc/loki/loki.yml
+    volumes:
+      - ./loki/loki.yml:/etc/loki/loki.yml:ro
+      - ./loki/rules:/etc/loki/rules:ro
+      - loki_data:/loki
+    ports:
+      - "192.168.0.101:3100:3100"
+    mem_limit: 1g
+
+volumes:
+  loki_data:

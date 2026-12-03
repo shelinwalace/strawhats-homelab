@@ -1,0 +1,36 @@
+groups:
+  - name: logs
+    interval: 1m
+    rules:
+      - alert: SystemdServiceFailed
+        expr: sum by (host, unit) (count_over_time({job="journal"} |= "Failed with result" [10m])) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.unit }} failed on {{ $labels.host }}"
+          description: "systemd reported a failed service in the last 10 minutes. Grafana → STRAWHATS LOGS → SYSTEMD / FAILED UNITS, or: journalctl -u {{ $labels.unit }} -n 50"
+      - alert: OutOfMemoryKill
+        expr: sum by (host) (count_over_time({job="journal"} |~ "(?i)(out of memory|oom-kill|killed process)" [15m])) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Out-of-memory kill on {{ $labels.host }}"
+          description: "The kernel killed a process to free memory. Check which one in the journal and give the machine more RAM or lower the service's limit."
+      - alert: SSHLoginFailures
+        expr: sum by (host) (count_over_time({unit=~"ssh.service|sshd.service"} |~ "(Failed password|Failed publickey|Invalid user)" [15m])) >= 10
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} failed SSH logins on {{ $labels.host }} in 15 minutes"
+          description: "Someone is trying to log in over SSH. Only LAN and Tailscale can reach SSH, so check which device it is."
+      - alert: LogsStoppedArriving
+        expr: count(sum by (host) (count_over_time({job="journal"}[15m]))) < 7
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Only {{ $value }} of 7 machines are sending logs"
+          description: "Alloy may have stopped on one machine. Grafana → Explore → Loki → label host shows which one; then systemctl status alloy there."

@@ -64,6 +64,25 @@ flowchart LR
     N -- "Cloudflare Tunnel" --> PH["Phone app"]
     S["systemd OnFailure="] --> N
     W["Watchdog alert<br/>(always firing)"] --> AM
+    AM -- "every minute" --> HC["healthchecks.io<br/>emails if pings stop"]
+    L["Loki log rules"] --> AM
+```
+
+## Log flow
+
+```mermaid
+flowchart LR
+    subgraph Machines["7 machines"]
+        J["systemd journal"]
+        D["Docker containers<br/>(VM 100, Immich)"]
+        T["Traefik access log<br/>(edge)"]
+    end
+    J --> A["Grafana Alloy<br/>(one per machine)"]
+    D --> A
+    T --> A
+    A -- "push :3100<br/>(firewalled to lab IPs)" --> L[("Loki<br/>30 days")]
+    L --> G["Grafana: Logs dashboard,<br/>Explore"]
+    L --> R["Log alert rules"] --> AM["Alertmanager → ntfy"]
 ```
 
 ## Remote access paths

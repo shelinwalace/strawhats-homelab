@@ -1,0 +1,36 @@
+// STRAWHATS: edge. Ships the systemd journal and /var/log/traefik/access.log to Loki on VM 100.
+loki.write "loki" {
+  endpoint {
+    url = "http://192.168.0.101:3100/loki/api/v1/push"
+  }
+}
+
+loki.relabel "journal" {
+  forward_to = []
+  rule {
+    source_labels = ["__journal__systemd_unit"]
+    target_label  = "unit"
+  }
+  rule {
+    source_labels = ["__journal_priority_keyword"]
+    target_label  = "level"
+  }
+}
+
+loki.source.journal "journal" {
+  max_age       = "12h"
+  relabel_rules = loki.relabel.journal.rules
+  labels        = { job = "journal", host = "edge" }
+  forward_to    = [loki.write.loki.receiver]
+}
+
+local.file_match "files" {
+  path_targets = [
+    {__path__ = "/var/log/traefik/access.log", job = "file", host = "edge", file = "access.log"},
+  ]
+}
+
+loki.source.file "files" {
+  targets    = local.file_match.files.targets
+  forward_to = [loki.write.loki.receiver]
+}
