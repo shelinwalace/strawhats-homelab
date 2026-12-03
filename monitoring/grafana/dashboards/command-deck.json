@@ -2,7 +2,21 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "strawhats-command-deck-neon-v2"
+    "name": "strawhats-command-deck-neon-v2",
+    "namespace": "default",
+    "uid": "8125ec5b-3d69-43b0-9483-fc6a3cc8c824",
+    "resourceVersion": "1795975140559002",
+    "generation": 18,
+    "creationTimestamp": "2026-11-29T16:56:43Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "1385324611514368"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:ag3psx0lijpxca",
+      "grafana.app/saved-from-ui": "Grafana v13.3.0 (6f8ce3c693)",
+      "grafana.app/updatedBy": "user:ag3psx0lijpxca",
+      "grafana.app/updatedTimestamp": "2026-11-29T17:59:00Z"
+    }
   },
   "spec": {
     "annotations": [

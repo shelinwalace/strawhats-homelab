@@ -5,8 +5,8 @@
     "name": "strawhats-logs-neon",
     "namespace": "default",
     "uid": "915ba02d-9344-472a-92a6-164314b957a9",
-    "resourceVersion": "1796305728679011",
-    "generation": 3,
+    "resourceVersion": "1796312761861986",
+    "generation": 6,
     "creationTimestamp": "2026-12-03T13:31:04Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "2783125633740800"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:ag3psx0lijpxca",
       "grafana.app/saved-from-ui": "Grafana v13.3.0 (6f8ce3c693)",
       "grafana.app/updatedBy": "user:ag3psx0lijpxca",
-      "grafana.app/updatedTimestamp": "2026-12-03T13:48:48Z"
+      "grafana.app/updatedTimestamp": "2026-12-03T15:46:01Z"
     }
   },
   "spec": {
@@ -109,7 +109,7 @@
                         "name": "${ds}"
                       },
                       "spec": {
-                        "expr": "sum(count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(entry too far behind|timestamp too old|context canceled|going away|tail client)\"[1h])) or vector(0)",
+                        "expr": "sum(count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(level=(info|warn|warning|debug)|entry too far behind|timestamp too old|context canceled|going away|tail client|quotas.grafana.app|failed to update managedFields)\"[1h])) or vector(0)",
                         "legendFormat": "",
                         "queryType": "instant"
                       }
@@ -242,21 +242,17 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value_and_name",
-                "wideLayout": true,
                 "text": {
-                  "valueSize": 28,
-                  "titleSize": 17
-                }
+                  "titleSize": 17,
+                  "valueSize": 28
+                },
+                "textMode": "value_and_name",
+                "wideLayout": true
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
                   "decimals": 0,
-                  "noValue": "0",
-                  "color": {
-                    "mode": "thresholds"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -265,7 +261,11 @@
                         "color": "#00D9FF"
                       }
                     ]
-                  }
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "noValue": "0"
                 },
                 "overrides": [
                   {
@@ -290,8 +290,8 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#00D9FF"
+                              "color": "#00D9FF",
+                              "value": null
                             }
                           ]
                         }
@@ -320,16 +320,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#2DD4BF"
+                              "color": "#2DD4BF",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 1
                             },
                             {
-                              "value": 50,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 50
                             }
                           ]
                         }
@@ -358,16 +358,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#2DD4BF"
+                              "color": "#2DD4BF",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 1
                             },
                             {
-                              "value": 50,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 50
                             }
                           ]
                         }
@@ -396,16 +396,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#C084FC"
+                              "color": "#C084FC",
+                              "value": null
                             },
                             {
-                              "value": 3,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 3
                             },
                             {
-                              "value": 10,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 10
                             }
                           ]
                         }
@@ -434,16 +434,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#F472B6"
+                              "color": "#F472B6",
+                              "value": null
                             },
                             {
-                              "value": 5,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 5
                             },
                             {
-                              "value": 10,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 10
                             }
                           ]
                         }
@@ -472,16 +472,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#34D399"
+                              "color": "#34D399",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 1
                             },
                             {
-                              "value": 5,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 5
                             }
                           ]
                         }
@@ -510,12 +510,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#A3E635"
+                              "color": "#A3E635",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 1
                             }
                           ]
                         }
@@ -544,12 +544,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": null
                             },
                             {
-                              "value": 7,
-                              "color": "#60A5FA"
+                              "color": "#60A5FA",
+                              "value": 7
                             }
                           ]
                         }
@@ -557,1397 +557,6 @@
                     ]
                   }
                 ]
-              }
-            }
-          }
-        }
-      },
-      "panel-2": {
-        "kind": "Panel",
-        "spec": {
-          "id": 2,
-          "title": "Log Volume · Per Machine",
-          "description": "A sudden spike usually means something is failing in a loop.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum by (host) (count_over_time({host=~\"$host\"}[$__auto]))",
-                        "legendFormat": "{{host}}",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "timeseries",
-            "version": "",
-            "spec": {
-              "options": {
-                "legend": {
-                  "calcs": [
-                    "sum"
-                  ],
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": true
-                },
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "multi",
-                  "sort": "desc"
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "short",
-                  "color": {
-                    "mode": "palette-classic"
-                  },
-                  "custom": {
-                    "axisBorderShow": false,
-                    "axisCenteredZero": false,
-                    "axisColorMode": "text",
-                    "axisLabel": "",
-                    "axisPlacement": "auto",
-                    "barAlignment": 0,
-                    "barWidthFactor": 0.6,
-                    "drawStyle": "bars",
-                    "fillOpacity": 70,
-                    "gradientMode": "opacity",
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineInterpolation": "smooth",
-                    "lineWidth": 1,
-                    "pointSize": 5,
-                    "scaleDistribution": {
-                      "type": "linear"
-                    },
-                    "showPoints": "never",
-                    "spanNulls": true,
-                    "stacking": {
-                      "group": "A",
-                      "mode": "normal"
-                    },
-                    "thresholdsStyle": {
-                      "mode": "off"
-                    }
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^strawhats( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^monitoring( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^immich( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^wikijs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^docs-automation( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^edge( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^pbs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#A3E635"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      },
-      "panel-3": {
-        "kind": "Panel",
-        "spec": {
-          "id": 3,
-          "title": "Lines · By Machine",
-          "description": "Share of all log lines in the selected time range.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum by (host) (count_over_time({host=~\"$host\"}[$__auto]))",
-                        "legendFormat": "{{host}}",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "piechart",
-            "version": "",
-            "spec": {
-              "options": {
-                "pieType": "donut",
-                "displayLabels": [
-                  "percent"
-                ],
-                "reduceOptions": {
-                  "calcs": [
-                    "sum"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": true,
-                  "displayMode": "table",
-                  "placement": "right",
-                  "values": [
-                    "value"
-                  ]
-                },
-                "tooltip": {
-                  "mode": "single",
-                  "sort": "none",
-                  "hideZeros": false
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "short",
-                  "color": {
-                    "mode": "palette-classic"
-                  },
-                  "custom": {
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    }
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^strawhats( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^monitoring( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^immich( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^wikijs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^docs-automation( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^edge( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^pbs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#A3E635"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      },
-      "panel-4": {
-        "kind": "Panel",
-        "spec": {
-          "id": 4,
-          "title": "Errors · Per Machine",
-          "description": "Error lines in the selected time range, journal and containers separately.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"journal\", level=~\"error|err|crit|alert|emerg\"}[$__auto]))",
-                        "legendFormat": "{{host}} journal",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(entry too far behind|timestamp too old|context canceled|going away|tail client)\"[$__auto]))",
-                        "legendFormat": "{{host}} containers",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "B",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "gradient",
-                "orientation": "horizontal",
-                "namePlacement": "left",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 14,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "sum"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "short",
-                  "min": 0,
-                  "decimals": 0,
-                  "color": {
-                    "mode": "palette-classic"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^strawhats( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^monitoring( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^immich( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^wikijs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^docs-automation( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^edge( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^pbs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#A3E635"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      },
-      "panel-5": {
-        "kind": "Panel",
-        "spec": {
-          "id": 5,
-          "title": "Errors · Over Time",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"journal\", level=~\"error|err|crit|alert|emerg\"}[$__auto]))",
-                        "legendFormat": "{{host}} journal",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(entry too far behind|timestamp too old|context canceled|going away|tail client)\"[$__auto]))",
-                        "legendFormat": "{{host}} containers",
-                        "queryType": "range"
-                      }
-                    },
-                    "refId": "B",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "timeseries",
-            "version": "",
-            "spec": {
-              "options": {
-                "legend": {
-                  "calcs": [
-                    "sum"
-                  ],
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": true
-                },
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "multi",
-                  "sort": "desc"
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "short",
-                  "color": {
-                    "mode": "palette-classic"
-                  },
-                  "custom": {
-                    "axisBorderShow": false,
-                    "axisCenteredZero": false,
-                    "axisColorMode": "text",
-                    "axisLabel": "",
-                    "axisPlacement": "auto",
-                    "barAlignment": 0,
-                    "barWidthFactor": 0.6,
-                    "drawStyle": "bars",
-                    "fillOpacity": 70,
-                    "gradientMode": "opacity",
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineInterpolation": "smooth",
-                    "lineWidth": 1,
-                    "pointSize": 5,
-                    "scaleDistribution": {
-                      "type": "linear"
-                    },
-                    "showPoints": "never",
-                    "spanNulls": true,
-                    "stacking": {
-                      "group": "A",
-                      "mode": "normal"
-                    },
-                    "thresholdsStyle": {
-                      "mode": "off"
-                    }
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^strawhats( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^monitoring( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^immich( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^wikijs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^docs-automation( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^edge( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": "^pbs( .*)?$"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#A3E635"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      },
-      "panel-6": {
-        "kind": "Panel",
-        "spec": {
-          "id": 6,
-          "title": "🔎 Noisiest Containers · Errors",
-          "description": "Which container produces the error lines. Start here when Container errors is high.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "topk(10, sum by (host, container) (count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(entry too far behind|timestamp too old|context canceled|going away|tail client)\"[$__range])))",
-                        "legendFormat": "",
-                        "queryType": "instant"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [
-                {
-                  "kind": "Transformation",
-                  "group": "organize",
-                  "spec": {
-                    "options": {
-                      "excludeByName": {
-                        "Time": true
-                      },
-                      "renameByName": {
-                        "host": "Host",
-                        "container": "Container",
-                        "Value #A": "Lines",
-                        "Value": "Lines"
-                      },
-                      "indexByName": {
-                        "host": 0,
-                        "container": 1,
-                        "Value #A": 2,
-                        "Value": 2
-                      }
-                    }
-                  }
-                }
-              ],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "table",
-            "version": "",
-            "spec": {
-              "options": {
-                "showHeader": true,
-                "cellHeight": "sm",
-                "sortBy": [
-                  {
-                    "displayName": "Lines",
-                    "desc": true
-                  }
-                ]
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "custom": {
-                    "align": "left",
-                    "cellOptions": {
-                      "type": "auto"
-                    }
-                  },
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Lines"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "gauge",
-                          "mode": "gradient",
-                          "valueDisplayMode": "text"
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "continuous-YlRd"
-                        }
-                      },
-                      {
-                        "id": "min",
-                        "value": 0
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Host"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "color-text"
-                        }
-                      },
-                      {
-                        "id": "mappings",
-                        "value": [
-                          {
-                            "type": "value",
-                            "options": {
-                              "strawhats": {
-                                "text": "strawhats",
-                                "color": "#60A5FA",
-                                "index": 0
-                              },
-                              "monitoring": {
-                                "text": "monitoring",
-                                "color": "#00D9FF",
-                                "index": 1
-                              },
-                              "immich": {
-                                "text": "immich",
-                                "color": "#C084FC",
-                                "index": 2
-                              },
-                              "wikijs": {
-                                "text": "wikijs",
-                                "color": "#FFB020",
-                                "index": 3
-                              },
-                              "docs-automation": {
-                                "text": "docs-automation",
-                                "color": "#F472B6",
-                                "index": 4
-                              },
-                              "edge": {
-                                "text": "edge",
-                                "color": "#34D399",
-                                "index": 5
-                              },
-                              "pbs": {
-                                "text": "pbs",
-                                "color": "#A3E635",
-                                "index": 6
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      },
-      "panel-7": {
-        "kind": "Panel",
-        "spec": {
-          "id": 7,
-          "title": "🔎 Noisiest Services · Journal Errors",
-          "description": "Which systemd service logs errors.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "topk(10, sum by (host, unit) (count_over_time({host=~\"$host\", job=\"journal\", level=~\"error|err|crit|alert|emerg\"}[$__range])))",
-                        "legendFormat": "",
-                        "queryType": "instant"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [
-                {
-                  "kind": "Transformation",
-                  "group": "organize",
-                  "spec": {
-                    "options": {
-                      "excludeByName": {
-                        "Time": true
-                      },
-                      "renameByName": {
-                        "host": "Host",
-                        "unit": "Unit",
-                        "Value #A": "Lines",
-                        "Value": "Lines"
-                      },
-                      "indexByName": {
-                        "host": 0,
-                        "unit": 1,
-                        "Value #A": 2,
-                        "Value": 2
-                      }
-                    }
-                  }
-                }
-              ],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "table",
-            "version": "",
-            "spec": {
-              "options": {
-                "showHeader": true,
-                "cellHeight": "sm",
-                "sortBy": [
-                  {
-                    "displayName": "Lines",
-                    "desc": true
-                  }
-                ]
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "custom": {
-                    "align": "left",
-                    "cellOptions": {
-                      "type": "auto"
-                    }
-                  },
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Lines"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "gauge",
-                          "mode": "gradient",
-                          "valueDisplayMode": "text"
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "continuous-YlRd"
-                        }
-                      },
-                      {
-                        "id": "min",
-                        "value": 0
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Host"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "color-text"
-                        }
-                      },
-                      {
-                        "id": "mappings",
-                        "value": [
-                          {
-                            "type": "value",
-                            "options": {
-                              "strawhats": {
-                                "text": "strawhats",
-                                "color": "#60A5FA",
-                                "index": 0
-                              },
-                              "monitoring": {
-                                "text": "monitoring",
-                                "color": "#00D9FF",
-                                "index": 1
-                              },
-                              "immich": {
-                                "text": "immich",
-                                "color": "#C084FC",
-                                "index": 2
-                              },
-                              "wikijs": {
-                                "text": "wikijs",
-                                "color": "#FFB020",
-                                "index": 3
-                              },
-                              "docs-automation": {
-                                "text": "docs-automation",
-                                "color": "#F472B6",
-                                "index": 4
-                              },
-                              "edge": {
-                                "text": "edge",
-                                "color": "#34D399",
-                                "index": 5
-                              },
-                              "pbs": {
-                                "text": "pbs",
-                                "color": "#A3E635",
-                                "index": 6
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        }
-      },
-      "panel-8": {
-        "kind": "Panel",
-        "spec": {
-          "id": 8,
-          "title": "Request Success",
-          "description": "Share of Traefik requests answered below 400 (302 = sent to the Authelia login, counted as fine).",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "100 * sum(count_over_time({host=\"edge\", file=\"access.log\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` | status < 400 [$__range])) / sum(count_over_time({host=\"edge\", file=\"access.log\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` [$__range]))",
-                        "legendFormat": "",
-                        "queryType": "instant"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "gauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "orientation": "auto",
-                "showThresholdLabels": false,
-                "showThresholdMarkers": false,
-                "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#FB7185"
-                      },
-                      {
-                        "value": 80,
-                        "color": "#FFB020"
-                      },
-                      {
-                        "value": 95,
-                        "color": "#34D399"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-9": {
-        "kind": "Panel",
-        "spec": {
-          "id": 9,
-          "title": "Requests",
-          "description": "All requests through Traefik in the time range.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "loki",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "${ds}"
-                      },
-                      "spec": {
-                        "expr": "sum(count_over_time({host=\"edge\", file=\"access.log\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` [$__range]))",
-                        "legendFormat": "",
-                        "queryType": "instant"
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "colorMode": "value",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "short",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  },
-                  "noValue": "0"
-                },
-                "overrides": []
               }
             }
           }
@@ -2014,10 +623,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#F472B6"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2026,6 +631,10 @@
                         "color": "#F472B6"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#F472B6"
                   },
                   "noValue": "0"
                 },
@@ -2141,8 +750,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2156,8 +765,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2171,8 +780,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2186,8 +795,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FB7185"
+                          "fixedColor": "#FB7185",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2201,8 +810,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#94A3B8"
+                          "fixedColor": "#94A3B8",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2255,10 +864,19 @@
             "version": "",
             "spec": {
               "options": {
-                "pieType": "donut",
                 "displayLabels": [
                   "percent"
                 ],
+                "legend": {
+                  "displayMode": "table",
+                  "placement": "right",
+                  "showLegend": true,
+                  "values": [
+                    "value",
+                    "percent"
+                  ]
+                },
+                "pieType": "donut",
                 "reduceOptions": {
                   "calcs": [
                     "sum"
@@ -2266,19 +884,10 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": true,
-                  "displayMode": "table",
-                  "placement": "right",
-                  "values": [
-                    "value",
-                    "percent"
-                  ]
-                },
                 "tooltip": {
+                  "hideZeros": false,
                   "mode": "single",
-                  "sort": "none",
-                  "hideZeros": false
+                  "sort": "none"
                 }
               },
               "fieldConfig": {
@@ -2305,8 +914,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2320,8 +929,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2335,8 +944,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2350,8 +959,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FB7185"
+                          "fixedColor": "#FB7185",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2365,8 +974,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#94A3B8"
+                          "fixedColor": "#94A3B8",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2442,12 +1051,12 @@
             "version": "",
             "spec": {
               "options": {
-                "showHeader": true,
                 "cellHeight": "sm",
+                "showHeader": true,
                 "sortBy": [
                   {
-                    "displayName": "Requests",
-                    "desc": true
+                    "desc": true,
+                    "displayName": "Requests"
                   }
                 ]
               },
@@ -2485,16 +1094,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#94A3B8"
+                              "color": "#94A3B8",
+                              "value": null
                             },
                             {
-                              "value": 400,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 400
                             },
                             {
-                              "value": 500,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 500
                             }
                           ]
                         }
@@ -2514,8 +1123,8 @@
                       {
                         "id": "custom.cellOptions",
                         "value": {
-                          "type": "gauge",
                           "mode": "gradient",
+                          "type": "gauge",
                           "valueDisplayMode": "text"
                         }
                       },
@@ -2830,6 +1439,1397 @@
               },
               "fieldConfig": {
                 "defaults": {},
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Log Volume · Per Machine",
+          "description": "A sudden spike usually means something is failing in a loop.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum by (host) (count_over_time({host=~\"$host\"}[$__auto]))",
+                        "legendFormat": "{{host}}",
+                        "queryType": "range"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "multi",
+                  "sort": "desc"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "bars",
+                    "fillOpacity": 70,
+                    "gradientMode": "opacity",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "smooth",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "spanNulls": true,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "normal"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^strawhats( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^monitoring( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^immich( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^wikijs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^docs-automation( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^edge( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^pbs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#A3E635",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Lines · By Machine",
+          "description": "Share of all log lines in the selected time range.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum by (host) (count_over_time({host=~\"$host\"}[$__auto]))",
+                        "legendFormat": "{{host}}",
+                        "queryType": "range"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "piechart",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayLabels": [
+                  "percent"
+                ],
+                "legend": {
+                  "displayMode": "table",
+                  "placement": "right",
+                  "showLegend": true,
+                  "values": [
+                    "value"
+                  ]
+                },
+                "pieType": "donut",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^strawhats( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^monitoring( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^immich( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^wikijs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^docs-automation( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^edge( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^pbs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#A3E635",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Errors · Per Machine",
+          "description": "Error lines in the selected time range, journal and containers separately.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"journal\", level=~\"error|err|crit|alert|emerg\"}[$__auto]))",
+                        "legendFormat": "{{host}} journal",
+                        "queryType": "range"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(level=(info|warn|warning|debug)|entry too far behind|timestamp too old|context canceled|going away|tail client|quotas.grafana.app|failed to update managedFields)\"[$__auto]))",
+                        "legendFormat": "{{host}} containers",
+                        "queryType": "range"
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayMode": "gradient",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 14,
+                "minVizWidth": 8,
+                "namePlacement": "left",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "decimals": 0,
+                  "min": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^strawhats( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^monitoring( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^immich( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^wikijs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^docs-automation( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^edge( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^pbs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#A3E635",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "Errors · Over Time",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"journal\", level=~\"error|err|crit|alert|emerg\"}[$__auto]))",
+                        "legendFormat": "{{host}} journal",
+                        "queryType": "range"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum by (host) (count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(level=(info|warn|warning|debug)|entry too far behind|timestamp too old|context canceled|going away|tail client|quotas.grafana.app|failed to update managedFields)\"[$__auto]))",
+                        "legendFormat": "{{host}} containers",
+                        "queryType": "range"
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "multi",
+                  "sort": "desc"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "bars",
+                    "fillOpacity": 70,
+                    "gradientMode": "opacity",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "smooth",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "spanNulls": true,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "normal"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^strawhats( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^monitoring( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^immich( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^wikijs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^docs-automation( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^edge( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "^pbs( .*)?$"
+                    },
+                    "properties": [
+                      {
+                        "id": "color",
+                        "value": {
+                          "fixedColor": "#A3E635",
+                          "mode": "fixed"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "🔎 Noisiest Containers · Errors",
+          "description": "Which container produces the error lines. Start here when Container errors is high.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "topk(10, sum by (host, container) (count_over_time({host=~\"$host\", job=\"docker\"} |~ \"(?i)(level=error|\\\\berror\\\\b|fatal|panic)\" !~ \"(level=(info|warn|warning|debug)|entry too far behind|timestamp too old|context canceled|going away|tail client|quotas.grafana.app|failed to update managedFields)\"[$__range])))",
+                        "legendFormat": "",
+                        "queryType": "instant"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "organize",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {
+                        "Time": true
+                      },
+                      "indexByName": {
+                        "Value": 2,
+                        "Value #A": 2,
+                        "container": 1,
+                        "host": 0
+                      },
+                      "renameByName": {
+                        "Value": "Lines",
+                        "Value #A": "Lines",
+                        "container": "Container",
+                        "host": "Host"
+                      }
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": true,
+                    "displayName": "Lines"
+                  }
+                ]
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "left",
+                    "cellOptions": {
+                      "type": "auto"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Lines"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "mode": "gradient",
+                          "type": "gauge",
+                          "valueDisplayMode": "text"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "continuous-YlRd"
+                        }
+                      },
+                      {
+                        "id": "min",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Host"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "docs-automation": {
+                                "color": "#F472B6",
+                                "index": 4,
+                                "text": "docs-automation"
+                              },
+                              "edge": {
+                                "color": "#34D399",
+                                "index": 5,
+                                "text": "edge"
+                              },
+                              "immich": {
+                                "color": "#C084FC",
+                                "index": 2,
+                                "text": "immich"
+                              },
+                              "monitoring": {
+                                "color": "#00D9FF",
+                                "index": 1,
+                                "text": "monitoring"
+                              },
+                              "pbs": {
+                                "color": "#A3E635",
+                                "index": 6,
+                                "text": "pbs"
+                              },
+                              "strawhats": {
+                                "color": "#60A5FA",
+                                "index": 0,
+                                "text": "strawhats"
+                              },
+                              "wikijs": {
+                                "color": "#FFB020",
+                                "index": 3,
+                                "text": "wikijs"
+                              }
+                            },
+                            "type": "value"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "id": 7,
+          "title": "🔎 Noisiest Services · Journal Errors",
+          "description": "Which systemd service logs errors.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "topk(10, sum by (host, unit) (count_over_time({host=~\"$host\", job=\"journal\", level=~\"error|err|crit|alert|emerg\"}[$__range])))",
+                        "legendFormat": "",
+                        "queryType": "instant"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "organize",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {
+                        "Time": true
+                      },
+                      "indexByName": {
+                        "Value": 2,
+                        "Value #A": 2,
+                        "host": 0,
+                        "unit": 1
+                      },
+                      "renameByName": {
+                        "Value": "Lines",
+                        "Value #A": "Lines",
+                        "host": "Host",
+                        "unit": "Unit"
+                      }
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": true,
+                    "displayName": "Lines"
+                  }
+                ]
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "left",
+                    "cellOptions": {
+                      "type": "auto"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Lines"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "mode": "gradient",
+                          "type": "gauge",
+                          "valueDisplayMode": "text"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "continuous-YlRd"
+                        }
+                      },
+                      {
+                        "id": "min",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Host"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "docs-automation": {
+                                "color": "#F472B6",
+                                "index": 4,
+                                "text": "docs-automation"
+                              },
+                              "edge": {
+                                "color": "#34D399",
+                                "index": 5,
+                                "text": "edge"
+                              },
+                              "immich": {
+                                "color": "#C084FC",
+                                "index": 2,
+                                "text": "immich"
+                              },
+                              "monitoring": {
+                                "color": "#00D9FF",
+                                "index": 1,
+                                "text": "monitoring"
+                              },
+                              "pbs": {
+                                "color": "#A3E635",
+                                "index": 6,
+                                "text": "pbs"
+                              },
+                              "strawhats": {
+                                "color": "#60A5FA",
+                                "index": 0,
+                                "text": "strawhats"
+                              },
+                              "wikijs": {
+                                "color": "#FFB020",
+                                "index": 3,
+                                "text": "wikijs"
+                              }
+                            },
+                            "type": "value"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "Request Success",
+          "description": "Share of Traefik requests answered below 400 (302 = sent to the Authelia login, counted as fine).",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "100 * sum(count_over_time({host=\"edge\", file=\"access.log\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` | status < 400 [$__range])) / sum(count_over_time({host=\"edge\", file=\"access.log\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` [$__range]))",
+                        "legendFormat": "",
+                        "queryType": "instant"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "gauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showThresholdLabels": false,
+                "showThresholdMarkers": false,
+                "sizing": "auto"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#FB7185"
+                      },
+                      {
+                        "value": 80,
+                        "color": "#FFB020"
+                      },
+                      {
+                        "value": 95,
+                        "color": "#34D399"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "Requests",
+          "description": "All requests through Traefik in the time range.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "loki",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "${ds}"
+                      },
+                      "spec": {
+                        "expr": "sum(count_over_time({host=\"edge\", file=\"access.log\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` [$__range]))",
+                        "legendFormat": "",
+                        "queryType": "instant"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
+                  },
+                  "noValue": "0"
+                },
                 "overrides": []
               }
             }

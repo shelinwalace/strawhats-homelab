@@ -5,17 +5,18 @@
     "name": "strawhats-backup-neon",
     "namespace": "default",
     "uid": "2f7d2759-81e4-4700-adbc-13b51c176364",
-    "resourceVersion": "1795951248810017",
-    "generation": 3,
+    "resourceVersion": "1796309959123014",
+    "generation": 8,
     "creationTimestamp": "2026-11-28T01:09:36Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "784586444709888"
     },
     "annotations": {
       "grafana.app/createdBy": "user:ag3psx0lijpxca",
+      "grafana.app/message": "v9",
       "grafana.app/saved-from-ui": "Grafana v13.3.0 (6f8ce3c693)",
       "grafana.app/updatedBy": "user:ag3psx0lijpxca",
-      "grafana.app/updatedTimestamp": "2026-11-29T11:20:48Z"
+      "grafana.app/updatedTimestamp": "2026-12-03T14:59:19Z"
     }
   },
   "spec": {
@@ -36,10 +37,7 @@
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
           "name": "Annotations & Alerts",
-          "builtIn": true,
-          "legacyOptions": {
-            "type": "dashboard"
-          }
+          "builtIn": true
         }
       }
     ],
@@ -71,8 +69,8 @@
                       "spec": {
                         "expr": "strawhats_backup_job_last_success{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -87,7 +85,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -109,14 +107,33 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
-                  "color": {
-                    "mode": "thresholds"
-                  },
+                  "mappings": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "FAILED",
+                          "color": "#FB7185",
+                          "index": 2
+                        },
+                        "1": {
+                          "text": "SUCCESS",
+                          "color": "#2DD4BF",
+                          "index": 0
+                        },
+                        "0.5": {
+                          "text": "WARNINGS",
+                          "color": "#FFB020",
+                          "index": 1
+                        }
+                      }
+                    }
+                  ],
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#FB7185"
                       },
                       {
@@ -129,743 +146,8 @@
                       }
                     ]
                   },
-                  "mappings": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "1": {
-                          "text": "SUCCESS",
-                          "color": "#2DD4BF",
-                          "index": 0
-                        },
-                        "0.5": {
-                          "text": "WARNINGS",
-                          "color": "#FFB020",
-                          "index": 1
-                        },
-                        "0": {
-                          "text": "FAILED",
-                          "color": "#FB7185",
-                          "index": 2
-                        }
-                      }
-                    }
-                  ]
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-2": {
-        "kind": "Panel",
-        "spec": {
-          "id": 2,
-          "title": "⏱ Last Backup Started",
-          "description": "When the nightly job last started (01:30).",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "strawhats_backup_job_last_start_timestamp_seconds{job=\"strawhats\"} * 1000",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "colorMode": "value",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "dateTimeFromNow",
                   "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#60A5FA"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#60A5FA"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-3": {
-        "kind": "Panel",
-        "spec": {
-          "id": 3,
-          "title": "◆ Restore Points",
-          "description": "Snapshots kept in PBS across all guests and the host (7 daily / 4 weekly / 6 monthly per group).",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "sum(strawhats_backup_snapshot_count{job=\"strawhats\"})",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "",
-            "spec": {
-              "options": {
-                "colorMode": "value",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "short",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#C084FC"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-4": {
-        "kind": "Panel",
-        "spec": {
-          "id": 4,
-          "title": "Backup Age · of 26 h limit",
-          "description": "Stalest guest's newest backup as a share of the 26 h alert limit.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * (time() - min(strawhats_backup_last_timestamp_seconds{job=\"strawhats\"})) / 93600",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-5": {
-        "kind": "Panel",
-        "spec": {
-          "id": 5,
-          "title": "Restore Points · of target",
-          "description": "Kept snapshots vs. the full retention (17 per group). Fills up over the first 6 months.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * sum(strawhats_backup_snapshot_count{job=\"strawhats\"}) / (count(strawhats_backup_snapshot_count{job=\"strawhats\"}) * 17)",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#C084FC"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-6": {
-        "kind": "Panel",
-        "spec": {
-          "id": 6,
-          "title": "PBS · Datastore Used",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * strawhats_backup_datastore_used_bytes{job=\"strawhats\"} / strawhats_backup_datastore_total_bytes{job=\"strawhats\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#FFB020"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#FFB020"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-7": {
-        "kind": "Panel",
-        "spec": {
-          "id": 7,
-          "title": "Off-site Age · of 32 h limit",
-          "description": "Stalest off-site copy as a share of the 32 h alert limit.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * (time() - min(strawhats_offsite_last_timestamp_seconds{job=\"strawhats\"})) / 115200",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-8": {
-        "kind": "Panel",
-        "spec": {
-          "id": 8,
-          "title": "Guests · Verified",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * count(strawhats_backup_last_verify_state{job=\"strawhats\"} == 1) / count(strawhats_backup_last_verify_state{job=\"strawhats\"})",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#C084FC"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-9": {
-        "kind": "Panel",
-        "spec": {
-          "id": 9,
-          "title": "Off-site · Copies in B2",
-          "description": "Off-site snapshots as a share of local ones.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * sum(strawhats_offsite_snapshot_count{job=\"strawhats\"}) / sum(strawhats_backup_snapshot_count{job=\"strawhats\"})",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#FFB020"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#FFB020"
-                      }
-                    ]
+                    "mode": "thresholds"
                   }
                 },
                 "overrides": []
@@ -898,8 +180,8 @@
                       "spec": {
                         "expr": "100 * strawhats_backup_datastore_used_bytes{job=\"strawhats\"} / strawhats_backup_datastore_total_bytes{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -914,9 +196,20 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "gauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
+                "barShape": "flat",
+                "barWidthFactor": 0.5,
+                "effects": {
+                  "barGlow": false,
+                  "centerGlow": false,
+                  "gradient": false
+                },
+                "endpointMarker": "point",
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -924,30 +217,32 @@
                   "fields": "",
                   "values": false
                 },
-                "orientation": "auto",
+                "segmentCount": 1,
+                "segmentSpacing": 0.3,
+                "shape": "gauge",
                 "showThresholdLabels": false,
                 "showThresholdMarkers": false,
                 "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
+                "sparkline": false,
+                "textMode": "auto"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "percent",
                   "min": 0,
                   "max": 100,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#FACC15"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#FACC15"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#FACC15"
                   }
                 },
                 "overrides": []
@@ -980,8 +275,8 @@
                       "spec": {
                         "expr": "(time() - min(strawhats_backup_last_timestamp_seconds{job=\"strawhats\"})) / 3600",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -996,9 +291,20 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "gauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
+                "barShape": "flat",
+                "barWidthFactor": 0.5,
+                "effects": {
+                  "barGlow": false,
+                  "centerGlow": false,
+                  "gradient": false
+                },
+                "endpointMarker": "point",
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -1006,32 +312,34 @@
                   "fields": "",
                   "values": false
                 },
-                "orientation": "auto",
+                "segmentCount": 1,
+                "segmentSpacing": 0.3,
+                "shape": "gauge",
                 "showThresholdLabels": false,
                 "showThresholdMarkers": false,
                 "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
+                "sparkline": false,
+                "textMode": "auto"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "h",
+                  "decimals": 1,
                   "min": 0,
                   "max": 48,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#60A5FA"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#60A5FA"
                       }
                     ]
                   },
-                  "decimals": 1
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#60A5FA"
+                  }
                 },
                 "overrides": []
               }
@@ -1063,8 +371,8 @@
                       "spec": {
                         "expr": "(time() - min(strawhats_offsite_last_timestamp_seconds{job=\"strawhats\"})) / 3600",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1079,9 +387,20 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "gauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
+                "barShape": "flat",
+                "barWidthFactor": 0.5,
+                "effects": {
+                  "barGlow": false,
+                  "centerGlow": false,
+                  "gradient": false
+                },
+                "endpointMarker": "point",
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -1089,32 +408,34 @@
                   "fields": "",
                   "values": false
                 },
-                "orientation": "auto",
+                "segmentCount": 1,
+                "segmentSpacing": 0.3,
+                "shape": "gauge",
                 "showThresholdLabels": false,
                 "showThresholdMarkers": false,
                 "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
+                "sparkline": false,
+                "textMode": "auto"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "h",
+                  "decimals": 1,
                   "min": 0,
                   "max": 48,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#00D9FF"
                       }
                     ]
                   },
-                  "decimals": 1
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
+                  }
                 },
                 "overrides": []
               }
@@ -1146,8 +467,8 @@
                       "spec": {
                         "expr": "strawhats_backup_job_last_duration_seconds{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1162,9 +483,20 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "gauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
+                "barShape": "flat",
+                "barWidthFactor": 0.5,
+                "effects": {
+                  "barGlow": false,
+                  "centerGlow": false,
+                  "gradient": false
+                },
+                "endpointMarker": "point",
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -1172,30 +504,32 @@
                   "fields": "",
                   "values": false
                 },
-                "orientation": "auto",
+                "segmentCount": 1,
+                "segmentSpacing": 0.3,
+                "shape": "gauge",
                 "showThresholdLabels": false,
                 "showThresholdMarkers": false,
                 "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
+                "sparkline": false,
+                "textMode": "auto"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "s",
                   "min": 0,
                   "max": 300,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#C084FC"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
                   }
                 },
                 "overrides": []
@@ -1228,8 +562,8 @@
                       "spec": {
                         "expr": "strawhats_backup_datastore_used_bytes{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1244,7 +578,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1266,18 +600,18 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#C084FC"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
                   }
                 },
                 "overrides": []
@@ -1310,8 +644,8 @@
                       "spec": {
                         "expr": "strawhats_backup_datastore_avail_bytes{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1326,7 +660,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1348,18 +682,18 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
                   }
                 },
                 "overrides": []
@@ -1392,8 +726,8 @@
                       "spec": {
                         "expr": "sum(strawhats_offsite_snapshot_count{job=\"strawhats\"})",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1408,7 +742,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1430,18 +764,18 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#60A5FA"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#60A5FA"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#60A5FA"
                   }
                 },
                 "overrides": []
@@ -1474,8 +808,8 @@
                       "spec": {
                         "expr": "sum(strawhats_backup_last_size_bytes{job=\"strawhats\"})",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1490,7 +824,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1512,18 +846,18 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#FFB020"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#FFB020"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#FFB020"
                   }
                 },
                 "overrides": []
@@ -1556,8 +890,8 @@
                       "spec": {
                         "expr": "min(strawhats_backup_last_verify_state{job=\"strawhats\"})",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Verification"
+                        "legendFormat": "Verification",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1577,8 +911,8 @@
                       "spec": {
                         "expr": "strawhats_backup_datastore_active{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "PBS"
+                        "legendFormat": "PBS",
+                        "range": false
                       }
                     },
                     "refId": "B",
@@ -1598,8 +932,8 @@
                       "spec": {
                         "expr": "strawhats_offsite_list_success{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Off-site B2"
+                        "legendFormat": "Off-site B2",
+                        "range": false
                       }
                     },
                     "refId": "C",
@@ -1619,8 +953,8 @@
                       "spec": {
                         "expr": "min(strawhats_offsite_last_verify_state{job=\"strawhats\"})",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Off-site verify"
+                        "legendFormat": "Off-site verify",
+                        "range": false
                       }
                     },
                     "refId": "D",
@@ -1640,8 +974,8 @@
                       "spec": {
                         "expr": "strawhats_offsite_unencrypted_snapshots{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Encryption"
+                        "legendFormat": "Encryption",
+                        "range": false
                       }
                     },
                     "refId": "E",
@@ -1661,8 +995,8 @@
                       "spec": {
                         "expr": "strawhats_backup_host_service_success{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Host config"
+                        "legendFormat": "Host config",
+                        "range": false
                       }
                     },
                     "refId": "F",
@@ -1682,8 +1016,8 @@
                       "spec": {
                         "expr": "strawhats_backup_exporter_success{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Exporter"
+                        "legendFormat": "Exporter",
+                        "range": false
                       }
                     },
                     "refId": "G",
@@ -1703,8 +1037,8 @@
                       "spec": {
                         "expr": "time() - strawhats_backup_exporter_timestamp_seconds{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Data age"
+                        "legendFormat": "Data age",
+                        "range": false
                       }
                     },
                     "refId": "H",
@@ -1719,7 +1053,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1735,28 +1069,28 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value_and_name",
-                "wideLayout": true,
                 "text": {
-                  "valueSize": 26,
-                  "titleSize": 18
-                }
+                  "titleSize": 18,
+                  "valueSize": 26
+                },
+                "textMode": "value_and_name",
+                "wideLayout": true
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
                   }
                 },
                 "overrides": [
@@ -1778,32 +1112,32 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "VERIFIED",
-                                "color": "#34D399",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "PENDING",
                                 "color": "#FFB020",
-                                "index": 1
+                                "index": 1,
+                                "text": "PENDING"
+                              },
+                              "1": {
+                                "color": "#34D399",
+                                "index": 0,
+                                "text": "VERIFIED"
                               },
                               "-1": {
-                                "text": "FAILED",
                                 "color": "#FB7185",
-                                "index": 2
+                                "index": 2,
+                                "text": "FAILED"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -1826,27 +1160,27 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "ONLINE",
-                                "color": "#00D9FF",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "OFFLINE",
                                 "color": "#FB7185",
-                                "index": 1
+                                "index": 1,
+                                "text": "OFFLINE"
+                              },
+                              "1": {
+                                "color": "#00D9FF",
+                                "index": 0,
+                                "text": "ONLINE"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -1869,27 +1203,27 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "ONLINE",
-                                "color": "#2DD4BF",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "UNREACHABLE",
                                 "color": "#FB7185",
-                                "index": 1
+                                "index": 1,
+                                "text": "UNREACHABLE"
+                              },
+                              "1": {
+                                "color": "#2DD4BF",
+                                "index": 0,
+                                "text": "ONLINE"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#2DD4BF"
+                          "fixedColor": "#2DD4BF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -1912,32 +1246,32 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "VERIFIED",
-                                "color": "#34D399",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "PENDING",
                                 "color": "#FFB020",
-                                "index": 1
+                                "index": 1,
+                                "text": "PENDING"
+                              },
+                              "1": {
+                                "color": "#34D399",
+                                "index": 0,
+                                "text": "VERIFIED"
                               },
                               "-1": {
-                                "text": "FAILED",
                                 "color": "#FB7185",
-                                "index": 2
+                                "index": 2,
+                                "text": "FAILED"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -1960,14 +1294,14 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
                               "0": {
-                                "text": "ALL",
                                 "color": "#C084FC",
-                                "index": 0
+                                "index": 0,
+                                "text": "ALL"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
@@ -1983,12 +1317,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#C084FC"
+                              "color": "#C084FC",
+                              "value": 0
                             },
                             {
-                              "value": 1,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 1
                             }
                           ]
                         }
@@ -2013,27 +1347,27 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "SUCCESS",
-                                "color": "#2DD4BF",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "FAILED",
                                 "color": "#FB7185",
-                                "index": 1
+                                "index": 1,
+                                "text": "FAILED"
+                              },
+                              "1": {
+                                "color": "#2DD4BF",
+                                "index": 0,
+                                "text": "SUCCESS"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#2DD4BF"
+                          "fixedColor": "#2DD4BF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2056,27 +1390,27 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "ALL OK",
-                                "color": "#A3E635",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "DEGRADED",
                                 "color": "#FFB020",
-                                "index": 1
+                                "index": 1,
+                                "text": "DEGRADED"
+                              },
+                              "1": {
+                                "color": "#A3E635",
+                                "index": 0,
+                                "text": "ALL OK"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#A3E635"
+                          "fixedColor": "#A3E635",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2107,12 +1441,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#FACC15"
+                              "color": "#FACC15",
+                              "value": 0
                             },
                             {
-                              "value": 900,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 900
                             }
                           ]
                         }
@@ -2153,8 +1487,8 @@
                       "spec": {
                         "expr": "strawhats_backup_last_size_bytes{job=\"strawhats\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "{{name}}"
+                        "legendFormat": "{{name}}",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2169,7 +1503,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "legend": {
@@ -2191,17 +1525,17 @@
                 "defaults": {
                   "unit": "bytes",
                   "min": 0,
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2227,6 +1561,7 @@
                       "type": "linear"
                     },
                     "showPoints": "never",
+                    "showValues": false,
                     "spanNulls": true,
                     "stacking": {
                       "group": "A",
@@ -2247,8 +1582,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2262,8 +1597,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2277,8 +1612,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2292,8 +1627,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2307,8 +1642,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2322,8 +1657,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2334,11 +1669,94 @@
           }
         }
       },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "⏱ Last Backup Started",
+          "description": "When the nightly job last started (01:30).",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "strawhats_backup_job_last_start_timestamp_seconds{job=\"strawhats\"} * 1000",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "dateTimeFromNow",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#60A5FA"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#60A5FA"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
       "panel-20": {
         "kind": "Panel",
         "spec": {
           "id": 20,
           "title": "▤ Backup Inventory · Live",
+          "description": "",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2495,18 +1913,12 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "cellHeight": "md",
-                "footer": {
-                  "fields": "",
-                  "reducer": [
-                    "sum"
-                  ],
-                  "show": false
-                },
-                "showHeader": true
+                "showHeader": true,
+                "zebraStriping": false
               },
               "fieldConfig": {
                 "defaults": {
@@ -2514,7 +1926,7 @@
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "green"
                       }
                     ]
@@ -2526,6 +1938,9 @@
                     "align": "left",
                     "cellOptions": {
                       "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
                     },
                     "inspect": false
                   }
@@ -2557,7 +1972,8 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "color": "#2DD4BF"
+                              "color": "#2DD4BF",
+                              "value": 0
                             },
                             {
                               "color": "#FFB020",
@@ -2585,8 +2001,8 @@
                       {
                         "id": "custom.cellOptions",
                         "value": {
-                          "type": "gauge",
                           "mode": "gradient",
+                          "type": "gauge",
                           "valueDisplayMode": "text"
                         }
                       },
@@ -2615,8 +2031,8 @@
                       {
                         "id": "custom.cellOptions",
                         "value": {
-                          "type": "gauge",
                           "mode": "basic",
+                          "type": "gauge",
                           "valueDisplayMode": "text"
                         }
                       },
@@ -2631,8 +2047,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2686,19 +2102,19 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "vm": {
-                                "text": "VM",
-                                "color": "#C084FC",
-                                "index": 0
-                              },
                               "ct": {
-                                "text": "LXC",
                                 "color": "#00D9FF",
-                                "index": 1
+                                "index": 1,
+                                "text": "LXC"
+                              },
+                              "vm": {
+                                "color": "#C084FC",
+                                "index": 0,
+                                "text": "VM"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
@@ -2740,8 +2156,8 @@
                       "spec": {
                         "expr": "strawhats_backup_last_size_bytes{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "{{name}}"
+                        "legendFormat": "{{name}}",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -2756,13 +2172,22 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "piechart",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
-                "pieType": "donut",
                 "displayLabels": [
                   "percent"
                 ],
+                "legend": {
+                  "displayMode": "table",
+                  "placement": "right",
+                  "showLegend": true,
+                  "values": [
+                    "value",
+                    "percent"
+                  ]
+                },
+                "pieType": "donut",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -2770,26 +2195,19 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": true,
-                  "displayMode": "table",
-                  "placement": "right",
-                  "values": [
-                    "value",
-                    "percent"
-                  ]
-                },
+                "sort": "desc",
                 "tooltip": {
+                  "hideZeros": false,
                   "mode": "single",
-                  "sort": "none",
-                  "hideZeros": false
+                  "sort": "none"
                 }
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
                   "color": {
-                    "mode": "palette-classic"
+                    "mode": "palette-classic",
+                    "fixedColor": "#73BF69"
                   },
                   "custom": {
                     "hideFrom": {
@@ -2809,8 +2227,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2824,8 +2242,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2839,8 +2257,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2854,8 +2272,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2869,8 +2287,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2884,8 +2302,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2920,8 +2338,8 @@
                       "spec": {
                         "expr": "(time() - strawhats_backup_last_timestamp_seconds{job=\"strawhats\"}) / 3600",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "{{name}}"
+                        "legendFormat": "{{name}}",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -2936,18 +2354,21 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "displayMode": "gradient",
-                "orientation": "horizontal",
-                "namePlacement": "left",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
                 "minVizHeight": 16,
                 "minVizWidth": 8,
-                "maxVizHeight": 300,
+                "namePlacement": "left",
+                "orientation": "horizontal",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -2955,26 +2376,21 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "h",
                   "min": 0,
                   "max": 48,
-                  "color": {
-                    "mode": "thresholds"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#2DD4BF"
                       },
                       {
@@ -2986,6 +2402,9 @@
                         "color": "#FB7185"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
                   }
                 },
                 "overrides": []
@@ -3018,8 +2437,8 @@
                       "spec": {
                         "expr": "strawhats_backup_snapshot_count{job=\"strawhats\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "{{name}}"
+                        "legendFormat": "{{name}}",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -3034,18 +2453,21 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "displayMode": "gradient",
-                "orientation": "horizontal",
-                "namePlacement": "left",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
                 "minVizHeight": 16,
                 "minVizWidth": 8,
-                "maxVizHeight": 300,
+                "namePlacement": "left",
+                "orientation": "horizontal",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -3053,29 +2475,27 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
                   "min": 0,
                   "max": 17,
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   }
                 },
                 "overrides": [
@@ -3088,8 +2508,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3103,8 +2523,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#C084FC"
+                          "fixedColor": "#C084FC",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3118,8 +2538,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3133,8 +2553,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3148,8 +2568,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3163,8 +2583,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#60A5FA"
+                          "fixedColor": "#60A5FA",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3199,8 +2619,8 @@
                       "spec": {
                         "expr": "(time() - strawhats_offsite_last_timestamp_seconds{job=\"strawhats\"}) / 3600",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "{{name}}"
+                        "legendFormat": "{{name}}",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -3215,18 +2635,21 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "displayMode": "gradient",
-                "orientation": "horizontal",
-                "namePlacement": "left",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
                 "minVizHeight": 16,
                 "minVizWidth": 8,
-                "maxVizHeight": 300,
+                "namePlacement": "left",
+                "orientation": "horizontal",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -3234,26 +2657,21 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "h",
                   "min": 0,
                   "max": 48,
-                  "color": {
-                    "mode": "thresholds"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#00D9FF"
                       },
                       {
@@ -3265,6 +2683,9 @@
                         "color": "#FB7185"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
                   }
                 },
                 "overrides": []
@@ -3297,8 +2718,8 @@
                       "spec": {
                         "expr": "strawhats_backup_datastore_used_bytes{job=\"strawhats\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "ssd-store used"
+                        "legendFormat": "ssd-store used",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -3313,7 +2734,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "legend": {
@@ -3335,17 +2756,17 @@
                 "defaults": {
                   "unit": "bytes",
                   "min": 0,
-                  "color": {
-                    "mode": "continuous-BlPu"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#C084FC"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "continuous-BlPu"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -3371,6 +2792,7 @@
                       "type": "linear"
                     },
                     "showPoints": "never",
+                    "showValues": false,
                     "spanNulls": true,
                     "stacking": {
                       "group": "A",
@@ -3411,8 +2833,8 @@
                       "spec": {
                         "expr": "strawhats_backup_job_last_duration_seconds{job=\"strawhats\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "last vzdump run"
+                        "legendFormat": "last vzdump run",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -3427,7 +2849,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "",
+            "version": "13.3.0",
             "spec": {
               "options": {
                 "legend": {
@@ -3449,17 +2871,17 @@
                 "defaults": {
                   "unit": "s",
                   "min": 0,
-                  "color": {
-                    "mode": "continuous-GrYlRd"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": null,
+                        "value": 0,
                         "color": "#34D399"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "continuous-GrYlRd"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -3485,6 +2907,7 @@
                       "type": "linear"
                     },
                     "showPoints": "never",
+                    "showValues": false,
                     "spanNulls": true,
                     "stacking": {
                       "group": "A",
@@ -3493,6 +2916,646 @@
                     "thresholdsStyle": {
                       "mode": "off"
                     }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "◆ Restore Points",
+          "description": "Snapshots kept in PBS across all guests and the host (7 daily / 4 weekly / 6 monthly per group).",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "sum(strawhats_backup_snapshot_count{job=\"strawhats\"})",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#C084FC"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Backup Age · of 26 h limit",
+          "description": "Stalest guest's newest backup as a share of the 26 h alert limit.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * (time() - min(strawhats_backup_last_timestamp_seconds{job=\"strawhats\"})) / 93600",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "Restore Points · of target",
+          "description": "Kept snapshots vs. the full retention (17 per group). Fills up over the first 6 months.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * sum(strawhats_backup_snapshot_count{job=\"strawhats\"}) / (count(strawhats_backup_snapshot_count{job=\"strawhats\"}) * 17)",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#C084FC"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "PBS · Datastore Used",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * strawhats_backup_datastore_used_bytes{job=\"strawhats\"} / strawhats_backup_datastore_total_bytes{job=\"strawhats\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#FFB020"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#FFB020"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "id": 7,
+          "title": "Off-site Age · of 32 h limit",
+          "description": "Stalest off-site copy as a share of the 32 h alert limit.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * (time() - min(strawhats_offsite_last_timestamp_seconds{job=\"strawhats\"})) / 115200",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "Guests · Verified",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * count(strawhats_backup_last_verify_state{job=\"strawhats\"} == 1) / count(strawhats_backup_last_verify_state{job=\"strawhats\"})",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#C084FC"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "Off-site · Copies in B2",
+          "description": "Off-site snapshots as a share of local ones.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * sum(strawhats_offsite_snapshot_count{job=\"strawhats\"}) / sum(strawhats_backup_snapshot_count{job=\"strawhats\"})",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "13.3.0",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "textMode": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "#FFB020"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#FFB020"
                   }
                 },
                 "overrides": []
@@ -3560,7 +3623,7 @@
                         "x": 12,
                         "y": 0,
                         "width": 4,
-                        "height": 3,
+                        "height": 2,
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-4"
@@ -3573,7 +3636,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 4,
-                        "height": 3,
+                        "height": 2,
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-5"
@@ -3586,7 +3649,7 @@
                         "x": 20,
                         "y": 0,
                         "width": 4,
-                        "height": 3,
+                        "height": 2,
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-6"
@@ -3597,7 +3660,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 12,
-                        "y": 3,
+                        "y": 2,
                         "width": 4,
                         "height": 3,
                         "element": {
@@ -3610,7 +3673,7 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 16,
-                        "y": 3,
+                        "y": 2,
                         "width": 4,
                         "height": 3,
                         "element": {
@@ -3623,12 +3686,38 @@
                       "kind": "GridLayoutItem",
                       "spec": {
                         "x": 20,
-                        "y": 3,
+                        "y": 2,
                         "width": 4,
                         "height": 3,
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-9"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 12,
+                        "y": 5,
+                        "width": 4,
+                        "height": 12,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-18"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 16,
+                        "y": 5,
+                        "width": 8,
+                        "height": 12,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-19"
                         }
                       }
                     },
@@ -3733,32 +3822,6 @@
                         "element": {
                           "kind": "ElementReference",
                           "name": "panel-17"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 12,
-                        "y": 6,
-                        "width": 4,
-                        "height": 11,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "panel-18"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "GridLayoutItem",
-                      "spec": {
-                        "x": 16,
-                        "y": 6,
-                        "width": 8,
-                        "height": 11,
-                        "element": {
-                          "kind": "ElementReference",
-                          "name": "panel-19"
                         }
                       }
                     }

@@ -5,8 +5,8 @@
     "name": "strawhats-zfs-nvme-neon",
     "namespace": "default",
     "uid": "de3785fa-c8f2-4ce6-b8ab-1ecc030f7daf",
-    "resourceVersion": "1795976519519014",
-    "generation": 2,
+    "resourceVersion": "1796310379219991",
+    "generation": 3,
     "creationTimestamp": "2026-11-23T00:18:44Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "3463444520853504"
@@ -15,7 +15,7 @@
       "grafana.app/createdBy": "user:ag3psx0lijpxca",
       "grafana.app/saved-from-ui": "Grafana v13.3.0 (6f8ce3c693)",
       "grafana.app/updatedBy": "user:ag3psx0lijpxca",
-      "grafana.app/updatedTimestamp": "2026-11-29T18:21:59Z"
+      "grafana.app/updatedTimestamp": "2026-12-03T15:06:19Z"
     }
   },
   "spec": {
@@ -73,8 +73,8 @@
                       "spec": {
                         "expr": "100 * strawhats_zpool_allocated_bytes{pool=\"vm_storage\"} / strawhats_zpool_size_bytes{pool=\"vm_storage\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -92,6 +92,9 @@
             "version": "",
             "spec": {
               "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -99,22 +102,16 @@
                   "fields": "",
                   "values": false
                 },
-                "orientation": "auto",
                 "showThresholdLabels": false,
                 "showThresholdMarkers": false,
-                "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
+                "sizing": "auto"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "percent",
+                  "decimals": 1,
                   "min": 0,
                   "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "thresholds"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -131,736 +128,9 @@
                         "color": "#FB7185"
                       }
                     ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-2": {
-        "kind": "Panel",
-        "spec": {
-          "id": 2,
-          "title": "ARC Hit Ratio",
-          "description": "Reads served from RAM instead of the NVMe drives. Above ~90% is excellent.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * sum(rate(node_zfs_arc_hits{instance=\"192.168.0.100:9100\"}[5m])) / (sum(rate(node_zfs_arc_hits{instance=\"192.168.0.100:9100\"}[5m])) + sum(rate(node_zfs_arc_misses{instance=\"192.168.0.100:9100\"}[5m])))",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "gauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "orientation": "auto",
-                "showThresholdLabels": false,
-                "showThresholdMarkers": false,
-                "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
+                  },
                   "color": {
                     "mode": "thresholds"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#FB7185"
-                      },
-                      {
-                        "value": 70,
-                        "color": "#FFB020"
-                      },
-                      {
-                        "value": 90,
-                        "color": "#34D399"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-3": {
-        "kind": "Panel",
-        "spec": {
-          "id": 3,
-          "title": "NVMe 0 · Temp",
-          "description": "Composite temperature. Amber from 60 °C, red from 70 °C.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "strawhats_nvme_temperature_celsius{device=\"nvme0n1\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "gauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "orientation": "auto",
-                "showThresholdLabels": false,
-                "showThresholdMarkers": false,
-                "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "celsius",
-                  "min": 0,
-                  "max": 90,
-                  "decimals": 0,
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      },
-                      {
-                        "value": 60,
-                        "color": "#FFB020"
-                      },
-                      {
-                        "value": 70,
-                        "color": "#FB7185"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-4": {
-        "kind": "Panel",
-        "spec": {
-          "id": 4,
-          "title": "NVMe 1 · Temp",
-          "description": "Composite temperature. Amber from 60 °C, red from 70 °C.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "strawhats_nvme_temperature_celsius{device=\"nvme1n1\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "gauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "orientation": "auto",
-                "showThresholdLabels": false,
-                "showThresholdMarkers": false,
-                "sizing": "auto",
-                "minVizHeight": 75,
-                "minVizWidth": 75
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "celsius",
-                  "min": 0,
-                  "max": 90,
-                  "decimals": 0,
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#F472B6"
-                      },
-                      {
-                        "value": 60,
-                        "color": "#FFB020"
-                      },
-                      {
-                        "value": 70,
-                        "color": "#FB7185"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-5": {
-        "kind": "Panel",
-        "spec": {
-          "id": 5,
-          "title": "Pool · Used",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * strawhats_zpool_allocated_bytes{pool=\"vm_storage\"} / strawhats_zpool_size_bytes{pool=\"vm_storage\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#C084FC"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-6": {
-        "kind": "Panel",
-        "spec": {
-          "id": 6,
-          "title": "NVMe 0 · Spare Left",
-          "description": "Spare flash blocks left. Worry below 20%.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "strawhats_nvme_available_spare_percent{device=\"nvme0n1\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-7": {
-        "kind": "Panel",
-        "spec": {
-          "id": 7,
-          "title": "NVMe 1 · Spare Left",
-          "description": "Spare flash blocks left. Worry below 20%.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "strawhats_nvme_available_spare_percent{device=\"nvme1n1\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#F472B6"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#F472B6"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-8": {
-        "kind": "Panel",
-        "spec": {
-          "id": 8,
-          "title": "ARC · Filled",
-          "description": "ARC size as a share of its 8 GiB limit.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "100 * node_zfs_arc_size{instance=\"192.168.0.100:9100\"} / node_zfs_arc_c_max{instance=\"192.168.0.100:9100\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#34D399"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#34D399"
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-9": {
-        "kind": "Panel",
-        "spec": {
-          "id": 9,
-          "title": "NVMe 0 · Endurance Used",
-          "description": "Rated write endurance used. Worry from 70%.",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "eg3ptbkotlp8gc"
-                      },
-                      "spec": {
-                        "expr": "strawhats_nvme_percentage_used{device=\"nvme0n1\"}",
-                        "instant": true,
-                        "range": false,
-                        "legendFormat": ""
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "bargauge",
-            "version": "",
-            "spec": {
-              "options": {
-                "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
-                "minVizHeight": 10,
-                "minVizWidth": 8,
-                "maxVizHeight": 300,
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": null,
-                        "color": "#00D9FF"
-                      }
-                    ]
                   }
                 },
                 "overrides": []
@@ -893,8 +163,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_percentage_used{device=\"nvme1n1\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -913,14 +183,17 @@
             "spec": {
               "options": {
                 "displayMode": "basic",
-                "orientation": "horizontal",
-                "namePlacement": "hidden",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
                 "minVizHeight": 10,
                 "minVizWidth": 8,
-                "maxVizHeight": 300,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -928,23 +201,16 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "percent",
+                  "decimals": 1,
                   "min": 0,
                   "max": 100,
-                  "decimals": 1,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#F472B6"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -953,6 +219,10 @@
                         "color": "#F472B6"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#F472B6"
                   }
                 },
                 "overrides": []
@@ -985,8 +255,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_healthy{pool=\"vm_storage\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "Pool vm_storage"
+                        "legendFormat": "Pool vm_storage",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1006,8 +276,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_critical_warning{device=\"nvme0n1\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "NVMe 0 warning"
+                        "legendFormat": "NVMe 0 warning",
+                        "range": false
                       }
                     },
                     "refId": "B",
@@ -1027,8 +297,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_critical_warning{device=\"nvme1n1\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "NVMe 1 warning"
+                        "legendFormat": "NVMe 1 warning",
+                        "range": false
                       }
                     },
                     "refId": "C",
@@ -1048,8 +318,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_media_errors_total{device=\"nvme0n1\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "NVMe 0 errors"
+                        "legendFormat": "NVMe 0 errors",
+                        "range": false
                       }
                     },
                     "refId": "D",
@@ -1069,8 +339,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_media_errors_total{device=\"nvme1n1\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "NVMe 1 errors"
+                        "legendFormat": "NVMe 1 errors",
+                        "range": false
                       }
                     },
                     "refId": "E",
@@ -1090,8 +360,8 @@
                       "spec": {
                         "expr": "min(strawhats_nvme_scrape_success)",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "SMART read"
+                        "legendFormat": "SMART read",
+                        "range": false
                       }
                     },
                     "refId": "F",
@@ -1111,8 +381,8 @@
                       "spec": {
                         "expr": "max(time() - strawhats_nvme_export_timestamp_seconds)",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "NVMe data age"
+                        "legendFormat": "NVMe data age",
+                        "range": false
                       }
                     },
                     "refId": "G",
@@ -1132,8 +402,8 @@
                       "spec": {
                         "expr": "time() - node_textfile_mtime_seconds{job=\"strawhats\",file=\"/var/lib/node_exporter/textfile_collector/zfs.prom\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "ZFS data age"
+                        "legendFormat": "ZFS data age",
+                        "range": false
                       }
                     },
                     "refId": "H",
@@ -1164,20 +434,16 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value_and_name",
-                "wideLayout": true,
                 "text": {
-                  "valueSize": 26,
-                  "titleSize": 18
-                }
+                  "titleSize": 18,
+                  "valueSize": 26
+                },
+                "textMode": "value_and_name",
+                "wideLayout": true
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1186,6 +452,10 @@
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
                   }
                 },
                 "overrides": [
@@ -1211,27 +481,27 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "ONLINE",
-                                "color": "#2DD4BF",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "DEGRADED",
                                 "color": "#FB7185",
-                                "index": 1
+                                "index": 1,
+                                "text": "DEGRADED"
+                              },
+                              "1": {
+                                "color": "#2DD4BF",
+                                "index": 0,
+                                "text": "ONLINE"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#2DD4BF"
+                          "fixedColor": "#2DD4BF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -1258,14 +528,14 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
                               "0": {
-                                "text": "CLEAR",
                                 "color": "#00D9FF",
-                                "index": 0
+                                "index": 0,
+                                "text": "CLEAR"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
@@ -1281,12 +551,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#00D9FF"
+                              "color": "#00D9FF",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 1
                             }
                           ]
                         }
@@ -1315,14 +585,14 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
                               "0": {
-                                "text": "CLEAR",
                                 "color": "#F472B6",
-                                "index": 0
+                                "index": 0,
+                                "text": "CLEAR"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
@@ -1338,12 +608,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#F472B6"
+                              "color": "#F472B6",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 1
                             }
                           ]
                         }
@@ -1380,12 +650,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#34D399"
+                              "color": "#34D399",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 1
                             }
                           ]
                         }
@@ -1422,12 +692,12 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#34D399"
+                              "color": "#34D399",
+                              "value": null
                             },
                             {
-                              "value": 1,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 1
                             }
                           ]
                         }
@@ -1456,27 +726,27 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "value",
                             "options": {
-                              "1": {
-                                "text": "OK",
-                                "color": "#A3E635",
-                                "index": 0
-                              },
                               "0": {
-                                "text": "FAILED",
                                 "color": "#FB7185",
-                                "index": 1
+                                "index": 1,
+                                "text": "FAILED"
+                              },
+                              "1": {
+                                "color": "#A3E635",
+                                "index": 0,
+                                "text": "OK"
                               }
-                            }
+                            },
+                            "type": "value"
                           }
                         ]
                       },
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#A3E635"
+                          "fixedColor": "#A3E635",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -1511,16 +781,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#FACC15"
+                              "color": "#FACC15",
+                              "value": null
                             },
                             {
-                              "value": 120,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 120
                             },
                             {
-                              "value": 180,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 180
                             }
                           ]
                         }
@@ -1557,16 +827,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "#60A5FA"
+                              "color": "#60A5FA",
+                              "value": null
                             },
                             {
-                              "value": 120,
-                              "color": "#FFB020"
+                              "color": "#FFB020",
+                              "value": 120
                             },
                             {
-                              "value": 180,
-                              "color": "#FB7185"
+                              "color": "#FB7185",
+                              "value": 180
                             }
                           ]
                         }
@@ -1603,8 +873,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_healthy{pool=\"vm_storage\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1641,9 +911,23 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "short",
-                  "color": {
-                    "mode": "thresholds"
-                  },
+                  "mappings": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "DEGRADED",
+                          "color": "#FB7185",
+                          "index": 1
+                        },
+                        "1": {
+                          "text": "ONLINE",
+                          "color": "#2DD4BF",
+                          "index": 0
+                        }
+                      }
+                    }
+                  ],
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1657,23 +941,9 @@
                       }
                     ]
                   },
-                  "mappings": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "1": {
-                          "text": "ONLINE",
-                          "color": "#2DD4BF",
-                          "index": 0
-                        },
-                        "0": {
-                          "text": "DEGRADED",
-                          "color": "#FB7185",
-                          "index": 1
-                        }
-                      }
-                    }
-                  ]
+                  "color": {
+                    "mode": "thresholds"
+                  }
                 },
                 "overrides": []
               }
@@ -1705,8 +975,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_size_bytes{pool=\"vm_storage\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1743,10 +1013,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#00D9FF"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1755,6 +1021,10 @@
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
                   }
                 },
                 "overrides": []
@@ -1787,8 +1057,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_allocated_bytes{pool=\"vm_storage\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1825,10 +1095,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1837,6 +1103,10 @@
                         "color": "#C084FC"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
                   }
                 },
                 "overrides": []
@@ -1869,8 +1139,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_free_bytes{pool=\"vm_storage\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1907,10 +1177,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#34D399"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -1919,6 +1185,10 @@
                         "color": "#34D399"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#34D399"
                   }
                 },
                 "overrides": []
@@ -1951,8 +1221,8 @@
                       "spec": {
                         "expr": "node_zfs_arc_size{instance=\"192.168.0.100:9100\"}",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": ""
+                        "legendFormat": "",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -1989,10 +1259,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "bytes",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#FFB020"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2001,6 +1267,10 @@
                         "color": "#FFB020"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#FFB020"
                   }
                 },
                 "overrides": []
@@ -2033,8 +1303,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_allocated_bytes{pool=\"vm_storage\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "Allocated"
+                        "legendFormat": "Allocated",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2054,8 +1324,8 @@
                       "spec": {
                         "expr": "strawhats_zpool_free_bytes{pool=\"vm_storage\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "Free"
+                        "legendFormat": "Free",
+                        "range": true
                       }
                     },
                     "refId": "B",
@@ -2092,10 +1362,6 @@
                 "defaults": {
                   "unit": "bytes",
                   "min": 0,
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#C084FC"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2104,6 +1370,10 @@
                         "color": "#C084FC"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2149,8 +1419,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#34D399"
+                          "fixedColor": "#34D399",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2185,8 +1455,8 @@
                       "spec": {
                         "expr": "100 * strawhats_zpool_allocated_bytes{pool=\"vm_storage\"} / strawhats_zpool_size_bytes{pool=\"vm_storage\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "vm_storage"
+                        "legendFormat": "vm_storage",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2222,9 +1492,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "percent",
-                  "color": {
-                    "mode": "continuous-BlPu"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2233,6 +1500,9 @@
                         "color": "#C084FC"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "continuous-BlPu"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2298,8 +1568,8 @@
                       "spec": {
                         "expr": "100 * sum(rate(node_zfs_arc_hits{instance=\"192.168.0.100:9100\"}[5m])) / (sum(rate(node_zfs_arc_hits{instance=\"192.168.0.100:9100\"}[5m])) + sum(rate(node_zfs_arc_misses{instance=\"192.168.0.100:9100\"}[5m])))",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "Hit ratio"
+                        "legendFormat": "Hit ratio",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2319,8 +1589,8 @@
                       "spec": {
                         "expr": "node_zfs_arc_size{instance=\"192.168.0.100:9100\"}",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "ARC size"
+                        "legendFormat": "ARC size",
+                        "range": true
                       }
                     },
                     "refId": "B",
@@ -2356,10 +1626,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "percent",
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "#34D399"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2368,6 +1634,10 @@
                         "color": "#34D399"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#34D399"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2421,8 +1691,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#FFB020"
+                          "fixedColor": "#FFB020",
+                          "mode": "fixed"
                         }
                       },
                       {
@@ -2432,6 +1702,96 @@
                     ]
                   }
                 ]
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "ARC Hit Ratio",
+          "description": "Reads served from RAM instead of the NVMe drives. Above ~90% is excellent.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * sum(rate(node_zfs_arc_hits{instance=\"192.168.0.100:9100\"}[5m])) / (sum(rate(node_zfs_arc_hits{instance=\"192.168.0.100:9100\"}[5m])) + sum(rate(node_zfs_arc_misses{instance=\"192.168.0.100:9100\"}[5m])))",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "gauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showThresholdLabels": false,
+                "showThresholdMarkers": false,
+                "sizing": "auto"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#FB7185"
+                      },
+                      {
+                        "value": 70,
+                        "color": "#FFB020"
+                      },
+                      {
+                        "value": 90,
+                        "color": "#34D399"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
               }
             }
           }
@@ -2461,8 +1821,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_temperature_celsius",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "{{device}}"
+                        "legendFormat": "{{device}}",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2498,9 +1858,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "celsius",
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2513,6 +1870,9 @@
                         "color": "#FB7185"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2558,8 +1918,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2573,8 +1933,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2609,8 +1969,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_sensor_temperature_celsius",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "{{device}} · sensor {{sensor}}"
+                        "legendFormat": "{{device}} · sensor {{sensor}}",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2646,9 +2006,6 @@
               "fieldConfig": {
                 "defaults": {
                   "unit": "celsius",
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2661,6 +2018,9 @@
                         "color": "#FB7185"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2706,8 +2066,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2721,8 +2081,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2736,11 +2096,11 @@
                       {
                         "id": "custom.lineStyle",
                         "value": {
-                          "fill": "dash",
                           "dash": [
                             10,
                             10
-                          ]
+                          ],
+                          "fill": "dash"
                         }
                       }
                     ]
@@ -2775,8 +2135,8 @@
                       "spec": {
                         "expr": "max by (device) (strawhats_nvme_sensor_temperature_celsius)",
                         "instant": true,
-                        "range": false,
-                        "legendFormat": "{{device}}"
+                        "legendFormat": "{{device}}",
+                        "range": false
                       }
                     },
                     "refId": "A",
@@ -2795,14 +2155,17 @@
             "spec": {
               "options": {
                 "displayMode": "gradient",
-                "orientation": "vertical",
-                "namePlacement": "top",
-                "showUnfilled": true,
-                "valueMode": "color",
-                "sizing": "auto",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
                 "minVizHeight": 16,
                 "minVizWidth": 8,
-                "maxVizHeight": 300,
+                "namePlacement": "top",
+                "orientation": "vertical",
                 "reduceOptions": {
                   "calcs": [
                     "lastNotNull"
@@ -2810,21 +2173,15 @@
                   "fields": "",
                   "values": false
                 },
-                "legend": {
-                  "showLegend": false,
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "calcs": []
-                }
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
               },
               "fieldConfig": {
                 "defaults": {
                   "unit": "celsius",
                   "min": 0,
                   "max": 90,
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2833,6 +2190,9 @@
                         "color": "#00D9FF"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   }
                 },
                 "overrides": [
@@ -2845,8 +2205,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2860,8 +2220,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -2896,8 +2256,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_media_errors_total",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "{{device}}"
+                        "legendFormat": "{{device}}",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -2934,9 +2294,6 @@
                 "defaults": {
                   "unit": "short",
                   "min": 0,
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2945,6 +2302,9 @@
                         "color": "#34D399"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -2990,8 +2350,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3005,8 +2365,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3041,8 +2401,8 @@
                       "spec": {
                         "expr": "strawhats_nvme_percentage_used",
                         "instant": false,
-                        "range": true,
-                        "legendFormat": "{{device}}"
+                        "legendFormat": "{{device}}",
+                        "range": true
                       }
                     },
                     "refId": "A",
@@ -3080,9 +2440,6 @@
                   "unit": "percent",
                   "min": 0,
                   "max": 100,
-                  "color": {
-                    "mode": "palette-classic"
-                  },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -3091,6 +2448,9 @@
                         "color": "#34D399"
                       }
                     ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -3136,8 +2496,8 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#00D9FF"
+                          "fixedColor": "#00D9FF",
+                          "mode": "fixed"
                         }
                       }
                     ]
@@ -3151,13 +2511,653 @@
                       {
                         "id": "color",
                         "value": {
-                          "mode": "fixed",
-                          "fixedColor": "#F472B6"
+                          "fixedColor": "#F472B6",
+                          "mode": "fixed"
                         }
                       }
                     ]
                   }
                 ]
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "NVMe 0 · Temp",
+          "description": "Composite temperature. Amber from 60 °C, red from 70 °C.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "strawhats_nvme_temperature_celsius{device=\"nvme0n1\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "gauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showThresholdLabels": false,
+                "showThresholdMarkers": false,
+                "sizing": "auto"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "decimals": 0,
+                  "min": 0,
+                  "max": 90,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      },
+                      {
+                        "value": 60,
+                        "color": "#FFB020"
+                      },
+                      {
+                        "value": 70,
+                        "color": "#FB7185"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "NVMe 1 · Temp",
+          "description": "Composite temperature. Amber from 60 °C, red from 70 °C.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "strawhats_nvme_temperature_celsius{device=\"nvme1n1\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "gauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
+                "orientation": "auto",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showThresholdLabels": false,
+                "showThresholdMarkers": false,
+                "sizing": "auto"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "decimals": 0,
+                  "min": 0,
+                  "max": 90,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#F472B6"
+                      },
+                      {
+                        "value": 60,
+                        "color": "#FFB020"
+                      },
+                      {
+                        "value": 70,
+                        "color": "#FB7185"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "Pool · Used",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * strawhats_zpool_allocated_bytes{pool=\"vm_storage\"} / strawhats_zpool_size_bytes{pool=\"vm_storage\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#C084FC"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#C084FC"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "NVMe 0 · Spare Left",
+          "description": "Spare flash blocks left. Worry below 20%.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "strawhats_nvme_available_spare_percent{device=\"nvme0n1\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "id": 7,
+          "title": "NVMe 1 · Spare Left",
+          "description": "Spare flash blocks left. Worry below 20%.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "strawhats_nvme_available_spare_percent{device=\"nvme1n1\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#F472B6"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#F472B6"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "ARC · Filled",
+          "description": "ARC size as a share of its 8 GiB limit.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "100 * node_zfs_arc_size{instance=\"192.168.0.100:9100\"} / node_zfs_arc_c_max{instance=\"192.168.0.100:9100\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#34D399"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#34D399"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "NVMe 0 · Endurance Used",
+          "description": "Rated write endurance used. Worry from 70%.",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg3ptbkotlp8gc"
+                      },
+                      "spec": {
+                        "expr": "strawhats_nvme_percentage_used{device=\"nvme0n1\"}",
+                        "instant": true,
+                        "legendFormat": "",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "bargauge",
+            "version": "",
+            "spec": {
+              "options": {
+                "displayMode": "basic",
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "maxVizHeight": 300,
+                "minVizHeight": 10,
+                "minVizWidth": 8,
+                "namePlacement": "hidden",
+                "orientation": "horizontal",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showUnfilled": true,
+                "sizing": "auto",
+                "valueMode": "color"
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "percent",
+                  "decimals": 1,
+                  "min": 0,
+                  "max": 100,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#00D9FF"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "fixed",
+                    "fixedColor": "#00D9FF"
+                  }
+                },
+                "overrides": []
               }
             }
           }
