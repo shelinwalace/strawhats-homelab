@@ -66,6 +66,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./alertmanager/healthchecks-url:/etc/alertmanager/healthchecks-url:ro
       - alertmanager_data:/alertmanager
     ports:
       - "127.0.0.1:9093:9093"

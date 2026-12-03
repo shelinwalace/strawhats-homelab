@@ -1,0 +1,9 @@
+groups:
+  - name: watchdog
+    rules:
+      - alert: Watchdog
+        expr: vector(1)
+        labels:
+          severity: none
+        annotations:
+          summary: "Always firing: proves the alert pipeline works (sent to healthchecks.io, not ntfy)"
