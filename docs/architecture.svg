@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="mcy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22D3EE"/></marker>
+<marker id="mpu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C084FC"/></marker>
+<marker id="mam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/></marker>
+<marker id="mgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34D399"/></marker>
+<marker id="mpk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F472B6"/></marker>
+<marker id="mbl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60A5FA"/></marker>
+<marker id="mgy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8B949E"/></marker>
+<marker id="mrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FB7185"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+</defs>
+<rect width="1600" height="1010" rx="18" fill="url(#bg)"/>
+<text x="40" y="52" fill="#E6EDF3" font-size="26" font-weight="700">STRAWHATS homelab</text>
+<text x="342" y="52" fill="#8B949E" font-size="17">· architecture</text>
+<text x="1560" y="52" fill="#8B949E" font-size="13" text-anchor="end">Proxmox VE 9 · 5 guests · zero inbound ports</text>
+<rect x="40" y="80" width="320" height="840" rx="14" fill="#11161f" stroke="#30363d" stroke-width="1.5" />
+<text x="58" y="106" fill="#8B949E" font-size="12" font-weight="700" letter-spacing="1.5">INTERNET</text>
+<rect x="420" y="80" width="1140" height="840" rx="14" fill="#11161f" stroke="#30363d" stroke-width="1.5" />
+<text x="438" y="106" fill="#8B949E" font-size="12" font-weight="700" letter-spacing="1.5">HOME NETWORK  ·  NO INBOUND PORTS  ·  NO PORT FORWARDING</text>
+<rect x="450" y="150" width="1080" height="610" rx="14" fill="#0f1520" stroke="#3d4a5c" stroke-width="1.5" />
+<text x="468" y="176" fill="#8B949E" font-size="12" font-weight="700" letter-spacing="1.5">PROXMOX VE HOST  ·  EPYC 7551P 32C/64T  ·  64 GB ECC  ·  ZFS MIRROR (2× MICRON 7300 MAX NVMe)</text>
+<rect x="60" y="115" width="280" height="72" rx="10" fill="#161d2b" stroke="#60A5FA" stroke-width="1.6"/>
+<rect x="60" y="115" width="5" height="72" rx="2.5" fill="#60A5FA"/>
+<text x="78" y="140" fill="#E6EDF3" font-size="15" font-weight="700">You: laptop / phone</text>
+<text x="78" y="161" fill="#9DA7B3" font-size="12.5">Tailscale client (WireGuard)</text>
+<rect x="60" y="225" width="280" height="62" rx="10" fill="#161d2b" stroke="#8B949E" stroke-width="1.6"/>
+<rect x="60" y="225" width="5" height="62" rx="2.5" fill="#8B949E"/>
+<text x="78" y="250" fill="#E6EDF3" font-size="15" font-weight="700">Tailscale control plane</text>
+<text x="78" y="271" fill="#9DA7B3" font-size="12.5">key exchange only, no traffic</text>
+<rect x="60" y="350" width="280" height="72" rx="10" fill="#161d2b" stroke="#F472B6" stroke-width="1.6"/>
+<rect x="60" y="350" width="5" height="72" rx="2.5" fill="#F472B6"/>
+<text x="78" y="375" fill="#E6EDF3" font-size="15" font-weight="700">Cloudflare Tunnel</text>
+<text x="78" y="396" fill="#9DA7B3" font-size="12.5">1 public name: ntfy (alerts)</text>
+<text x="78" y="413" fill="#9DA7B3" font-size="12.5">outbound-only from the host</text>
+<rect x="60" y="470" width="280" height="72" rx="10" fill="#161d2b" stroke="#F472B6" stroke-width="1.6"/>
+<rect x="60" y="470" width="5" height="72" rx="2.5" fill="#F472B6"/>
+<text x="78" y="495" fill="#E6EDF3" font-size="15" font-weight="700">healthchecks.io</text>
+<text x="78" y="516" fill="#9DA7B3" font-size="12.5">dead-man's switch → email</text>
+<rect x="60" y="590" width="280" height="72" rx="10" fill="#161d2b" stroke="#34D399" stroke-width="1.6"/>
+<rect x="60" y="590" width="5" height="72" rx="2.5" fill="#34D399"/>
+<text x="78" y="615" fill="#E6EDF3" font-size="15" font-weight="700">Backblaze B2</text>
+<text x="78" y="636" fill="#9DA7B3" font-size="12.5">encrypted off-site copy</text>
+<text x="78" y="653" fill="#9DA7B3" font-size="12.5">7 daily · 4 weekly · 6 monthly</text>
+<rect x="60" y="710" width="280" height="72" rx="10" fill="#161d2b" stroke="#60A5FA" stroke-width="1.6"/>
+<rect x="60" y="710" width="5" height="72" rx="2.5" fill="#60A5FA"/>
+<text x="78" y="735" fill="#E6EDF3" font-size="15" font-weight="700">GitHub</text>
+<text x="78" y="756" fill="#9DA7B3" font-size="12.5">docs mirror · this repo + CI</text>
+<text x="480" y="208" fill="#8B949E" font-size="11" font-weight="700" letter-spacing="1.2">EDGE · ACCESS</text>
+<text x="820" y="208" fill="#8B949E" font-size="11" font-weight="700" letter-spacing="1.2">APPLICATIONS</text>
+<text x="1160" y="208" fill="#8B949E" font-size="11" font-weight="700" letter-spacing="1.2">OBSERVABILITY · DATA PROTECTION</text>
+<rect x="480" y="300" width="280" height="150" rx="10" fill="#161d2b" stroke="#C084FC" stroke-width="1.6"/>
+<rect x="480" y="300" width="5" height="150" rx="2.5" fill="#C084FC"/>
+<text x="498" y="325" fill="#E6EDF3" font-size="15" font-weight="700">LXC 106 · edge</text>
+<text x="748" y="324" fill="#C084FC" font-size="11" font-weight="700" text-anchor="end">GATEWAY</text>
+<text x="498" y="346" fill="#9DA7B3" font-size="12.5">Traefik v3 · TLS for *.lab</text>
+<text x="498" y="363" fill="#9DA7B3" font-size="12.5">Authelia · password + TOTP</text>
+<text x="498" y="380" fill="#9DA7B3" font-size="12.5">OpenID Connect single sign-on</text>
+<text x="498" y="397" fill="#9DA7B3" font-size="12.5">lan-only + forward-auth on</text>
+<text x="498" y="414" fill="#9DA7B3" font-size="12.5">every route</text>
+<rect x="480" y="500" width="280" height="90" rx="10" fill="#161d2b" stroke="#8B949E" stroke-width="1.6"/>
+<rect x="480" y="500" width="5" height="90" rx="2.5" fill="#8B949E"/>
+<text x="498" y="525" fill="#E6EDF3" font-size="15" font-weight="700">Host file services</text>
+<text x="498" y="546" fill="#9DA7B3" font-size="12.5">Samba (SMB3, signed)</text>
+<text x="498" y="563" fill="#9DA7B3" font-size="12.5">NFS read-only → Immich photos</text>
+<rect x="820" y="300" width="300" height="80" rx="10" fill="#161d2b" stroke="#60A5FA" stroke-width="1.6"/>
+<rect x="820" y="300" width="5" height="80" rx="2.5" fill="#60A5FA"/>
+<text x="838" y="325" fill="#E6EDF3" font-size="15" font-weight="700">VM 102 · Immich</text>
+<text x="838" y="346" fill="#9DA7B3" font-size="12.5">photo library · SSO login</text>
+<rect x="820" y="410" width="300" height="80" rx="10" fill="#161d2b" stroke="#60A5FA" stroke-width="1.6"/>
+<rect x="820" y="410" width="5" height="80" rx="2.5" fill="#60A5FA"/>
+<text x="838" y="435" fill="#E6EDF3" font-size="15" font-weight="700">LXC 103 · Wiki.js</text>
+<text x="838" y="456" fill="#9DA7B3" font-size="12.5">operations wiki · SSO login</text>
+<rect x="820" y="520" width="300" height="80" rx="10" fill="#161d2b" stroke="#60A5FA" stroke-width="1.6"/>
+<rect x="820" y="520" width="5" height="80" rx="2.5" fill="#60A5FA"/>
+<text x="838" y="545" fill="#E6EDF3" font-size="15" font-weight="700">LXC 104 · docs automation</text>
+<text x="838" y="566" fill="#9DA7B3" font-size="12.5">inventory → wiki · wiki-push UI</text>
+<rect x="1160" y="300" width="340" height="150" rx="10" fill="#161d2b" stroke="#22D3EE" stroke-width="1.6"/>
+<rect x="1160" y="300" width="5" height="150" rx="2.5" fill="#22D3EE"/>
+<text x="1178" y="325" fill="#E6EDF3" font-size="15" font-weight="700">VM 100 · monitoring</text>
+<text x="1488" y="324" fill="#22D3EE" font-size="11" font-weight="700" text-anchor="end">OBSERVE</text>
+<text x="1178" y="346" fill="#9DA7B3" font-size="12.5">Prometheus · 35+ alert rules</text>
+<text x="1178" y="363" fill="#9DA7B3" font-size="12.5">Loki · 30-day central logs</text>
+<text x="1178" y="380" fill="#9DA7B3" font-size="12.5">Grafana · 5 dashboards (SSO)</text>
+<text x="1178" y="397" fill="#9DA7B3" font-size="12.5">Alertmanager → ntfy</text>
+<rect x="1160" y="520" width="340" height="90" rx="10" fill="#161d2b" stroke="#34D399" stroke-width="1.6"/>
+<rect x="1160" y="520" width="5" height="90" rx="2.5" fill="#34D399"/>
+<text x="1178" y="545" fill="#E6EDF3" font-size="15" font-weight="700">VM 105 · Proxmox Backup Server</text>
+<text x="1488" y="544" fill="#34D399" font-size="11" font-weight="700" text-anchor="end">PROTECT</text>
+<text x="1178" y="566" fill="#9DA7B3" font-size="12.5">ssd-store · client-side encryption</text>
+<text x="1178" y="583" fill="#9DA7B3" font-size="12.5">daily verify · prune · GC</text>
+<rect x="480" y="690" width="140" height="30" rx="15" fill="#161d2b" stroke="#22D3EE" stroke-width="1.2"/>
+<text x="550.0" y="710" fill="#C9D1D9" font-size="12" text-anchor="middle">tailscaled · router</text>
+<rect x="632" y="690" width="150" height="30" rx="15" fill="#161d2b" stroke="#F472B6" stroke-width="1.2"/>
+<text x="707.0" y="710" fill="#C9D1D9" font-size="12" text-anchor="middle">cloudflared (tunnel)</text>
+<rect x="794" y="690" width="140" height="30" rx="15" fill="#161d2b" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="864.0" y="710" fill="#C9D1D9" font-size="12" text-anchor="middle">node_exporter</text>
+<rect x="1000" y="690" width="150" height="30" rx="15" fill="#161d2b" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="1075.0" y="710" fill="#C9D1D9" font-size="12" text-anchor="middle">Grafana Alloy ×7</text>
+<rect x="1162" y="690" width="160" height="30" rx="15" fill="#161d2b" stroke="#34D399" stroke-width="1.2"/>
+<text x="1242.0" y="710" fill="#C9D1D9" font-size="12" text-anchor="middle">vzdump → PBS 01:30</text>
+<rect x="1334" y="690" width="166" height="30" rx="15" fill="#161d2b" stroke="#34D399" stroke-width="1.2"/>
+<text x="1417.0" y="710" fill="#C9D1D9" font-size="12" text-anchor="middle">host-config backup</text>
+<text x="480" y="680" fill="#8B949E" font-size="11" font-weight="700" letter-spacing="1.2">ON THE HOST</text>
+<rect x="460" y="818" width="250" height="72" rx="10" fill="#161d2b" stroke="#8B949E" stroke-width="1.6"/>
+<rect x="460" y="818" width="5" height="72" rx="2.5" fill="#8B949E"/>
+<text x="478" y="843" fill="#E6EDF3" font-size="15" font-weight="700">ISP router</text>
+<text x="478" y="864" fill="#9DA7B3" font-size="12.5">no port forwards · DHCP</text>
+<rect x="780" y="818" width="250" height="72" rx="10" fill="#161d2b" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="780" y="818" width="5" height="72" rx="2.5" fill="#FBBF24"/>
+<text x="798" y="843" fill="#E6EDF3" font-size="15" font-weight="700">EdgeRouter X</text>
+<text x="798" y="864" fill="#9DA7B3" font-size="12.5">out-of-band path, via Tailscale</text>
+<rect x="1100" y="818" width="250" height="72" rx="10" fill="#161d2b" stroke="#FB7185" stroke-width="1.6"/>
+<rect x="1100" y="818" width="5" height="72" rx="2.5" fill="#FB7185"/>
+<text x="1118" y="843" fill="#E6EDF3" font-size="15" font-weight="700">Server BMC / IPMI</text>
+<text x="1118" y="864" fill="#9DA7B3" font-size="12.5">console · power · fans</text>
+<path d="M1030,854 L1100,854" fill="none" stroke="#FBBF24" stroke-width="2" marker-end="url(#mam)" stroke-linejoin="round"/>
+<path d="M340,160 L430,160 L430,345 L480,345" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#mcy)" stroke-linejoin="round"/>
+<rect x="480" y="272" width="199.60000000000002" height="19" rx="9.5" fill="#0d1117" stroke="#22D3EE" stroke-opacity="0.5"/>
+<text x="579.8" y="286" fill="#22D3EE" font-size="11.5" font-weight="600" text-anchor="middle">WireGuard (Tailscale) → *.lab</text>
+<path d="M200,187 L200,225" fill="none" stroke="#8B949E" stroke-width="2" stroke-dasharray="6 5" marker-start="url(#mgy)" marker-end="url(#mgy)" stroke-linejoin="round"/>
+<path d="M760,340 L820,340" fill="none" stroke="#C084FC" stroke-width="2" marker-end="url(#mpu)" stroke-linejoin="round"/>
+<path d="M790,340 L790,450 L820,450" fill="none" stroke="#C084FC" stroke-width="2" marker-end="url(#mpu)" stroke-linejoin="round"/>
+<path d="M790,450 L790,560 L820,560" fill="none" stroke="#C084FC" stroke-width="2" marker-end="url(#mpu)" stroke-linejoin="round"/>
+<path d="M790,340 L790,268 L1140,268 L1140,330 L1160,330" fill="none" stroke="#C084FC" stroke-width="2" marker-end="url(#mpu)" stroke-linejoin="round"/>
+<rect x="884.4" y="256" width="161.20000000000002" height="19" rx="9.5" fill="#0d1117" stroke="#C084FC" stroke-opacity="0.5"/>
+<text x="965.0" y="270" fill="#C084FC" font-size="11.5" font-weight="600" text-anchor="middle">forward-auth + OIDC SSO</text>
+<path d="M1120,340 L1138,340" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1120,450 L1138,450" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1120,560 L1138,560" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1138,560 L1138,420 L1160,420" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mam)" stroke-linejoin="round"/>
+<path d="M1075,690 L1075,650 L1145,650 L1145,435 L1160,435" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mam)" stroke-linejoin="round"/>
+<rect x="971.4" y="638" width="103.60000000000001" height="19" rx="9.5" fill="#0d1117" stroke="#FBBF24" stroke-opacity="0.5"/>
+<text x="1023.1999999999999" y="652" fill="#FBBF24" font-size="11.5" font-weight="600" text-anchor="middle">metrics + logs</text>
+<path d="M1242,690 L1242,610" fill="none" stroke="#34D399" stroke-width="2" marker-end="url(#mgr)" stroke-linejoin="round"/>
+<rect x="1193.4" y="643" width="97.2" height="19" rx="9.5" fill="#0d1117" stroke="#34D399" stroke-opacity="0.5"/>
+<text x="1242.0" y="657" fill="#34D399" font-size="11.5" font-weight="600" text-anchor="middle">nightly 01:30</text>
+<path d="M1500,565 L1540,565 L1540,778 L380,778 L380,626 L340,626" fill="none" stroke="#34D399" stroke-width="2" marker-end="url(#mgr)" stroke-linejoin="round"/>
+<rect x="489.0" y="766" width="142.0" height="19" rx="9.5" fill="#0d1117" stroke="#34D399" stroke-opacity="0.5"/>
+<text x="560.0" y="780" fill="#34D399" font-size="11.5" font-weight="600" text-anchor="middle">encrypted sync 06:30</text>
+<path d="M970,600 L970,792 L370,792 L370,746 L340,746" fill="none" stroke="#60A5FA" stroke-width="2" marker-end="url(#mbl)" stroke-linejoin="round"/>
+<rect x="845.0" y="780" width="110.0" height="19" rx="9.5" fill="#0d1117" stroke="#60A5FA" stroke-opacity="0.5"/>
+<text x="900.0" y="794" fill="#60A5FA" font-size="11.5" font-weight="600" text-anchor="middle">hourly git push</text>
+<path d="M1440,300 L1440,122 L392,122 L392,386 L340,386" fill="none" stroke="#F472B6" stroke-width="2" marker-end="url(#mpk)" stroke-linejoin="round"/>
+<rect x="832.2" y="110" width="135.60000000000002" height="19" rx="9.5" fill="#0d1117" stroke="#F472B6" stroke-opacity="0.5"/>
+<text x="900.0" y="124" fill="#F472B6" font-size="11.5" font-weight="600" text-anchor="middle">push alerts → phone</text>
+<path d="M1470,300 L1470,138 L384,138 L384,506 L340,506" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mpk)" stroke-linejoin="round"/>
+<rect x="809.8" y="126" width="180.4" height="19" rx="9.5" fill="#0d1117" stroke="#F472B6" stroke-opacity="0.5"/>
+<text x="900.0" y="140" fill="#F472B6" font-size="11.5" font-weight="600" text-anchor="middle">watchdog ping every minute</text>
+<line x1="40" y1="965" x2="74" y2="965" stroke="#22D3EE" stroke-width="3"/>
+<text x="84" y="969" fill="#C9D1D9" font-size="13">Access</text>
+<line x1="210" y1="965" x2="244" y2="965" stroke="#C084FC" stroke-width="3"/>
+<text x="254" y="969" fill="#C9D1D9" font-size="13">Auth / SSO</text>
+<line x1="380" y1="965" x2="414" y2="965" stroke="#FBBF24" stroke-width="3"/>
+<text x="424" y="969" fill="#C9D1D9" font-size="13">Metrics &amp; logs</text>
+<line x1="550" y1="965" x2="584" y2="965" stroke="#34D399" stroke-width="3"/>
+<text x="594" y="969" fill="#C9D1D9" font-size="13">Backups</text>
+<line x1="720" y1="965" x2="754" y2="965" stroke="#F472B6" stroke-width="3"/>
+<text x="764" y="969" fill="#C9D1D9" font-size="13">Alerts</text>
+<line x1="890" y1="965" x2="924" y2="965" stroke="#60A5FA" stroke-width="3"/>
+<text x="934" y="969" fill="#C9D1D9" font-size="13">Docs</text>
+<text x="1560" y="969" fill="#6E7681" font-size="12" text-anchor="end">Direct IP access stays for emergencies only · secrets kept off the servers in a password manager</text>
+</svg>

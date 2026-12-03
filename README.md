@@ -10,47 +10,7 @@ A self-built, production-style private infrastructure: virtualisation, single si
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Internet
-        U["Me: laptop / phone"]
-        CF["Cloudflare Tunnel<br/>1 public endpoint (ntfy)"]
-        B2[("Backblaze B2<br/>encrypted off-site")]
-        GH["GitHub<br/>docs mirror"]
-        TSC["Tailscale<br/>control plane"]
-    end
-
-    subgraph Home["Home network (no inbound ports, no port forwarding)"]
-        HUB["ISP router"]
-        ER["EdgeRouter X<br/>out-of-band IPMI path"]
-
-        subgraph PVE["Proxmox VE host: AMD EPYC 32-core, 64 GB RAM, ZFS on NVMe"]
-            EDGE["LXC 106 edge<br/>Traefik + Authelia<br/>TLS, 2FA, SSO"]
-            MON["VM 100 monitoring<br/>Prometheus, Loki, Grafana,<br/>Alertmanager, ntfy"]
-            IMM["VM 102 Immich<br/>photos"]
-            WIKI["LXC 103 Wiki.js<br/>documentation"]
-            DOCS["LXC 104 docs automation<br/>inventory + publishing"]
-            PBS["VM 105 Proxmox<br/>Backup Server"]
-        end
-        BMC["Server BMC / IPMI"]
-    end
-
-    U -- "WireGuard (Tailscale)" --> EDGE
-    U -. "Tailscale" .-> ER
-    ER --> BMC
-    TSC -. coordinates .- U
-    EDGE -- "forward auth + OIDC" --> MON
-    EDGE --> IMM
-    EDGE --> WIKI
-    EDGE --> DOCS
-    EDGE --> PBS
-    CF -- "outbound tunnel" --> MON
-    PBS -- "nightly encrypted sync" --> B2
-    WIKI -- "hourly git push" --> GH
-    MON -- "push alerts" --> CF
-    MON -- "watchdog ping every minute" --> HC["healthchecks.io<br/>dead-man's switch"]
-    EDGE -. "logs (Alloy)" .-> MON
-```
+![STRAWHATS homelab architecture](docs/architecture.svg)
 
 More diagrams (request flow, backup flow, alert flow): [docs/architecture.md](docs/architecture.md)
 
