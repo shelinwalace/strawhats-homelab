@@ -92,7 +92,16 @@ Backup age, verification state and off-site freshness are exported to Prometheus
 - **Alertmanager → ntfy** pushes to the phone. An always-firing **Watchdog** alert pings **healthchecks.io** every minute: if the whole server, its internet or power dies, the pings stop and an email arrives (dead-man's switch).
 - **Grafana dashboards** (JSON in [`monitoring/grafana/dashboards`](monitoring/grafana/dashboards)): Command Deck, Fleet Control Center (incl. Traefik/Authelia), Backup Command, ZFS & NVMe Health, Logs.
 
-<!-- Add screenshots: see docs/screenshots/README.md -->
+### Screenshots
+
+**Command Deck**: host health at a glance
+![Command Deck](docs/screenshots/command-deck.png)
+
+| Fleet Control Center | Backup Command |
+|---|---|
+| ![Fleet Control Center](docs/screenshots/fleet-control.png) | ![Backup Command](docs/screenshots/backup-command.png) |
+| **ZFS & NVMe Health** | **Logs (Loki)** |
+| ![ZFS & NVMe Health](docs/screenshots/zfs-nvme.png) | ![Logs](docs/screenshots/logs.png) |
 
 ## Repository layout
 
