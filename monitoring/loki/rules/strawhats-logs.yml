@@ -27,7 +27,7 @@ groups:
           summary: "{{ $value }} failed SSH logins on {{ $labels.host }} in 15 minutes"
           description: "Someone is trying to log in over SSH. Only LAN and Tailscale can reach SSH, so check which device it is."
       - alert: LogsStoppedArriving
-        expr: count(sum by (host) (count_over_time({job="journal"}[15m]))) < 7
+        expr: count(sum by (host) (count_over_time({job="journal"}[1h]))) < 7
         for: 10m
         labels:
           severity: warning
