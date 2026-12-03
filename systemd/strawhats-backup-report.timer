@@ -1,0 +1,9 @@
+[Unit]
+Description=STRAWHATS morning backup report (after the 08:00 B2 prune)
+
+[Timer]
+OnCalendar=*-*-* 08:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

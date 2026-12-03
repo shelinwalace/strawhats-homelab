@@ -80,6 +80,9 @@ mon /opt/monitoring/loki/rules/fake/strawhats-logs.yml monitoring/loki/rules/str
 mon /usr/local/sbin/loki-firewall.sh                   scripts/loki-firewall.sh
 mon /etc/systemd/system/loki-firewall.service          systemd/loki-firewall.service
 mon /etc/alloy/config.alloy                            alloy/monitoring.alloy
+mon /usr/local/bin/strawhats-backup-report.py          scripts/strawhats-backup-report.py
+mon /etc/systemd/system/strawhats-backup-report.service systemd/strawhats-backup-report.service
+mon /etc/systemd/system/strawhats-backup-report.timer  systemd/strawhats-backup-report.timer
 fetch immich "cat /etc/alloy/config.alloy"             alloy/immich.alloy
 for r in $(ssh -o BatchMode=yes grafana 'ls /opt/monitoring/prometheus/rules/*.yml' 2>/dev/null); do
   mon "$r" "monitoring/prometheus/rules/$(basename "$r")"

@@ -1,0 +1,14 @@
+[Unit]
+Description=STRAWHATS morning backup report to ntfy
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/strawhats-backup-report.py
+DynamicUser=yes
+LoadCredential=ntfy-env:/opt/monitoring/alertmanager-ntfy/bridge.env
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

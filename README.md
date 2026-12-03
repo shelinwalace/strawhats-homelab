@@ -90,6 +90,7 @@ Backup age, verification state and off-site freshness are exported to Prometheus
 - **Prometheus** scrapes node, Proxmox, Traefik and Authelia metrics, plus **custom textfile exporters** for ZFS pool health, NVMe SMART (wear, spare, temperatures) and backup status.
 - **Central logs:** **Grafana Alloy** on all 7 machines ships the systemd journal, Docker container logs and the Traefik access log to **Loki** (30 days). Log-based alerts: failed services, OOM kills, SSH brute force, a machine that stops sending logs.
 - **Alertmanager → ntfy** pushes to the phone. An always-firing **Watchdog** alert pings **healthchecks.io** every minute: if the whole server, its internet or power dies, the pings stop and an email arrives (dead-man's switch).
+- **Morning backup report:** at 08:30 a Python job (systemd timer, `DynamicUser`, ntfy login passed via `LoadCredential`) reads the backup metrics from Prometheus and sends one push: quiet if PBS, verify, datastore and the encrypted B2 copy are all fine, high priority naming the problem if not.
 - **Grafana dashboards** (JSON in [`monitoring/grafana/dashboards`](monitoring/grafana/dashboards)): Command Deck, Fleet Control Center (incl. Traefik/Authelia), Backup Command, ZFS & NVMe Health, Logs.
 
 ### Screenshots
