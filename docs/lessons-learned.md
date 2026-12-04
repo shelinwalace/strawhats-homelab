@@ -73,10 +73,10 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 ### 10. The off-site backup alert fired every morning
 
 - **What I saw:** a "B2 copy too old" alert every morning although the sync was running.
-- **Cause:** the threshold was 26 h for a once-a-day job, which left too little margin: each morning the copy's age crossed 26 h before that day's sync had finished.
-- **Fix:** threshold raised to **32 h**: still catches a missed day, no longer fires on normal timing.
+- **Cause:** the age is measured from when the backup was **made** (01:30), but the copy only reaches B2 at the **06:30** sync. So just before each sync the newest off-site copy is already ~29 h old (yesterday 01:30 → today 06:30), and a 26 h limit was crossed every morning from about 03:30 until the sync finished.
+- **Fix:** threshold raised to **32 h** (29 h normal maximum + 3 h margin): still catches a missed day, no longer fires on normal timing.
 - **Lesson:** set thresholds from the real schedule plus margin. An alert that always fires trains you to ignore alerts.
-- **Interview version:** "A daily-backup alert fired every morning because the threshold was too tight for a 24-hour job. I set it to 32 hours, which still catches a missed run but stopped the noise, because noisy alerts get ignored."
+- **Interview version:** "My off-site backup alert fired every morning. The age was measured from when the backup was made, but it only reaches the cloud five hours later, so the normal worst case was 29 hours, not 24. I set the limit to 32 hours: it still catches a missed day, and the false alarms stopped."
 
 ### 11. "Logs stopped arriving" false alarm
 

@@ -16,7 +16,7 @@ jobs:
       - name: Prometheus alert rules (promtool)
         run: |
           docker run --rm -v "$PWD/monitoring/prometheus/rules:/rules:ro" \
-            --entrypoint /bin/sh prom/prometheus:latest \
+            --entrypoint /bin/sh prom/prometheus:v3.16.0 \
             -c 'promtool check rules /rules/*.yml'
 
       - name: Shell scripts (shellcheck, errors only)
