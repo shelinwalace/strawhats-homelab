@@ -63,6 +63,11 @@ host /usr/local/bin/export_ipmi_metrics.sh             scripts/exporters/export_
 host /etc/systemd/system/strawhats-host-backup.service.d/wait-for-pbs.conf  systemd/strawhats-host-backup.service.d/wait-for-pbs.conf
 host /root/install-alloy.sh                           scripts/install-alloy.sh
 host /etc/alloy/config.alloy                          alloy/strawhats.alloy
+host /usr/local/sbin/strawhats-sata-export.py          scripts/exporters/strawhats-sata-export.py
+host /etc/systemd/system/strawhats-sata-export.service systemd/strawhats-sata-export.service
+host /etc/systemd/system/strawhats-sata-export.timer   systemd/strawhats-sata-export.timer
+host /etc/systemd/system/strawhats-heartbeat.service   systemd/strawhats-heartbeat.service
+host /etc/systemd/system/strawhats-heartbeat.timer     systemd/strawhats-heartbeat.timer
 
 echo "Wiki (LXC 103) and docs automation (LXC 104)"
 wiki /etc/caddy/Caddyfile                              wikijs/Caddyfile

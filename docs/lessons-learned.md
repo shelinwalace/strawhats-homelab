@@ -83,8 +83,8 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 - **What I saw:** `LogsStoppedArriving` fired on a quiet evening.
 - **How I found it:** Alloy active with no errors; Loki healthy (215 MiB of 1 GiB); VM 100 wrote **14** journal lines in 15 minutes and Loki stored exactly **14**. Docker and Traefik streams still flowing.
 - **Cause:** a 15-minute window was too short. Quiet machines sometimes write nothing in 15 minutes.
-- **Fix:** window raised to **1 h** (`count(sum by (host) (count_over_time({job="journal"}[1h]))) < 7`), matching the dashboard's "Machines sending · 1 h".
-- **Lesson:** prove whether data is actually missing (compare source count vs stored count) before changing anything.
+- **Fix:** window raised to **1 h** (`count(sum by (host) (count_over_time({job="journal"}[1h]))) < 7`), matching the dashboard's "Machines sending · 1 h". That wasn't enough: PBS, edge, immich and docs-automation write only ~3 lines an hour, so it still fired on 4 Dec. The real fix was a **heartbeat**: a timer on all 7 machines writes one line every 15 minutes, so silence now means something is genuinely broken. Widening the window again would only have hidden real failures for longer.
+- **Lesson:** prove whether data is actually missing (compare source count vs stored count) before changing anything, and when "no data" is normal, create a known signal (a heartbeat) instead of loosening the alert.
 - **Interview version:** "A log-pipeline alert fired, so I compared the number of lines the machine wrote with what Loki stored: 14 and 14, nothing lost. The window was just too short for quiet machines, so I widened it to an hour."
 
 ---
@@ -239,3 +239,4 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 6. **Anything shown is compromised.** Rotate and fix the habit (16).
 7. **Every remote change gets a way back:** an auto-undo or a second path in (14, 15).
 8. **Write it down.** Each fix is in the changelog and known issues, which is why this page could be written.
+

@@ -1,0 +1,7 @@
+[Unit]
+Description=STRAWHATS log heartbeat every 15 min
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+[Install]
+WantedBy=timers.target

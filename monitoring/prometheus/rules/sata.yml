@@ -1,0 +1,66 @@
+groups:
+  - name: strawhats-sata
+    rules:
+      - alert: STRAWHATSSATASmartFailed
+        expr: strawhats_sata_smart_passed == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SATA SSD {{ $labels.model }} ({{ $labels.role }}) failed its own SMART health check"
+          description: "The drive says it is failing. Check: smartctl -a /dev/{{ $labels.device }} on the host. Boot disk = plan a reinstall onto new disks; pbs-backup = PBS datastore at risk."
+      - alert: STRAWHATSSATAPendingOrUncorrectable
+        expr: strawhats_sata_pending_sectors > 0 or strawhats_sata_offline_uncorrectable_sectors > 0 or increase(strawhats_sata_reported_uncorrectable_total[1h]) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SATA SSD {{ $labels.model }} ({{ $labels.role }}) has unreadable sectors"
+          description: "Pending or uncorrectable sectors mean data could not be read. Check smartctl -a /dev/{{ $labels.device }} on the host and make sure backups are current."
+      - alert: STRAWHATSSATABadBlocksGrowing
+        expr: increase(strawhats_sata_runtime_bad_blocks_total[24h]) > 0 or increase(strawhats_sata_reallocated_sectors_total[24h]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "SATA SSD {{ $labels.model }} ({{ $labels.role }}) replaced bad blocks in the last 24 h"
+          description: "A few over the years is normal; a steady rise means the drive is wearing out. Compare with last week on the Command Deck."
+      - alert: STRAWHATSSATALifetimeLow
+        expr: strawhats_sata_lifetime_remaining_percent < 20
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "SATA SSD {{ $labels.model }} ({{ $labels.role }}) has {{ $value }}% rated life left"
+          description: "Plan a replacement before it reaches 0%."
+      - alert: STRAWHATSSATAHighTemperature
+        expr: strawhats_sata_temperature_celsius > 60
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SATA SSD {{ $labels.model }} ({{ $labels.role }}) at {{ $value }} °C"
+          description: "Check case airflow near the drive cage."
+      - alert: STRAWHATSSATACollectionFailed
+        expr: strawhats_sata_scrape_success == 0
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "smartctl cannot read SATA disk {{ $labels.device }} ({{ $labels.role }})"
+          description: "Either the disk stopped answering or smartctl broke. On the host: smartctl -a /dev/{{ $labels.device }} and journalctl -u strawhats-sata-export."
+      - alert: STRAWHATSSATAMetricsMissing
+        expr: count(strawhats_sata_scrape_success) < 2 or absent(strawhats_sata_scrape_success)
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SATA SMART metrics missing for one or both SSDs"
+          description: "Expected 2 SATA disks (boot + pbs-backup). Check lsblk on the host and systemctl status strawhats-sata-export.timer."
+      - alert: STRAWHATSSATAMetricsStale
+        expr: time() - strawhats_sata_export_timestamp_seconds > 900
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "sata.prom not updated for more than 15 minutes"
+          description: "The exporter timer runs every 5 minutes. On the host: systemctl status strawhats-sata-export.timer; journalctl -u strawhats-sata-export -n 20."

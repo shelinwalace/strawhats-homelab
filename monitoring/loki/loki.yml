@@ -52,7 +52,7 @@ ruler:
   enable_api: true
 
 pattern_ingester:
-  enabled: true
+  enabled: false
 
 analytics:
   reporting_enabled: false

@@ -1,0 +1,5 @@
+[Unit]
+Description=STRAWHATS log heartbeat
+[Service]
+Type=oneshot
+ExecStart=/bin/echo strawhats-heartbeat alive

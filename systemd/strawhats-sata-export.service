@@ -1,0 +1,10 @@
+[Unit]
+Description=STRAWHATS SATA SSD SMART export for node_exporter
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/strawhats-sata-export.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/node_exporter/textfile_collector
+ProtectHome=yes
+PrivateTmp=yes
