@@ -1,0 +1,67 @@
+groups:
+  - name: strawhats-hardware
+    rules:
+      - alert: STRAWHATSCPUHot
+        expr: strawhats_ipmi_sensor_value{sensor="CPU Temp"} > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "EPYC CPU at {{ $value }} °C (normal idle is 20-40 °C)"
+          description: "Check FAN1/FAN4 on the Command Deck and the IPMI web page; a stopped fan or a dusty cooler is the usual cause."
+      - alert: STRAWHATSCPUCritical
+        expr: strawhats_ipmi_sensor_value{sensor="CPU Temp"} > 90
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "EPYC CPU at {{ $value }} °C: close to its limit"
+          description: "The CPU will throttle and may shut down. Check fans now; consider shutting guests down from the Proxmox UI."
+      - alert: STRAWHATSBoardHot
+        expr: strawhats_ipmi_sensor_value{sensor=~"VRM.*"} > 90 or strawhats_ipmi_sensor_value{sensor=~"DIMM.*"} > 70 or strawhats_ipmi_sensor_value{sensor="AOC_NIC Temp"} > 85 or strawhats_ipmi_sensor_value{sensor=~"System Temp|Peripheral Temp"} > 55
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.sensor }} at {{ $value }} °C"
+          description: "Board, memory or NIC running hot. Usually airflow: check case fans and that nothing blocks the intake."
+      - alert: STRAWHATSFanStopped
+        expr: strawhats_ipmi_sensor_value{unit="RPM"} < 300
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.sensor }} at {{ $value }} RPM: fan stopped or failing"
+          description: "Normal is 800-900 RPM at idle. Temperatures will rise; check the fan on the next visit, and watch CPU Temp meanwhile."
+      - alert: STRAWHATSFanMissing
+        expr: absent(strawhats_ipmi_sensor_value{sensor="FAN1"}) or absent(strawhats_ipmi_sensor_value{sensor="FAN4"})
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "FAN1 or FAN4 no longer reported by the BMC"
+          description: "A fan reading disappeared: unplugged, dead, or the BMC lost the sensor. Check the IPMI web page Sensor Readings."
+      - alert: STRAWHATSIPMIMetricsStale
+        expr: time() - strawhats_ipmi_collection_timestamp_seconds > 600 or absent(strawhats_ipmi_collection_timestamp_seconds)
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "IPMI sensor readings older than 10 minutes"
+          description: "Temperature and fan alerts can't work without fresh readings. On the host: check export_ipmi_metrics.sh and its schedule; ipmitool may be hanging on the BMC."
+      - alert: STRAWHATSRootFilesystemFilling
+        expr: node_filesystem_avail_bytes{job="strawhats",mountpoint="/"} / node_filesystem_size_bytes{job="strawhats",mountpoint="/"} < 0.15
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Proxmox root filesystem has less than 15% free"
+          description: "On the host: du -xh / --max-depth=2 | sort -h | tail; usual culprits are old kernels, /var/log and ISO images."
+      - alert: STRAWHATSRootFilesystemCritical
+        expr: node_filesystem_avail_bytes{job="strawhats",mountpoint="/"} / node_filesystem_size_bytes{job="strawhats",mountpoint="/"} < 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Proxmox root filesystem has less than 5% free"
+          description: "When / is full, Proxmox's cluster filesystem and logging fail and guests can misbehave. Free space now."
