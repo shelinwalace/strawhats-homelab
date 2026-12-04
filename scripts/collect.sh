@@ -98,9 +98,14 @@ echo "Copied: $ok   Missing: $failed  (missing = not readable without sudo, or t
 
 echo
 echo "Leak scan (anything listed here must be checked before committing):"
+# Known PUBLIC values that look like secrets. Add a line only after checking it is public.
+ALLOW=(
+  'B53AE77BADB630A683046005963FA27710458545'   # Grafana apt signing key fingerprint (published by Grafana)
+)
 hits=$(grep -rInE \
   'BEGIN [A-Z ]*PRIVATE KEY|tskey-|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_-]{20,}\.|[A-Za-z0-9+=]{40,}' \
-  --exclude-dir=.git --exclude-dir=dashboards --exclude='*.md' --exclude=collect.sh . || true)
+  --exclude-dir=.git --exclude-dir=dashboards --exclude='*.md' --exclude=collect.sh . \
+  | grep -vF -f <(printf '%s\n' "${ALLOW[@]}") || true)
 if [ -n "$hits" ]; then
   echo "$hits" | cut -c1-160
   echo
