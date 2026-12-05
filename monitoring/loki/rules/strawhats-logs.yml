@@ -11,7 +11,7 @@ groups:
           summary: "{{ $labels.unit }} failed on {{ $labels.host }}"
           description: "systemd reported a failed service in the last 10 minutes. Grafana → STRAWHATS LOGS → SYSTEMD / FAILED UNITS, or: journalctl -u {{ $labels.unit }} -n 50"
       - alert: OutOfMemoryKill
-        expr: sum by (host) (count_over_time({job="journal"} |~ "(?i)(out of memory|oom-kill|killed process)" [15m])) > 0
+        expr: sum by (host) (count_over_time({job="journal"} |~ "(?i)out of memory:.killed process" != "guest-exec" [15m])) > 0
         for: 0m
         labels:
           severity: critical

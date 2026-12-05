@@ -53,6 +53,7 @@ edge /etc/traefik/dynamic/authelia-metrics.yml         traefik/dynamic/authelia-
 edge /etc/systemd/system/traefik.service               systemd/traefik.service
 edge /etc/authelia/configuration.yml                   authelia/configuration.yml
 edge /etc/systemd/system/authelia.service.d/secrets.conf  systemd/authelia.service.d/secrets.conf
+edge /etc/tmpfiles.d/authelia.conf                    authelia/tmpfiles.d/authelia.conf
 edge /etc/alloy/config.alloy                           alloy/edge.alloy
 
 echo "Proxmox host: exporters and backup unit"

@@ -30,7 +30,9 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 | 20 | NVMe drives at 80 °C | Hardware | Nov | |
 | 21 | BMC remote console showed no picture | Hardware | 29 Nov | |
 | 22 | Server could stop at boot waiting for F1 | Hardware | 29 Nov | |
-| 23 | Quadro P4000 not detected | Hardware | **open** | |
+| 23 | Quadro P4000 not detected: one BIOS setting (VGA Priority) | Hardware | 29 Nov – 5 Dec | ⭐ |
+| 24 | Authelia wouldn't start after a reboot: the package's own boot-time permissions | Single sign-on | 5 Dec | ⭐ |
+| 25 | My own diagnostic commands fired the out-of-memory alert | Monitoring | 5 Dec | |
 
 ---
 
@@ -166,6 +168,23 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 - **Fix:** checked every server is static; shrank the pool to `.2`–`.99`; Apple TV moved to `.77`; PBS moved to `.105` with a **5-minute auto-undo** in case it lost contact (KI-21).
 - **Lesson:** keep static and DHCP ranges apart, and give every remote network change an automatic undo.
 
+### 24. Authelia wouldn't start after a reboot: the package's own boot-time permissions
+
+- **What I saw:** after restarting the server, Grafana "wasn't working": every `*.lab` name returned 500. Authelia's log said the config had no rules and no session or storage keys.
+- **How I found it:** the config file was intact (same size as the backup). The secrets folder showed `drw-r-----`, and a test as the `authelia` user could **list** the folder but every **open** failed with `permission denied`. `chmod 750` fixed it, and I first blamed a careless recursive `chmod`. Shell history showed none. Then the **next reboot broke it again**, which proved something was changing it at boot. `grep -r authelia /usr/lib/tmpfiles.d` found it.
+- **Cause:** the Authelia package ships a `systemd-tmpfiles` rule, `Z /etc/authelia/* 0640`, that resets everything under `/etc/authelia` to `0640` at every boot, folders included. On a folder, `r` lets you list names but `x` lets you open what's inside. My secrets folder (created 2 Dec) had never been through a reboot until 5 Dec.
+- **Fix:** an override with the same name in `/etc/tmpfiles.d/` (folder `0750`, files `0600`), applied with `systemd-tmpfiles --create`, then proved with a container reboot (KI-43).
+- **Lesson:** if a fix doesn't survive a reboot, something is undoing it at boot: look at tmpfiles, unit files and packages before blaming people. And always prove a fix with the event that broke it, here a reboot.
+- **Interview version:** "After a reboot my SSO service wouldn't start; the error looked like a broken config, but the secrets folder had lost its execute bit, so the service could list its secrets but not open them. I fixed the permission and it broke again at the next reboot. That told me something at boot was resetting it: the package's own systemd-tmpfiles rule applied 0640 recursively, including folders. I overrode it in /etc/tmpfiles.d and proved it with a reboot. The lesson: a fix isn't done until it survives the event that broke it."
+
+### 25. My own diagnostic commands fired the out-of-memory alert
+
+- **What I saw:** three `OutOfMemoryKill` alerts at the same second, on PBS, Monitoring and Immich, while hunting a real OOM kill in the Wiki.js container.
+- **How I found it:** Alertmanager showed the exact start time; the journal in those VMs at that time had `qemu-ga … guest-exec called` lines: the guest agent logs every command it runs, including my `grep "out of memory|oom-kill|killed process"`.
+- **Cause:** the Loki rule matched those words in **any** journal line. Also, Loki loads **every file in its rules folder**, so two `.bak` copies were still running the old rule alongside the new one.
+- **Fix:** match only the kernel's message, `out of memory:.killed process`, and drop `guest-exec` lines; backups moved to `/opt/monitoring/loki/rules-backup/`. (A first attempt used `memory: killed`; the `: ` broke the YAML and stopped all four log rules until corrected: check rules load after every edit.)
+- **Lesson:** alert on the precise message the source emits, not on loose keywords; keep backups out of folders a service loads wholesale; after editing rules, confirm every rule shows `ok`.
+
 ---
 
 ## Security and secrets
@@ -222,10 +241,15 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 - **Fix:** BIOS → *Wait For "F1" If Error* → **Disabled**; Quiet Boot off; tested with a reboot without a keyboard (KI-22).
 - **Lesson:** a remote server must be able to boot with nobody in front of it. Test that on purpose.
 
-### 23. Quadro P4000 not detected (still open)
+### 23. Quadro P4000 not detected: one BIOS setting (VGA Priority)
 
-- **Status:** open (KI-18). The on-site checklist: BIOS Above 4G Decoding, slot speed Gen3, bifurcation, option ROM mode; `lspci -nn | grep -i 10de`; `dmesg` PCI errors; IPMI event log; another card in the same slot.
-- **Interview tip:** an open problem with a clear test plan is a good story too: it shows how you narrow things down.
+- **What I saw:** the GPU never appeared in `lspci`, in any slot. Its fan spun, and the card worked fine in a PC.
+- **How I found it:** a long rule-out over three visits. Two GPUs (P4000, RTX 3070 Ti), three slots, BIOS 3.1 → 3.7, a CMOS clear, different PCIe cables and PSU ports: always nothing. The turning point was putting a **different kind of card** in the same slot: an LSI HBA in SLOT6 came up at Gen3 x8, and the 10GbE NIC already worked in SLOT3 on the same lanes where the GPU had failed. So the slots, lanes and CPU were fine; only *video* cards failed. Reading the PCIe root ports showed the GPU's port never appeared at all: no link was ever trained.
+- **Cause:** BIOS **VGA Priority** was *Onboard*. On this board that keeps every add-in GPU from coming up at all.
+- **Fix:** first, jumper JPG1 → 2–3 switched the onboard video off completely and the GPU appeared, which confirmed the theory but cost the local and remote console. Then the clean fix: **VGA Priority → Offboard** and **SLOT6 OPROM → EFI**, jumper back at default. The GPU is detected at x16 (KI-18), the BIOS shows on the GPU, and the Linux console stays on the onboard VGA.
+- **Trade-off:** the BMC remote console can't show the BIOS any more (KI-42).
+- **Lesson:** when one class of device fails everywhere, test a *different* class in the same place. It splits "the slot is broken" from "this kind of card can't work here". And when a crude fix works (the jumper), keep going until you understand *why*: the real cause was a setting, and the crude fix had side effects.
+- **Interview version:** "A GPU wasn't detected in my server in any slot, though it worked in a PC. Swapping GPUs, cables and BIOS versions didn't move it, so I changed the question: I put a storage controller in the same slot and it worked at full speed. That proved the slot and CPU were fine and that only video cards failed, which pointed at the onboard video. Disabling it with a jumper proved it; then one BIOS setting, VGA Priority Offboard, fixed it properly without losing the console. The lesson was to isolate with a different kind of card rather than keep swapping the same kind."
 
 ---
 
@@ -239,4 +263,7 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 6. **Anything shown is compromised.** Rotate and fix the habit (16).
 7. **Every remote change gets a way back:** an auto-undo or a second path in (14, 15).
 8. **Write it down.** Each fix is in the changelog and known issues, which is why this page could be written.
+9. **Isolate with a different kind of part.** Swapping like for like hides the real pattern (23).
+10. **Some changes only bite at the next restart.** Prove a fix with the event that broke it: restart or reboot, on purpose (24, 1).
+11. **Match precisely.** Loose keyword alerts catch your own commands (25).
 
