@@ -59,7 +59,7 @@ def build():
     pct = 100 * used / total if total else 0
     avail = one(f"strawhats_backup_datastore_avail_bytes{J}", total - used)
     pts = one(f"sum(strawhats_backup_snapshot_count{J})", 0)
-    line(total > 0 and pct < 80, f"Datastore: {pct:.1f}% used, {gib(one(f"strawhats_backup_datastore_avail_bytes{J}", total - used))} free, {pts:.0f} restore points")
+    line(total > 0 and pct < 80, f"Datastore: {pct:.1f}% used, {gib(avail)} free, {pts:.0f} restore points")
 
     reach = one(f"strawhats_offsite_list_success{J}")
     oages = {m.get("name", "?"): (now - v) / 3600 for m, v in q(f"strawhats_offsite_last_timestamp_seconds{J}")}
@@ -71,6 +71,21 @@ def build():
     unenc = one(f"strawhats_offsite_unencrypted_snapshots{J}", 0)
     over = one(f"min(strawhats_offsite_last_verify_state{J})")
     line(unenc == 0 and over != -1, f"B2 encryption: {'all encrypted' if unenc == 0 else f'{unenc:.0f} UNENCRYPTED'}, verify {'OK' if over == 1 else 'pending' if over == 0 else 'FAILED' if over == -1 else '?'}")
+
+    # PBS's own jobs: prune, GC, verify, sync. "Overdue" = scheduled time passed 2 h ago without a run.
+    readok = one(f"strawhats_pbs_jobs_read_success{J}")
+    last = {(m.get("task"), m.get("store")): v for m, v in q(f"strawhats_pbs_job_last_success{J}")}
+    nxt = {(m.get("task"), m.get("store")): v for m, v in q(f"strawhats_pbs_job_next_run_timestamp_seconds{J}")}
+    bad_jobs = [f"{t} {s} FAILED" for (t, s), v in last.items() if v == 0]
+    bad_jobs += [f"{t} {s} OVERDUE" for (t, s), n in nxt.items() if now > n + 7200]
+    never = [f"{t} {s}" for (t, s) in nxt if (t, s) not in last]
+    freed = one('strawhats_pbs_gc_removed_bytes{job="strawhats",store="ssd-store"}', 0)
+    pending = one('strawhats_pbs_gc_pending_bytes{job="strawhats",store="ssd-store"}', 0)
+    line(readok == 1.0 and bool(nxt) and not bad_jobs,
+         f"PBS jobs: {len(nxt) - len(bad_jobs)}/{len(nxt)} OK (prune, GC, verify, sync); GC freed {gib(freed)}, {gib(pending)} pending"
+         + (f" — {', '.join(bad_jobs)}" if bad_jobs else "")
+         + (f" — not run yet: {', '.join(never)}" if never else "")
+         + ("" if readok == 1.0 else " — PBS JOB STATUS UNREADABLE"))
 
     exp = one(f"strawhats_backup_exporter_success{J}")
     if exp != 1.0: line(False, "Backup exporter is degraded: these numbers may be stale")

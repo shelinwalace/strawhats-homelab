@@ -1,0 +1,27 @@
+groups:
+  - name: strawhats-pbs-jobs
+    rules:
+      - alert: STRAWHATSPBSJobFailed
+        expr: strawhats_pbs_job_last_success == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PBS {{ $labels.task }} job on {{ $labels.store }} failed its last run"
+          description: "PBS web UI → Datastore {{ $labels.store }} → Prune & GC / Verify / Sync Jobs → open the last task log. On the host: qm guest exec 105 -- proxmox-backup-debug api get /admin/{{ $labels.task }}"
+      - alert: STRAWHATSPBSJobOverdue
+        expr: time() - strawhats_pbs_job_next_run_timestamp_seconds > 7200
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PBS {{ $labels.task }} job on {{ $labels.store }} ({{ $labels.schedule }}) is more than 2 h past its scheduled time"
+          description: "The job did not start or is stuck. Check PBS → Administration → Tasks for a running or failed task."
+      - alert: STRAWHATSPBSJobsUnreadable
+        expr: strawhats_pbs_jobs_read_success == 0 or absent(strawhats_pbs_jobs_read_success)
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PBS job status can't be read via the guest agent"
+          description: "On the host: qm agent 105 ping. If the agent is down: in PBS, systemctl status qemu-guest-agent."

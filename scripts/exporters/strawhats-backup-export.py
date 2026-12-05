@@ -185,6 +185,44 @@ except Exception as e:
     add("strawhats_offsite_list_success", "1 if the off-site datastore could be listed.", 0, store=OFFSITE_STORE)
     print(f"off-site snapshot list failed: {e}")
 
+# ---------- 6. PBS job results (prune / GC / verify / sync) via the guest agent ----------
+# The restricted backup token can't see PBS's own jobs (they run as root@pam), so ask
+# PBS directly through VM 105's QEMU guest agent. Read-only API GETs; no token involved.
+PBS_VMID = "105"
+
+
+def pbs_api(path):
+    r = json.loads(run(["qm", "guest", "exec", PBS_VMID, "--timeout", "30", "--",
+                        "proxmox-backup-debug", "api", "get", path, "--output-format", "json"]))
+    if r.get("exitcode") != 0:
+        raise RuntimeError((r.get("err-data") or "").strip() or f"exit {r.get('exitcode')}")
+    return json.loads(r.get("out-data") or "[]")
+
+
+try:
+    for task, path in (("prune", "/admin/prune"), ("gc", "/admin/gc"),
+                       ("verify", "/admin/verify"), ("sync", "/admin/sync")):
+        for j in pbs_api(path):
+            lbl = dict(task=task, store=j.get("store", "?"), schedule=j.get("schedule", ""))
+            if j.get("next-run"):
+                add("strawhats_pbs_job_next_run_timestamp_seconds",
+                    "Next scheduled run of this PBS job (unix seconds).", j["next-run"], **lbl)
+            if j.get("last-run-endtime"):
+                add("strawhats_pbs_job_last_run_timestamp_seconds",
+                    "When the last run of this PBS job finished (unix seconds).", j["last-run-endtime"], **lbl)
+                add("strawhats_pbs_job_last_success",
+                    "1 if the last run of this PBS job finished OK, 0 if it failed.",
+                    1 if j.get("last-run-state") == "OK" else 0, **lbl)
+            if task == "gc":
+                for key in ("removed-bytes", "pending-bytes", "disk-bytes"):
+                    add(f"strawhats_pbs_gc_{key.replace('-', '_')}",
+                        f"Garbage collection {key.replace('-', ' ')} from the last run.",
+                        j.get(key, 0), store=lbl["store"])
+    add("strawhats_pbs_jobs_read_success", "1 if PBS job status could be read via the guest agent.", 1)
+except Exception as e:
+    add("strawhats_pbs_jobs_read_success", "1 if PBS job status could be read via the guest agent.", 0)
+    print(f"PBS job status failed: {e}")
+
 # ---------- write atomically ----------
 add("strawhats_backup_exporter_success", "1 if every backup data source was read successfully.", ok)
 add("strawhats_backup_exporter_timestamp_seconds", "When this file was written.", int(time.time()))
