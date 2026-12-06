@@ -1,0 +1,24 @@
+{
+  "port": 8765,
+  "refresh_seconds": 10,
+  "range_refresh_seconds": 300,
+  "prometheus_url": "http://127.0.0.1:19090",
+  "loki_url": "http://127.0.0.1:13100",
+  "ssh_tunnel": {
+    "enabled": true,
+    "ssh_host": "grafana",
+    "forwards": [
+      "127.0.0.1:19090:127.0.0.1:9090",
+      "127.0.0.1:13100:192.168.0.101:3100"
+    ]
+  },
+  "loki_heartbeat_query": "count(sum by (host) (count_over_time({job=\"journal\"}[1h])))",
+  "heartbeat_expected": 7,
+  "nightly_backup_time": "01:00",
+  "subtitle": "PVE 9.3.1 \u00b7 EPYC 7551P 32C \u00b7 64 GB \u00b7 ZFS MIRROR",
+  "brightness": 1.1,
+  "theme": "neon",
+  "reactor_theme": "stark",
+  "tilt": true,
+  "boot_sequence": true
+}

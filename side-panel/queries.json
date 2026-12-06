@@ -1,0 +1,99 @@
+{
+  "host": "192.168.0.100:9100",
+  "scalars": {
+    "host_cpu": "100 * (1 - avg(rate(node_cpu_seconds_total{instance=\"$HOST\",mode=\"idle\"}[2m])))",
+    "host_mem": "100 * (1 - node_memory_MemAvailable_bytes{instance=\"$HOST\"} / node_memory_MemTotal_bytes{instance=\"$HOST\"})",
+    "host_mem_used": "node_memory_MemTotal_bytes{instance=\"$HOST\"} - node_memory_MemAvailable_bytes{instance=\"$HOST\"}",
+    "host_uptime": "time() - node_boot_time_seconds{instance=\"$HOST\"}",
+    "load1": "node_load1{instance=\"$HOST\"}",
+    "load5": "node_load5{instance=\"$HOST\"}",
+    "load15": "node_load15{instance=\"$HOST\"}",
+    "net_rx": "rate(node_network_receive_bytes_total{instance=\"$HOST\",device=\"vmbr0\"}[1m])",
+    "net_tx": "rate(node_network_transmit_bytes_total{instance=\"$HOST\",device=\"vmbr0\"}[1m])",
+    "zfs_pct": "100 * max(strawhats_zpool_allocated_bytes / strawhats_zpool_size_bytes)",
+    "zfs_used": "max(strawhats_zpool_allocated_bytes)",
+    "zfs_healthy": "min(strawhats_zpool_healthy)",
+    "alerts_firing": "count(ALERTS{alertstate=\"firing\",alertname!=\"Watchdog\"}) or vector(0)",
+    "targets_up": "sum(up)",
+    "targets_total": "count(up)",
+    "backup_ok": "max(strawhats_backup_job_last_success)",
+    "backup_last_ts": "max(strawhats_backup_last_timestamp_seconds)",
+    "backup_size": "sum(strawhats_backup_last_size_bytes)",
+    "verify_bad": "max(strawhats_backup_failed_verify_any)",
+    "gc_removed": "max(strawhats_pbs_gc_removed_bytes)",
+    "offsite_ts": "max(strawhats_offsite_last_timestamp_seconds)",
+    "offsite_snaps": "max(strawhats_offsite_snapshot_count)",
+    "boot_pct": "100 * (1 - node_filesystem_avail_bytes{instance=\"$HOST\",mountpoint=\"/\"} / node_filesystem_size_bytes{instance=\"$HOST\",mountpoint=\"/\"})",
+    "boot_life": "max(strawhats_sata_lifetime_remaining_percent{exported_role=\"boot\"})",
+    "boot_smart": "max(strawhats_sata_smart_passed{exported_role=\"boot\"})",
+    "traefik_up": "max(up{job=\"traefik\"})",
+    "authelia_up": "max(up{job=\"authelia\"})",
+    "pve_version": "count(pve_version_info)",
+    "edge_rps": "sum(rate(traefik_entrypoint_requests_total[5m]))",
+    "edge_conns": "sum(traefik_open_connections)",
+    "cert_days": "(min(traefik_tls_certs_not_after) - time()) / 86400",
+    "logins_ok_24h": "sum(increase(authelia_authn{success=\"true\"}[24h])) or vector(0)",
+    "logins_bad_24h": "sum(increase(authelia_authn{success=\"false\"}[24h])) or vector(0)",
+    "iowait": "100 * avg(rate(node_cpu_seconds_total{instance=\"$HOST\",mode=\"iowait\"}[2m]))",
+    "swap_pct": "100 * (1 - node_memory_SwapFree_bytes{instance=\"$HOST\"} / node_memory_SwapTotal_bytes{instance=\"$HOST\"})",
+    "disk_read": "sum(rate(node_disk_read_bytes_total{instance=\"$HOST\"}[2m]))",
+    "disk_write": "sum(rate(node_disk_written_bytes_total{instance=\"$HOST\"}[2m]))",
+    "procs": "node_procs_running{instance=\"$HOST\"}",
+    "cpu_alloc": "100 * sum(pve_cpu_usage_limit{id=~\"qemu/.*|lxc/.*\"}) / scalar(count(node_cpu_seconds_total{instance=\"$HOST\",mode=\"idle\"}))",
+    "ram_alloc": "100 * sum(pve_memory_size_bytes{id=~\"qemu/.*|lxc/.*\"}) / scalar(node_memory_MemTotal_bytes{instance=\"$HOST\"})",
+    "dimm_temp": "max(strawhats_ipmi_sensor_value{sensor=~\"DIMM.*\"})",
+    "vrm_temp": "max(strawhats_ipmi_sensor_value{sensor=~\"VRM.*\"})"
+  },
+  "vectors": {
+    "ipmi": "strawhats_ipmi_sensor_value",
+    "nvme_temp": "strawhats_nvme_temperature_celsius",
+    "nvme_used": "strawhats_nvme_percentage_used",
+    "sata_temp": "strawhats_sata_temperature_celsius",
+    "datastore_used": "strawhats_backup_datastore_used_bytes",
+    "datastore_total": "strawhats_backup_datastore_total_bytes",
+    "snapshots": "strawhats_backup_snapshot_count",
+    "pbs_job_ok": "strawhats_pbs_job_last_success",
+    "pbs_job_last": "strawhats_pbs_job_last_run_timestamp_seconds",
+    "pbs_job_next": "strawhats_pbs_job_next_run_timestamp_seconds",
+    "guest_info": "pve_guest_info",
+    "guest_up": "pve_up{id=~\"qemu/.*|lxc/.*\"}",
+    "guest_cpu": "100 * pve_cpu_usage_ratio{id=~\"qemu/.*|lxc/.*\"}",
+    "guest_mem": "100 * pve_memory_usage_bytes{id=~\"qemu/.*|lxc/.*\"} / pve_memory_size_bytes{id=~\"qemu/.*|lxc/.*\"}",
+    "guest_uptime": "pve_uptime_seconds{id=~\"qemu/.*|lxc/.*\"}",
+    "firing": "ALERTS{alertstate=\"firing\",alertname!=\"Watchdog\"}",
+    "guest_net": "sum by (id) (rate(pve_network_receive_bytes_total{id=~\"qemu/.*|lxc/.*\"}[2m]) + rate(pve_network_transmit_bytes_total{id=~\"qemu/.*|lxc/.*\"}[2m]))",
+    "alerts_since": "ALERTS_FOR_STATE{alertname!=\"Watchdog\"}"
+  },
+  "ranges": {
+    "host_cpu_24h": {
+      "query": "100 * (1 - avg(rate(node_cpu_seconds_total{instance=\"$HOST\",mode=\"idle\"}[5m])))",
+      "hours": 24,
+      "step": 900
+    },
+    "guest_cpu_24h": {
+      "query": "100 * pve_cpu_usage_ratio{id=~\"qemu/.*|lxc/.*\"}",
+      "hours": 24,
+      "step": 1800
+    },
+    "net_rx_10m": {
+      "query": "rate(node_network_receive_bytes_total{instance=\"$HOST\",device=\"vmbr0\"}[1m])",
+      "hours": 0.17,
+      "step": 15
+    },
+    "backup_7d": {
+      "query": "min_over_time(strawhats_backup_job_last_success[1d])",
+      "hours": 168,
+      "step": 86400
+    },
+    "alerts_30d": {
+      "query": "count(ALERTS{alertstate=\"firing\",alertname!=\"Watchdog\"}) or vector(0)",
+      "hours": 720,
+      "step": 3600
+    },
+    "backup_60d": {
+      "query": "min_over_time(strawhats_backup_job_last_success[1d])",
+      "hours": 1440,
+      "step": 86400
+    }
+  }
+}
