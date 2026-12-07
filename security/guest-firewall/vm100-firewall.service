@@ -1,0 +1,10 @@
+[Unit]
+Description=VM 100 guest firewall (KI-29)
+After=docker.service network-online.target
+Wants=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vm100-firewall.sh
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
