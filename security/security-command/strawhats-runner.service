@@ -1,0 +1,13 @@
+[Unit]
+Description=STRAWHATS runner (control centre actions, allow-listed)
+After=network-online.target pve-cluster.service
+Wants=network-online.target
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/strawhats-runner.py
+Restart=always
+RestartSec=10
+PrivateTmp=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target

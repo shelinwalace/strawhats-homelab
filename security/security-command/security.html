@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRAWHATS · Security Command</title>
+<style>
+html,body{margin:0;background:#000000}
+svg#s{display:block;width:100vw;height:auto;max-height:none}
+body.m svg#s{display:none}
+#mob{display:none}
+body.m #mob{display:block}
+text{font-family:"JetBrains Mono","SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+.mono{font-family:Consolas,"DejaVu Sans Mono",monospace}
+#ov{position:fixed;inset:0;background:rgba(2,5,10,.72);display:flex;align-items:center;justify-content:center;z-index:9}
+#ov[hidden]{display:none}
+.pn{width:min(900px,94vw);max-height:88vh;overflow:auto;background:#0a0a0b;border:1px solid #27272a;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:22px 26px;color:#f4f4f5;font:15px/1.5 "JetBrains Mono","SF Mono",Consolas,monospace;position:relative}
+.pn h2{margin:0 0 4px;font-size:26px;letter-spacing:1px}.pn h3{margin:18px 0 6px;font-size:14px;letter-spacing:3px;color:#71717a;font-weight:600}
+.pn pre{background:#050505;border:1px solid #27272a;border-radius:8px;padding:10px 12px;white-space:pre-wrap;font:14px/1.5 Consolas,monospace;color:#f4f4f5;margin:6px 0}
+.pn .x{position:absolute;top:12px;right:14px;background:none;border:1px solid #71717a;color:#f4f4f5;border-radius:8px;font-size:16px;cursor:pointer;padding:2px 10px}
+.pn .b{display:inline-block;border:1px solid currentColor;border-radius:12px;padding:1px 10px;margin:2px 4px 2px 0;font:13px Consolas,monospace}
+.pn button.a{background:#0b0b0c;color:#e4e4e7;border:1px solid #e4e4e7;border-radius:10px;padding:6px 14px;font-size:14px;cursor:pointer;margin-top:10px}
+.pn table{border-collapse:collapse;width:100%;font:14px Consolas,monospace}.pn td{border-bottom:1px solid #0e0e10;padding:4px 6px}
+.pn .f{background:none;border:1px solid #71717a;color:#f4f4f5;border-radius:10px;padding:2px 12px;margin-right:6px;cursor:pointer}.pn .f.on{border-color:#e4e4e7;color:#e4e4e7}
+[data-k]{cursor:pointer}
+#below{padding:10px 2.5vw 60px;color:#f4f4f5;font:14px/1.5 "JetBrains Mono","SF Mono",Consolas,monospace}
+body.m #below{display:none}
+#below .row{display:grid;gap:18px;margin-top:18px}
+#below .r2{grid-template-columns:1fr 1fr}#below .r3{grid-template-columns:1fr 1fr 1fr}
+#below .card{border:1px solid #27272a;border-radius:14px;background:linear-gradient(180deg,#0a0a0b,#050505);padding:16px 18px;box-shadow:none}
+#below h3{margin:0 0 12px;letter-spacing:4px;font-size:14px;color:#e4e4e7;font-weight:700}
+#below table{width:100%;border-collapse:collapse;font:13.5px Consolas,monospace}
+#below td,#below th{padding:6px 8px;border-bottom:1px solid #0e0e10;text-align:left;white-space:nowrap}
+#below th{color:#71717a;font-weight:600;letter-spacing:1px;font-size:12px}
+#below tr.click{cursor:pointer}#below tr.click:hover{background:#141416}
+#below .todo{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;margin:6px 0;background:#0a0a0b;cursor:pointer;border-left:4px solid}
+#below .todo:hover{background:#141416}#below .todo b{flex:1;font-weight:600}#below .todo span{color:#71717a;font-size:13px}
+#below .chart{height:120px;width:100%}
+#below .kv{display:flex;justify-content:space-between;color:#71717a;font-size:13px;margin-top:4px}
+#below .foot{margin-top:22px;color:#71717a;font:12px Consolas,monospace;display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:1300px){#below .r3{grid-template-columns:1fr 1fr}}
+
+#mob{padding:14px 12px 40px;color:#f4f4f5;font:14px/1.45 "JetBrains Mono","SF Mono",Consolas,monospace;max-width:640px;margin:0 auto}
+#mob .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#mob .brand{color:#f4f4f5;font-weight:800;letter-spacing:4px;font-size:20px}
+#mob .sub{letter-spacing:4px;font-size:12px;color:#f4f4f5}
+#mob .btn{border:1px solid #e4e4e7;color:#e4e4e7;background:#111113;border-radius:18px;padding:7px 14px;font-weight:700;letter-spacing:2px;cursor:pointer}
+#mob .pill{margin:10px 0;border-radius:6px;padding:8px 12px;font-weight:800;letter-spacing:2px;text-align:center;border:1px solid}
+#mob .meta{color:#71717a;font:12px Consolas,monospace;display:flex;justify-content:space-between}
+#mob .sec{margin-top:14px;border:1px solid #27272a;border-radius:12px;padding:12px;background:#0a0a0b}
+#mob h4{margin:0 0 8px;letter-spacing:3px;font-size:12px;color:#e4e4e7}
+#mob .score{display:flex;align-items:center;gap:14px}
+#mob .big{font-size:46px;font-weight:800;line-height:1}
+#mob .bar{height:10px;border-radius:5px;background:#27272a;overflow:hidden;flex:1}
+#mob .bar i{display:block;height:100%}
+#mob .ck{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px;font-size:13px}
+#mob .ck div{cursor:pointer}
+#mob .cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mob .cnt div{border:1px solid #27272a;border-radius:10px;padding:8px 10px}
+#mob .cnt small{display:block;color:#71717a;letter-spacing:1px;font-size:11px}
+#mob .cnt b{font-size:26px}
+#mob .gc{border:1px solid #27272a;border-radius:8px;padding:10px 12px;margin:8px 0;background:#0a0a0b;cursor:pointer}
+#mob .gc .t{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+#mob .gc .s{color:#71717a;font:12px Consolas,monospace}
+#mob .chip{display:inline-block;border:1px solid;border-radius:10px;padding:0 8px;margin:6px 4px 0 0;font:700 11px "Segoe UI",Arial}
+#mob .ev{font:12px Consolas,monospace;border-bottom:1px solid #0e0e10;padding:4px 0}
+#mob .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #0e0e10;font-size:14px}
+.pn table{display:block;overflow-x:auto}
+@media (max-width:700px){.pn{padding:16px 14px}.pn h2{font-size:21px}.pn pre{font-size:12px}.code{width:100%}}
+
+.pn.wide{width:min(1200px,96vw)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.tile{border:1px solid #27272a;border-radius:12px;padding:14px;cursor:pointer;background:#0a0a0b}.tile:hover{border-color:#52525b}
+.tile .ti{font-size:26px;color:#e4e4e7}.tile b{display:block;margin:4px 0;font-size:18px}.tile div{color:#71717a;font-size:14px}
+.pn button.a.red{background:#140808;color:#e5484d;border-color:#e5484d}
+.code{font:28px Consolas,monospace;letter-spacing:10px;width:220px;background:#050505;color:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:8px 12px;margin:6px 0}
+.txt{background:#050505;color:#f4f4f5;border:1px solid #27272a;border-radius:8px;padding:4px 8px}
+details.gu{border:1px solid #27272a;border-radius:10px;padding:8px 12px;margin:8px 0}details.gu summary{cursor:pointer}
+
+
+</style></head><body>
+<svg id="s" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin meet">
+<defs>
+<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="g2" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><feGaussianBlur stdDeviation="0.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="bgg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#0e0e10" stroke-width="1"/></pattern>
+<linearGradient id="shield" x1="0" x2="1"><stop offset="0" stop-color="#e4e4e7" stop-opacity="0"/><stop offset=".5" stop-color="#e4e4e7" stop-opacity=".35"/><stop offset="1" stop-color="#e4e4e7" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e4e7" stop-opacity="0"/><stop offset=".5" stop-color="#f4f4f5" stop-opacity=".95"/><stop offset="1" stop-color="#e4e4e7" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="bg"></g><g id="data"></g>
+</svg>
+<div id="below"></div>
+<div id="mob"></div>
+<div id="ov" hidden><div class="pn"><button class="x" onclick="closeOv()">✕</button><div id="ovb"></div></div></div>
+<script>
+const C={cy:'#e4e4e7',bl:'#a1a1aa',gr:'#e4e4e7',rd:'#e5484d',yl:'#d6a038',or:'#d6a038',pu:'#a1a1aa',tx:'#f4f4f5',dim:'#71717a'};
+const ST={ok:C.gr,warn:C.or,bad:C.rd};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// static background + shield wall (drawn once)
+(function(){let h=`<rect width="1600" height="900" fill="url(#bgg)"/><rect width="1600" height="900" fill="url(#grid)" opacity=".6"/>
+<text x="40" y="58" fill="${C.cy}" font-size="32" font-weight="700" letter-spacing="6">STRAWHATS</text>
+<text x="370" y="58" fill="${C.tx}" font-size="24" letter-spacing="8">SECURITY COMMAND</text>
+<line x1="40" y1="82" x2="1120" y2="82" stroke="${C.cy}" stroke-opacity=".35"/>
+<rect x="330" y="120" width="26" height="470" rx="6" fill="url(#shield)" stroke="${C.cy}" stroke-opacity=".7" filter="url(#g2)"/>
+<rect x="330" y="120" width="26" height="60" rx="6" fill="url(#beam)" opacity=".8"><animate attributeName="y" values="120;530;120" dur="6s" repeatCount="indefinite"/></rect>`;
+for(let i=0;i<8;i++)h+=`<path d="M343 ${140+i*58} l10 6 v12 c0 10 -10 16 -10 16 c0 0 -10 -6 -10 -16 v-12z" fill="none" stroke="${C.cy}" stroke-width="1.5" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" dur="3s" begin="${i*0.35}s" repeatCount="indefinite"/></path>`;
+$('bg').innerHTML=h;})();
+
+function ago(t,now){if(!t)return'—';const s=now-t;if(s<90)return Math.round(s)+'s ago';if(s<5400)return Math.round(s/60)+' min ago';if(s<129600)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'}
+function hm(t){const d=new Date(t*1000);return d.toTimeString().slice(0,5)}
+function lock(x,y,col,pulse){if(col==='#e4e4e7')col='#a1a1aa';return `<g filter="url(#g2)"><rect x="${x}" y="${y+10}" width="20" height="16" rx="3" fill="${col}"/><path d="M${x+4} ${y+10} v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="${col}" stroke-width="3"/>${pulse?`<animate attributeName="opacity" values="1;.35;1" dur="1.2s" repeatCount="indefinite"/>`:''}</g>`}
+function chip(x,y,t,ok){const c=ok===true?'#a1a1aa':ok===false?C.rd:C.or;return `<rect x="${x}" y="${y}" width="${t.length*8+22}" height="20" rx="4" fill="none" stroke="#2a2a2e"/><text x="${x+t.length*4+11}" y="${y+15}" text-anchor="middle" fill="${c}" font-size="12" font-weight="700">${esc(t)}</text>`}
+
+function card(x,y,w,hh,g){const c=g.acked?C.dim:(ST[g.state]||C.dim),sm=w<230,fs=sm?14:17;let h=`<g data-k="guest:${g.id}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" fill="#0a0a0b" stroke="#2a2a2e" stroke-width="1.2"/>
+${g.state==='ok'||g.acked||g.state==='off'?'':`<rect x="${x}" y="${y+8}" width="3" height="${hh-16}" rx="1.5" fill="${c}"/>`}
+<text x="${x+20}" y="${y+30}" fill="${g.up?C.tx:C.dim}" font-size="${fs}" font-weight="700">${esc(g.title.slice(0,sm?14:17))}</text>
+<text x="${x+20}" y="${y+52}" fill="${g.reviewed?C.dim:C.rd}" font-size="${sm?12:14}" class="mono">${esc(g.sub.slice(0,sm?22:34))}</text>
+${hh>=110?`<text x="${x+20}" y="${y+76}" fill="${g.unexpected.length?C.rd:C.dim}" font-size="13" class="mono">${esc(('ports '+(g.ports.join(' ')||'—')+(g.drops24?' · drops '+g.drops24:'')).slice(0,sm?22:30))}</text>`:''}`;
+h+=lock(x+w-34,y+14,c,g.state!=='ok'&&g.state!=='off');
+let cx=x+18;const chips=!g.up?[['STOPPED','off']]:g.acked?[['FW',g.fw],[`UPD ${g.sec}`,'off'],['ACK','off'],['UP',true]]:!g.reviewed?[['NEW',false],['FW',g.fw],['REVIEW',false]]:[['FW',g.fw],[g.sec?`UPD ${g.sec}`:'UPD',g.sec?'warn':true],[g.alerts?`ALRT ${g.alerts}`:'ALRT',!g.alerts],(g.apps&&g.apps.length)?['APP',g.apps.every(a=>a.ok)]:['UP',true]];chips.forEach(([t,ok])=>{if(cx+t.length*8+22>x+w-6)return;h+=ok==='off'?`<rect x="${cx}" y="${y+hh-30}" width="${t.length*8+22}" height="20" rx="10" fill="none" stroke="${C.dim}"/><text x="${cx+t.length*4+11}" y="${y+hh-15}" text-anchor="middle" fill="${C.dim}" font-size="12" font-weight="700">${t}</text>`:chip(cx,y+hh-30,t,ok==='warn'?null:ok);cx+=t.length*8+30});
+if(g.state==='bad')h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" fill="${C.rd}" opacity="0"><animate attributeName="opacity" values="0;.07;0" dur="1.4s" repeatCount="indefinite"/></rect>`;
+return h+'</g>'}
+
+let last='',M=null,F='ALL';
+function draw(m){
+ M=m;document.body.classList.toggle('m',isMobile());if(isMobile()){drawMobile(m);return}
+ const now=m.now;let h='';
+ const pill={LOCKED:[C.gr,'ALL GUESTS LOCKED','#0b0b0c'],ATTENTION:[C.or,'ATTENTION · PATCHES WAITING','#0b0b0c'],ALERT:[C.rd,'ALERT · CHECK NOW','#140808']}[m.overall];
+ h+=`<rect x="1110" y="26" width="450" height="44" rx="6" fill="#0a0a0b" stroke="#2a2a2e"/>
+ <circle cx="1140" cy="48" r="8" fill="${pill[0]}" filter="url(#g)"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+ <text x="1335" y="56" text-anchor="middle" fill="#f4f4f5" font-size="19" font-weight="700" letter-spacing="2">${pill[1]}</text>
+ <g data-k="menu"><rect x="790" y="28" width="190" height="40" rx="6" fill="#111113" stroke="#3f3f46"/><text x="885" y="55" text-anchor="middle" fill="${C.cy}" font-size="20" font-weight="700" letter-spacing="3">☰ CONTROL</text></g>
+ <text x="1110" y="102" fill="${m.runner_age!=null&&m.runner_age<180?C.gr:C.rd}" font-size="14" class="mono">● runner ${m.runner_age==null?'not connected':Math.round(m.runner_age)+'s'}</text>
+ <text id="clock" x="1560" y="102" text-anchor="end" fill="${C.dim}" font-size="16" class="mono"></text>`;
+ // score ring
+ const sc=m.score,R=70,cx=185,cy=235,L=2*Math.PI*R,col='#f4f4f5';
+ h+=`<text x="40" y="128" fill="${C.cy}" font-size="18" letter-spacing="4" font-weight="700">SECURITY SCORE</text>
+ <g data-k="score"><circle cx="${cx}" cy="${cy}" r="${R+10}" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#27272a" stroke-width="14"/>
+ <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ${L}" transform="rotate(-90 ${cx} ${cy})" filter="url(#g2)"><animate attributeName="stroke-dasharray" from="0 ${L}" to="${L*sc/100} ${L}" dur="1.6s" fill="freeze"/></circle>
+ <text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#fff" font-size="52" font-weight="800" filter="url(#g2)">${sc}</text>
+ <text x="${cx}" y="${cy+40}" text-anchor="middle" fill="${col}" font-size="13" letter-spacing="3">OF 100</text></g>`;
+ m.checklist.forEach((c,i)=>{const y=336+i*24;h+=`<g data-k="check:${i}"><rect x="40" y="${y-18}" width="270" height="22" fill="transparent"/><circle cx="52" cy="${y-5}" r="7" fill="${c.ok?C.gr:'none'}" stroke="${c.ok?C.gr:C.dim}" stroke-width="2"/><text x="68" y="${y}" fill="${c.ok?C.tx:C.dim}" font-size="16">${esc(c.name)}</text></g>`});
+ m.health.forEach((c,i)=>{const y=590+i*0;});
+ h+=`<text x="343" y="615" text-anchor="middle" fill="${C.cy}" font-size="14" letter-spacing="2">0 OPEN PORTS</text>`;
+ // front door
+ const edge=m.guests.find(g=>g.id==='106');
+ h+=`<text x="410" y="140" fill="${C.pu}" font-size="16" letter-spacing="4">FRONT DOOR</text>
+ <rect x="400" y="155" width="260" height="110" rx="8" fill="#0a0a0b" stroke="#2a2a2e" stroke-width="1.2"/>
+ <text x="420" y="186" fill="${C.tx}" font-size="18" font-weight="700">Traefik + Authelia</text>
+ <text x="420" y="210" fill="${C.dim}" font-size="14" class="mono">2FA · SSO · private only</text>`+lock(626,170,m.checklist[2].ok?C.gr:C.rd,!m.checklist[2].ok)+
+ chip(418,235,`LOGINS 24H ${m.counters.logins_24h}`,true)+chip(560,235,`FAILED ${m.counters.failed_7d}`,m.counters.failed_7d===0);
+ h+=`<rect x="400" y="280" width="260" height="90" rx="8" fill="#0a0a0b" stroke="#2a2a2e" stroke-width="1.2"/>
+ <text x="420" y="311" fill="${C.tx}" font-size="18" font-weight="700">ntfy (public)</text>
+ <text x="420" y="335" fill="${C.dim}" font-size="14" class="mono">via Cloudflare Tunnel</text>`+lock(626,295,C.gr,false)+
+ `<text x="420" y="358" fill="${C.dim}" font-size="12" class="mono">attack feed: phase 2</text>`;
+ h+=`<path d="M356 300 H400" stroke="${C.cy}" stroke-width="2" filter="url(#g2)"/><path d="M660 210 H720" stroke="${C.cy}" stroke-width="2" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite"/></path>`;
+ // tailscale
+ h+=`<text x="410" y="405" fill="${C.cy}" font-size="16" letter-spacing="4">TAILSCALE · ACL</text>`;
+ m.tailscale.slice(0,6).forEach((t,i)=>{const y=428+i*27,c=t.new?C.rd:t.online?C.gr:C.dim;h+=`<circle cx="418" cy="${y-5}" r="6" fill="${c}" ${t.online?'filter="url(#g2)"':''}>${t.new?'<animate attributeName="opacity" values="1;.2;1" dur="0.8s" repeatCount="indefinite"/>':''}</circle><text x="434" y="${y}" fill="${t.online?C.tx:C.dim}" font-size="16">${esc(t.name.slice(0,16))}</text><text x="652" y="${y}" text-anchor="end" fill="${t.new?C.rd:C.dim}" font-size="12" class="mono">${t.new?'NEW!':esc(t.os)}</text>`});
+ // proxmox box
+ const ho=m.host;const hc=(!ho.fw||ho.unexpected.length||!ho.zfs||ho.alerts)?C.rd:ho.sec?C.or:C.bl;
+ h+=`<rect x="720" y="120" width="840" height="520" rx="10" fill="#050505" stroke="#2a2a2e"/>
+ <g data-k="host"><rect x="740" y="132" width="800" height="26" fill="transparent"/><text x="744" y="150" fill="${C.bl}" font-size="16" letter-spacing="4">PROXMOX HOST · strawhats ›</text>
+ <text x="1536" y="150" text-anchor="end" fill="${C.dim}" font-size="13" class="mono">firewall ${ho.fw?'DROP ✓':'OFF ✗'} · ZFS ${ho.zfs?'OK':'DEGRADED'} · ${ho.sec?ho.sec+' security updates'+(m.host_ack?' (ack)':''):'patched'}</text></g>`;
+ const gn=m.guests.length,cols=gn<=6?3:gn<=8?4:5,rows=Math.max(1,Math.ceil(gn/cols)),gw=(800-(cols-1)*16)/cols,gh=Math.min(138,(300-(rows-1)*12)/rows);
+ m.guests.forEach((g,i)=>{const col=i%cols,row=Math.floor(i/cols);g._x=744+col*(gw+16);g._y=168+row*(gh+12);h+=card(g._x,g._y,gw,gh,g)});
+ // traffic packets into guests
+ m.guests.forEach((g,i)=>{const tx=g._x+gw/2,ty=g._y;if(!g.up)return;
+  h+=`<circle r="3" fill="${C.cy}" filter="url(#g2)"><animateMotion dur="${2.4+i*0.3}s" repeatCount="indefinite" path="M720 210 C 735 210, ${tx} ${ty-30}, ${tx} ${ty}"/></circle>`});
+ // backups
+ const b=m.backups;const bc=b.ok&&!b.verify_bad?C.gr:C.rd;
+ h+=`<rect x="744" y="482" width="800" height="140" rx="8" fill="#0a0a0b" stroke="#2a2a2e"/>
+ <text x="764" y="512" fill="${bc}" font-size="18" letter-spacing="3" font-weight="700">BACKUPS · 3-2-1</text>`;
+ [['PBS nightly',(b.ok?'OK · ':'FAILED · ')+ago(b.last_ts,now),b.ok],['Backblaze B2',ago(b.offsite_ts,now)+(b.locked?' · lock ✓':' · lock ✗'),m.checklist[4].ok&&b.locked?true:m.checklist[4].ok?null:false],['Verify',(b.verify_bad?'FAILED':'all OK')+` · ${b.snapshots??'—'}`,!b.verify_bad]].forEach(([a,t,ok],i)=>{const x=764+i*262;h+=`<text x="${x}" y="552" fill="${C.tx}" font-size="19" font-weight="700">${a}</text><text x="${x}" y="580" fill="${ok===true?C.gr:ok===false?C.rd:C.or}" font-size="14" class="mono">${esc(t)}</text>`});
+ const n=Math.min(b.streak,14);for(let i=0;i<14;i++)h+=`<rect x="${1428+i*8.5}" y="540" width="6" height="44" rx="2" fill="${i<n?C.gr:'#1c3326'}" opacity="${i<n?.45+i*.04:1}"/>`;
+ h+=`<text x="1428" y="602" fill="${C.dim}" font-size="12" class="mono">${b.streak}-NIGHT STREAK</text>`;
+ // counters
+ const k=m.counters;[['FAILED LOGINS 7D',k.failed_7d,k.failed_7d?C.or:C.gr],['FIREWALL DROPS 24H',k.drops24??0,k.drops24?C.or:C.gr],['ACTIVE ALERTS',k.alerts,k.alerts?C.rd:C.gr],['NEW DEVICES · GUESTS',k.new_devices+(m.new_guests||0)+(m.lan_unknown||[]).length,(k.new_devices+(m.new_guests||0)+(m.lan_unknown||[]).length)?C.rd:C.gr],['CERT EXPIRES',k.cert_days==null?'—':Math.floor(k.cert_days)+' d',k.cert_days>14?C.cy:C.rd],['SECURITY UPDATES',k.sec_updates,k.sec_updates?C.or:C.gr]].forEach(([a,v,c],i)=>{const x=40+i*255;h+=`<rect x="${x}" y="660" width="240" height="90" rx="8" fill="#0a0a0b" stroke="#2a2a2e"/><text x="${x+18}" y="687" fill="${C.dim}" font-size="14" letter-spacing="2">${a}</text><text x="${x+18}" y="733" fill="${c}" font-size="40" font-weight="700">${esc(v)}</text>`});
+ // events
+ h+=`<rect x="40" y="770" width="1520" height="112" rx="8" fill="#070708" stroke="#2a2a2e"/>
+ <text x="58" y="795" fill="${C.cy}" font-size="14" letter-spacing="3">LIVE EVENTS</text>
+ <text x="1542" y="795" text-anchor="end" fill="${C.dim}" font-size="12" class="mono">checks every 5 min · last ${m.exporter_age==null?'—':Math.round(m.exporter_age/60)+' min ago'}</text>`;
+ const evs=(m.events||[]).filter(e=>F==='ALL'||(F==='ALERTS'?['bad','warn'].includes(e.level):F==='LOGINS'?e.kind==='LOGIN':e.kind==='PATCH'));
+ ['ALL','ALERTS','LOGINS','PATCH'].forEach((f,i)=>{const x=240+i*92;h+=`<g data-f="${f}"><rect x="${x}" y="780" width="84" height="20" rx="10" fill="${F===f?'#111113':'none'}" stroke="${F===f?C.cy:C.dim}"/><text x="${x+42}" y="795" text-anchor="middle" fill="${F===f?C.cy:C.dim}" font-size="12" font-weight="700">${f}</text></g>`});
+ h+=`<g data-k="events"><rect x="620" y="780" width="110" height="20" rx="10" fill="none" stroke="${C.cy}"/><text x="675" y="795" text-anchor="middle" fill="${C.cy}" font-size="12" font-weight="700">HISTORY ›</text></g>`;
+ evs.slice(0,6).forEach((e,i)=>{const x=58+(i%2)*760,y=822+Math.floor(i/2)*24,c={ok:C.gr,info:C.cy,warn:C.or,bad:C.rd}[e.level];h+=`<text x="${x}" y="${y}" fill="${C.dim}" font-size="15" class="mono">${hm(e.t)}</text><text x="${x+58}" y="${y}" fill="${c}" font-size="15" font-weight="700" class="mono">${esc(e.kind)}</text><text x="${x+150}" y="${y}" fill="${C.tx}" font-size="15" class="mono">${esc(e.msg.slice(0,66))}</text>`});
+ $('data').innerHTML=h;tick();if(Date.now()-invT>25000){invT=Date.now();getInv().then(()=>drawBelow(M))}else drawBelow(m);
+}
+
+
+function spark(vals,col,max){vals=vals||[];if(vals.length<2)return `<div style="color:#71717a;font-size:13px">collecting data…</div>`;
+ const W=600,H=110,mx=Math.max(max||0,...vals,1),pts=vals.map((v,i)=>`${(i/(vals.length-1)*W).toFixed(1)},${(H-4-(v/mx)*(H-12)).toFixed(1)}`).join(' ');
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polygon points="0,${H} ${pts} ${W},${H}" fill="${col}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+function bars(a,b,ca,cb){a=a||[];b=b||[];const n=Math.max(a.length,b.length);if(!n)return `<div style="color:#71717a;font-size:13px">collecting data…</div>`;
+ const W=600,H=110,mx=Math.max(1,...a.map((v,i)=>v+(b[i]||0))),bw=W/n;let s='';
+ for(let i=0;i<n;i++){const va=a[i]||0,vb=b[i]||0,ha=va/mx*(H-10),hb=vb/mx*(H-10);s+=`<rect x="${i*bw+2}" y="${H-ha}" width="${bw-4}" height="${ha}" fill="${ca}" opacity=".8"/><rect x="${i*bw+2}" y="${H-ha-hb}" width="${bw-4}" height="${hb}" fill="${cb}"/>`}
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`}
+function todos(m){const t=[];
+ m.guests.filter(g=>g.state==='bad').forEach(g=>t.push([C.rd,`${g.title}: ${g.reasons.join(' · ')}`,'fix it',`show(guestPanel(M.guests.find(x=>x.id==='${g.id}')))`]));
+ (m.lan_unknown||[]).length&&t.push([C.rd,`${m.lan_unknown.length} unknown device(s) on your LAN`,'check & mark known',`openMenu().then(()=>page('network'))`]);
+ (m.tailscale||[]).filter(x=>x.new).length&&t.push([C.rd,`new Tailscale device: ${m.tailscale.filter(x=>x.new).map(x=>x.name).join(', ')}`,'is it yours?',`show(eventsPanel(M))`]);
+ ((m.integrity||{}).changes||[]).length&&t.push([C.rd,`${m.integrity.changes.length} config change(s) not approved`,'review',`pageInteg()`]);
+ ((m.tripwires||{}).hits||[]).filter(h=>m.now-h.t<86400).length&&t.push([C.rd,`tripwire touched in the last 24 h`,'see who',`pageTrip()`]);
+ (m.host.apps||[]).filter(a=>!a.ok).forEach(a=>t.push([C.rd,`${a.name} is DOWN`,'health',`pageHealth()`]));
+ m.counters.sec_updates&&t.push([C.or,`${m.counters.sec_updates} security updates waiting`,'updates centre',`openMenu().then(()=>page('updates'))`]);
+ m.firing.forEach(a=>t.push([C.rd,`alert firing: ${a.name}`,'grafana',`location.href='https://grafana.lab.devopscorp.co.uk'`]));
+ m.checklist.forEach((c,i)=>{if(!c.ok)t.push([C.yl,`${c.name}  (+${c.points} points)`,'how',`show(checkPanel(M.checklist[${i}]))`])});
+ return t}
+function drawBelow(m){const inv=INV||{},ig=inv.guests||{},tr=m.trends||{},now=m.now;
+ const T=todos(m),drill={};(INV_JOBS||[]).filter(j=>j.type==='drill'&&j.status==='done'&&j.result&&j.result.live).forEach(j=>{drill[j.params.guest]=drill[j.params.guest]||j});
+ const net=((inv.network||{}).devices||[]).slice().sort((a,b)=>(a.known-b.known));const ly=inv.lynis||{};
+ const sum=a=>(a||[]).reduce((x,y)=>x+y,0);
+ let h=`<div class="row r2"><div class="card"><h3>WHAT TO DO NEXT · ${T.length}</h3>${T.slice(0,9).map(([c,txt,btn,on])=>`<div class="todo" style="border-color:${c}" onclick="${on}"><b>${esc(txt)}</b><span>${btn} ›</span></div>`).join('')||`<div style="color:${C.gr}">Nothing to do: everything is locked down ✓</div>`}</div>
+ <div class="card"><h3>TRENDS</h3>
+  <div class="kv"><span>SECURITY UPDATES WAITING · 7 DAYS</span><span style="color:${C.or}">now ${m.counters.sec_updates}</span></div>${spark(tr.sec_updates_7d,C.or)}
+  <div class="kv"><span>FIREWALL DROPS · 24 H (per hour)</span><span style="color:${C.or}">${Math.round(sum(tr.drops_24h))} total</span></div>${bars(tr.drops_24h,[],C.or,C.rd)}
+  <div class="kv"><span>LOGINS · 24 H <span style="color:${C.gr}">■ ok</span> <span style="color:${C.rd}">■ failed</span></span><span>${Math.round(sum(tr.logins_ok_24h))} ok · ${Math.round(sum(tr.logins_bad_24h))} failed</span></div>${bars(tr.logins_ok_24h,tr.logins_bad_24h,C.gr,C.rd)}</div></div>
+ <div class="row"><div class="card"><h3>GUESTS AT A GLANCE</h3><table><tr><th>GUEST</th><th>STATE</th><th>FIREWALL</th><th>SECURITY UPD</th><th>ALL UPD</th><th>PORTS</th><th>DROPS 24H</th><th>SNAPSHOTS</th><th>LAST BACKUP</th><th>RESTORE DRILL</th></tr>
+ ${m.guests.map(g=>{const c=g.acked?C.dim:(ST[g.state]||C.dim),iv=ig[g.id]||{},bk=(iv.backups||[]).slice(-1)[0],dj=drill[g.id];return `<tr class="click" onclick="show(guestPanel(M.guests.find(x=>x.id==='${g.id}')))"><td><b style="color:${C.tx}">${esc(g.title)}</b></td><td style="color:${c}">${esc(g.state==='ok'?'locked':g.state==='off'?'stopped':g.state==='warn'?(g.acked?'acknowledged':'attention'):'ALERT')}</td>
+  <td style="color:${g.fw?C.gr:C.rd}">${g.fw?'ON':'OFF'}</td><td style="color:${g.sec?C.or:C.gr}">${g.sec}</td><td>${g.upd}</td><td style="color:${g.unexpected.length?C.rd:C.tx}">${esc(g.ports.join(' ')||'—')}</td><td style="color:${g.drops24?C.or:C.tx}">${g.drops24}</td>
+  <td>${(iv.snapshots||[]).length}</td><td>${bk?ago(bk.time,now):'<span style="color:#71717a">—</span>'}</td><td>${dj?`<span style="color:${dj.result.ok?C.gr:C.rd}">${dj.result.ok?'✓':'✗'} ${ago(dj.updated||dj.created,now)}</span>`:'<span style="color:#71717a">never</span>'}</td></tr>`}).join('')}</table></div></div>
+ <div class="row r3"><div class="card"><h3>NETWORK DEVICES · ${net.length}</h3><table><tr><th>IP</th><th>NAME / VENDOR</th><th></th></tr>${net.slice(0,14).map(d=>`<tr class="click" onclick="openMenu().then(()=>page('network'))"><td style="color:${d.known?C.tx:C.rd}">${esc(d.ip)}</td><td style="color:${d.known?C.tx:C.rd}">${esc(d.label||d.host||d.vendor||d.mac||'this server')}</td><td style="color:${d.known?C.gr:C.rd}">${d.known?'known':'UNKNOWN'}</td></tr>`).join('')||'<tr><td>waiting for the first scan</td></tr>'}</table></div>
+ <div class="card"><h3>RECENT ACTIONS</h3><table>${(INV_JOBS||[]).slice(0,12).map(j=>`<tr class="click" onclick="openJob('${j.id}')"><td style="color:#71717a">${hm(j.created)}</td><td>${esc(j.type)}</td><td style="color:${{done:C.gr,failed:C.rd,rejected:C.rd}[j.status]||C.cy}">${esc(j.status)}${j.dry||(j.result&&j.result.live===false)?' · dry':''}</td></tr>`).join('')||'<tr><td>no actions yet: ☰ CONTROL</td></tr>'}</table></div>
+ <div class="card"><h3>HOST HARDENING · LYNIS</h3>${ly.index==null?`<p style="color:#71717a">${esc((ly.warnings||[])[0]||'no result yet')}</p>`:`<div style="font-size:44px;font-weight:800;color:${ly.index>=75?C.gr:ly.index>=60?C.yl:C.rd}">${ly.index}<span style="font-size:16px;color:#71717a"> / 100</span></div>
+  <table>${(ly.warnings||[]).slice(0,4).map(w=>`<tr><td style="color:${C.rd}">${esc(w[0])}</td><td style="white-space:normal">${esc(w[1])}</td></tr>`).join('')}${(ly.suggestions||[]).slice(0,5).map(w=>`<tr><td style="color:${C.yl}">${esc(w[0])}</td><td style="white-space:normal">${esc(w[1])}</td></tr>`).join('')}</table>`}<div class="kv"><span></span><span style="cursor:pointer;color:${C.cy}" onclick="openMenu().then(()=>page('scans'))">all findings ›</span></div></div></div>
+ <div class="row r3"><div class="card"><h3>APP HEALTH</h3><table>${(m.health||[]).map(c=>`<tr><td>${esc(c.name)}</td><td style="color:${c.ok?C.gr:C.rd}">${c.ok?'OK':'DOWN'}</td><td style="color:#71717a">${c.ms} ms</td></tr>`).join('')||'<tr><td>waiting for the runner</td></tr>'}</table></div>
+ <div class="card"><h3>TRIPWIRES</h3><div class="kv"><span>honeypot ports</span><span>${((m.tripwires||{}).listening||[]).join(' ')||'off'}</span></div><div class="kv"><span>honey account</span><span>${((m.tripwires||{}).deployed||{}).deployed?'placed ✓':'not placed'}</span></div>
+  <table>${((m.tripwires||{}).hits||[]).slice(0,6).map(h=>`<tr style="color:${C.rd}"><td>${hm(h.t)}</td><td>${esc(h.kind)}</td><td>${esc(h.ip||'')}</td><td>${esc(h.port||h.host||'')}</td></tr>`).join('')||'<tr><td>untouched ✓</td></tr>'}</table></div>
+ <div class="card"><h3>LOGINS · 7 DAYS</h3><table>${(m.logins||[]).slice(0,8).map(r=>`<tr style="color:${r.failed?C.rd:'inherit'}"><td>${hm(r.t)}</td><td>${esc(r.user)}</td><td>${esc(r.ip)}</td><td>${r.failed?'FAILED':esc(r.step||'ok')}</td></tr>`).join('')||'<tr><td>none</td></tr>'}</table></div></div>
+ <div class="row r2"><div class="card"><h3>CONFIG CHANGES · ${((m.integrity||{}).changes||[]).length}</h3><table>${((m.integrity||{}).changes||[]).slice(0,8).map(c=>`<tr class="click" onclick="pageInteg()"><td style="color:${C.rd}">${esc(c.key)}</td><td>${esc(c.what)}</td><td>${hm(c.since)}</td></tr>`).join('')||`<tr><td>${(m.integrity||{}).count||0} files watched · nothing changed ✓</td></tr>`}</table></div>
+ <div class="card"><h3>SECRETS AGE</h3><table>${(m.secrets||[]).slice().sort((a,b)=>b.days-a.days).slice(0,8).map(x=>`<tr><td>${esc(x.where)}</td><td>${esc(x.file)}</td><td style="color:${x.days>(m.secret_max_days||180)?C.or:'inherit'}">${x.days} d</td></tr>`).join('')||'<tr><td>nothing reported yet</td></tr>'}</table></div></div>
+ <div class="foot"><span>modules: ${Object.entries(inv.modes||{}).map(([k,v])=>`${k} ${v}`).join(' · ')||'runner not connected'}</span><span>checks every 5 min · runner ${m.runner_age==null?'—':Math.round(m.runner_age)+'s ago'}</span><span>STRAWHATS SECURITY COMMAND v6</span></div>`;
+ $('below').innerHTML=h}
+let invT=0;
+
+function isMobile(){return innerWidth<820||innerHeight>innerWidth*1.15}
+function drawMobile(m){const k=m.counters,now=m.now;
+ const pill={LOCKED:[C.gr,'ALL GUESTS LOCKED'],ATTENTION:[C.or,'ATTENTION · PATCHES WAITING'],ALERT:[C.rd,'ALERT · CHECK NOW']}[m.overall];
+ const sc=m.score,scol='#f4f4f5',lan=(m.lan_unknown||[]).length,nd=k.new_devices+(m.new_guests||0)+lan;
+ const evs=(m.events||[]).filter(e=>F==='ALL'||(F==='ALERTS'?['bad','warn'].includes(e.level):F==='LOGINS'?e.kind==='LOGIN':e.kind==='PATCH'));
+ let h=`<div class="hd"><div><div class="brand">STRAWHATS</div><div class="sub">SECURITY COMMAND</div></div><button class="btn" onclick="openMenu()">☰ CONTROL</button></div>
+ <div class="pill" style="color:#f4f4f5;border-color:#27272a;background:#0a0a0b"><span style="color:${pill[0]}">●</span> ${pill[1]}</div>
+ <div class="meta"><span style="color:${m.runner_age!=null&&m.runner_age<180?C.gr:C.rd}">● runner ${m.runner_age==null?'not connected':Math.round(m.runner_age)+'s'}</span><span id="mclock"></span></div>
+ <div class="sec"><h4>SECURITY SCORE</h4><div class="score" onclick="show(scorePanel(M))"><div class="big" style="color:#f4f4f5">${sc}</div><div class="bar"><i style="width:${sc}%;background:${scol}"></i></div><small style="color:#71717a">/100 ›</small></div>
+ <div class="ck">${m.checklist.map((c,i)=>`<div onclick="show(checkPanel(M.checklist[${i}]))" style="color:${c.ok?C.tx:C.dim}"><span style="color:${c.ok?C.gr:C.dim}">${c.ok?'●':'○'}</span> ${esc(c.name)}</div>`).join('')}</div></div>
+ <div class="sec"><div class="cnt">${[['FAILED LOGINS 7D',k.failed_7d,k.failed_7d?C.or:C.gr],['FIREWALL DROPS 24H',k.drops24??0,k.drops24?C.or:C.gr],['ACTIVE ALERTS',k.alerts,k.alerts?C.rd:C.gr],['NEW DEVICES',nd,nd?C.rd:C.gr],['CERT EXPIRES',k.cert_days==null?'—':Math.floor(k.cert_days)+' d',k.cert_days>14?C.cy:C.rd],['SECURITY UPDATES',k.sec_updates,k.sec_updates?C.or:C.gr]].map(([a,v,c])=>`<div><small>${a}</small><b style="color:${c}">${esc(v)}</b></div>`).join('')}</div></div>
+ <div class="sec"><h4 onclick="show(hostPanel(M))">PROXMOX HOST ›</h4><div class="s" style="color:#71717a;font:12px Consolas,monospace" onclick="show(hostPanel(M))">firewall ${m.host.fw?'DROP ✓':'OFF ✗'} · ZFS ${m.host.zfs?'OK':'DEGRADED'} · ${m.host.sec?m.host.sec+' security updates':'patched'}</div>
+ ${m.guests.map(g=>{const c=g.acked?C.dim:(ST[g.state]||C.dim);return `<div class="gc" style="border-left:3px solid ${g.state==='ok'||g.acked||g.state==='off'?'#27272a':c}" onclick="show(guestPanel(M.guests.find(x=>x.id==='${g.id}')))"><div class="t"><span>${esc(g.title)}</span><span style="color:${c}">${g.state==='ok'?'🔒':g.state==='off'?'⏻':'⚠'}</span></div>
+ <div class="s">${esc(g.sub)} · ports ${esc(g.ports.join(' ')||'—')}</div>
+ ${!g.up?`<span class="chip" style="color:${C.dim}">STOPPED</span>`:`<span class="chip" style="color:${g.fw?C.gr:C.rd}">FW</span><span class="chip" style="color:${g.sec?(g.acked?C.dim:C.or):C.gr}">UPD ${g.sec||''}</span><span class="chip" style="color:${g.alerts?C.rd:C.gr}">ALRT ${g.alerts||''}</span>${g.reviewed?'':`<span class="chip" style="color:${C.rd}">NEW</span>`}${g.reasons.length?`<div class="s" style="color:${c};margin-top:4px">${esc(g.reasons.join(' · '))}</div>`:''}`}</div>`}).join('')}</div>
+ <div class="sec"><h4>BACKUPS · 3-2-1</h4>${[['PBS nightly',(m.backups.ok?'OK · ':'FAILED · ')+ago(m.backups.last_ts,now),m.backups.ok],['Backblaze B2',ago(m.backups.offsite_ts,now)+(m.backups.locked?' · lock ✓':' · lock ✗'),m.checklist[4].ok],['Verify',m.backups.verify_bad?'FAILED':'all OK',!m.backups.verify_bad],['Streak',m.backups.streak+' nights',true]].map(([a,v,ok])=>`<div class="row"><span>${a}</span><span style="color:${ok?C.gr:C.or}">${esc(v)}</span></div>`).join('')}</div>
+ <div class="sec"><h4>TAILSCALE · ACL</h4>${(m.tailscale||[]).map(t=>`<div class="row"><span style="color:${t.new?C.rd:t.online?C.tx:C.dim}">${t.online?'●':'○'} ${esc(t.name)}</span><span style="color:${t.new?C.rd:C.dim}">${t.new?'NEW!':esc(t.os)}</span></div>`).join('')||'<div class="s">no devices reported</div>'}
+ ${lan?`<div class="row" onclick="openMenu().then(()=>page('network'))" style="color:${C.rd};cursor:pointer"><span>⚠ ${lan} unknown device(s) on the LAN</span><span>›</span></div>`:''}</div>
+ <div class="sec"><h4>LIVE EVENTS</h4><div>${['ALL','ALERTS','LOGINS','PATCH'].map(f=>`<button class="f ${F===f?'on':''}" style="background:none;border:1px solid ${F===f?C.cy:C.dim};color:${F===f?C.cy:C.dim};border-radius:10px;padding:2px 10px;margin:0 4px 6px 0" onclick="F='${f}';draw(M)">${f}</button>`).join('')}<button class="f" style="background:none;border:1px solid ${C.cy};color:${C.cy};border-radius:10px;padding:2px 10px" onclick="show(eventsPanel(M))">HISTORY ›</button></div>
+ ${evs.slice(0,10).map(e=>`<div class="ev"><span style="color:#71717a">${hm(e.t)}</span> <b style="color:${{ok:C.gr,info:C.cy,warn:C.or,bad:C.rd}[e.level]}">${esc(e.kind)}</b> ${esc(e.msg)}</div>`).join('')}</div>`;
+ $('mob').innerHTML=h;tick()}
+
+function tick(){const d=new Date(),s=d.toDateString().toUpperCase()+' '+d.toTimeString().slice(0,8);const c=$('clock');if(c)c.textContent=s;const mc=$('mclock');if(mc)mc.textContent=d.toTimeString().slice(0,5)}
+async function refresh(){try{const r=await fetch('api/state',{cache:'no-store'});const j=await r.json();if(j.model){const s=JSON.stringify(j.model,(k,v)=>k==='now'||k==='exporter_age'?undefined:v);if(s!==last){last=s;draw(j.model)}}}catch(e){}}
+
+const col={ok:C.gr,warn:C.or,bad:C.rd,off:C.dim};
+function closeOv(){$('ov').hidden=true;clearInterval(JOBPOLL)}
+
+
+function show(html){$('ovb').innerHTML=html;$('ov').hidden=false;$('ov').querySelector('.pn').classList.remove('wide')}
+function pre(lines){return lines&&lines.length?`<pre>${esc(lines.join('\n'))}</pre>`:'<p style="color:#71717a">Nothing to do.</p>'}
+async function ack(key,on){try{await fetch('api/ack',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'seccmd'},body:JSON.stringify({key,ack:on})});closeOv();last='';setTimeout(refresh,300)}catch(e){}}
+function guestPanel(g){const c=g.acked?C.dim:col[g.state];
+ const exp=g.expected?new Set(g.expected):null;const rows=(g.ports||[]).map(p=>`<tr><td>${p}</td><td style="color:${!exp||!exp.has(p)?C.rd:C.gr}">${!exp?'not reviewed':exp.has(p)?'expected ✓':'UNEXPECTED'}</td></tr>`).join('')+(exp?[...exp].filter(p=>!(g.ports||[]).includes(p)).map(p=>`<tr><td>${p}</td><td style="color:${C.dim}">expected, not listening</td></tr>`).join(''):'');
+ return `<h2 style="color:${c}">${esc(g.title)}</h2><div style="color:#71717a">${esc(g.sub)} · ${esc(g.ip)} · ${g.type==='lxc'?'container':'virtual machine'}</div>
+ <h3>STATUS</h3>${g.reasons.length?g.reasons.map(r=>`<span class="b" style="color:${c}">${esc(r)}</span>`).join(''):`<span class="b" style="color:${C.gr}">all good</span>`}${g.acked?`<span class="b" style="color:${C.dim}">acknowledged</span>`:''}
+ <h3>FIREWALL</h3><span class="b" style="color:${g.fw?C.gr:C.rd}">${g.fw?'ON':'OFF'}</span><span class="b" style="color:${g.drops24?C.or:C.gr}">${g.drops24} packets dropped in 24 h</span>
+ <h3>LISTENING PORTS</h3><table>${rows||'<tr><td>none</td></tr>'}</table>
+ <h3>SECURITY UPDATES WAITING · ${g.sec} (of ${g.upd} total)</h3>${g.pkgs.length?g.pkgs.map(p=>`<span class="b" style="color:${C.or}">${esc(p)}</span>`).join('')+(g.sec>g.pkgs.length?` <span style="color:#71717a">+${g.sec-g.pkgs.length} more</span>`:''):'<span style="color:#71717a">none listed</span>'}
+ <h3>HOW TO FIX</h3>${pre(g.fix)}
+ ${g.ack_key?`<button class="a" onclick="ack('${g.ack_key}',${!g.acked})">${g.acked?'Un-acknowledge':'Acknowledge updates (stop the orange)'}</button>`:''}`}
+function hostPanel(m){const o=m.host;return `<h2>Proxmox host · strawhats</h2><div style="color:#71717a">192.168.0.100 · the crown: protect it first</div>
+ <h3>STATUS</h3><span class="b" style="color:${o.fw?C.gr:C.rd}">host firewall ${o.fw?'DROP ✓':'OFF'}</span><span class="b" style="color:${o.zfs?C.gr:C.rd}">ZFS ${o.zfs?'healthy':'DEGRADED'}</span><span class="b" style="color:${o.unexpected.length?C.rd:C.gr}">${o.unexpected.length?'unexpected ports '+o.unexpected.join(' '):'ports as expected'}</span>
+ <h3>SECURITY UPDATES WAITING · ${o.sec} (of ${o.upd} total)</h3>${o.pkgs.map(p=>`<span class="b" style="color:${C.or}">${esc(p)}</span>`).join('')||'<span style="color:#71717a">none listed</span>'}
+ <h3>HOW TO FIX</h3>${pre(o.sec?['Follow the Proxmox update procedure in the wiki:','apt update && apt full-upgrade   (then reboot when convenient)']:[])}
+ ${o.sec?`<button class="a" onclick="ack('host:updates',${!m.host_ack})">${m.host_ack?'Un-acknowledge':'Acknowledge updates'}</button>`:''}`}
+function checkPanel(c){return `<h2 style="color:${c.ok?C.gr:C.dim}">${c.ok?'✓':'○'} ${esc(c.name)}</h2><div style="color:#71717a">${c.points} points · ${c.auto?'checked automatically':'ticked by hand in config.json'}</div><h3>WHY IT MATTERS</h3><p>${esc(c.why)}</p><h3>HOW</h3>${pre([c.how])}`}
+function scorePanel(m){const all=[...m.checklist.map(c=>[c.name,c.ok,c.points]),...m.health.map(c=>[c.name,c.ok,c.points])];
+ const hs=m.score_history||[];let chart='';if(hs.length>1){const t0=hs[0][0],t1=hs[hs.length-1][0]||t0+1,W=820,Hh=120;const pts=hs.map(([t,s])=>`${((t-t0)/(t1-t0||1))*W},${Hh-s/100*Hh}`).join(' ');chart=`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:130px"><polyline points="${pts}" fill="none" stroke="${C.yl}" stroke-width="3"/></svg>`}else chart='<p style="color:#71717a">History starts now: one point per hour.</p>';
+ return `<h2>Security score · ${m.score}/100</h2><div style="color:#71717a">10 protections × 8 points + 4 live health checks × 5 points</div><h3>BREAKDOWN</h3><table>${all.map(([n,ok,p])=>`<tr><td style="color:${ok?C.gr:C.dim}">${ok?'✓':'○'} ${esc(n)}</td><td style="text-align:right;color:${ok?C.gr:C.dim}">${ok?'+'+p:'0 / '+p}</td></tr>`).join('')}</table><h3>LAST 30 DAYS</h3>${chart}`}
+let EF='ALL';
+function eventsPanel(m){const fl=(m.events||[]).filter(e=>EF==='ALL'||(EF==='ALERTS'?['bad','warn'].includes(e.level):EF==='LOGINS'?e.kind==='LOGIN':e.kind==='PATCH'));
+ return `<h2>Event history</h2><div>${['ALL','ALERTS','LOGINS','PATCH'].map(f=>`<button class="f ${EF===f?'on':''}" onclick="EF='${f}';show(eventsPanel(M))">${f}</button>`).join('')}</div><h3>${fl.length} EVENTS</h3><table>${fl.map(e=>`<tr><td style="color:#71717a">${new Date(e.t*1000).toLocaleString()}</td><td style="color:${{ok:C.gr,info:C.cy,warn:C.or,bad:C.rd}[e.level]}">${esc(e.kind)}</td><td>${esc(e.msg)}</td></tr>`).join('')}</table>`}
+$('s').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;draw(M);return}
+ const t=e.target.closest('[data-k]');if(!t||!M)return;const [k,v]=t.dataset.k.split(':');
+ if(k==='guest')show(guestPanel(M.guests.find(g=>g.id===v)));else if(k==='host')show(hostPanel(M));else if(k==='check')show(checkPanel(M.checklist[+v]));else if(k==='score')show(scorePanel(M));else if(k==='events')show(eventsPanel(M));else if(k==='menu')openMenu()});
+// ===================================================================== CONTROL CENTRE (☰)
+let INV=null,INVAGE=null,JOBPOLL=null;
+const MODS={updates:'Updates',snapshots:'Snapshots',power:'Power',backups:'Backups',drill:'Restore drill',network:'Network',scans:'Scans',maintenance:'Maintenance',autopatch:'Auto-patch',tripwires:'Tripwires',integrity:'Change detection'};
+async function getInv(){try{const r=await fetch('api/inventory',{cache:'no-store'});const j=await r.json();INV=j.inventory;INVAGE=j.age;INV_JOBS=j.jobs||[];INV_AUDIT=j.audit||[]}catch(e){}}
+let INV_JOBS=[],INV_AUDIT=[];
+function mode(m){return (INV&&INV.modes&&INV.modes[m])||'off'}
+function badge(m){const md=mode(m),c=md==='live'?C.gr:md==='dry'?C.yl:C.dim;return `<span class="b" style="color:${c}">${MODS[m]||m}: ${md==='dry'?'DRY RUN':md.toUpperCase()}</span>`}
+function wide(html){$('ovb').innerHTML=html;$('ov').hidden=false;$('ov').querySelector('.pn').classList.add('wide')}
+function back(){return `<button class="f" onclick="openMenu()">‹ menu</button>`}
+function fmtT(t){return t?new Date(t*1000).toLocaleString():'—'}
+function size(b){if(!b)return'—';const u=['B','KB','MB','GB','TB'];let i=0;while(b>=1024&&i<4){b/=1024;i++}return b.toFixed(i?1:0)+' '+u[i]}
+function gname(id){const g=INV&&INV.guests&&INV.guests[id];return g?`${g.type==='lxc'?'LXC':'VM'} ${id} ${g.name}`:id}
+function runnerLine(){if(!INV)return `<p style="color:${C.rd}">The host runner hasn't reported yet. Actions are unavailable until it does.</p>`;
+ const lk=INV.locked_until*1000>Date.now();return `<div style="color:#71717a;margin-bottom:8px">runner seen ${Math.round(INVAGE||0)}s ago ${lk?`· <b style="color:${C.rd}">ACTIONS LOCKED until ${new Date(INV.locked_until*1000).toLocaleTimeString()}</b>`:''}</div>`}
+
+async function openMenu(){await getInv();
+ const items=[['updates','⬆','Updates centre','Every pending package, pick guests or packages, snapshot first, live log'],
+  ['guests','▣','Guests & snapshots','Start, shut down, reboot, snapshots and roll back'],
+  ['backups','⛁','Backups & restore drill','Back up now, prove a backup restores in a sandbox'],
+  ['network','⌖','Network devices','Everything on your LAN, unknown devices in red'],
+  ['scans','⚑','Scans','Lynis hardening score and findings'],
+  ['maint','☾','Maintenance mode','Silence one machine\'s alerts while you work'],
+  ['health','♥','App health','Does every app really work? Wiki, Immich, Authelia, PBS…'],
+  ['autopatch','↻','Auto-patch','Nightly security updates with automatic rollback'],
+  ['trip','⚠','Tripwires','Honeypot ports and a honey account: any touch = alarm'],
+  ['integ','≡','Change detection','Critical configs fingerprinted; approve real changes'],
+  ['logins','⎆','Logins','Every login step and failure, with user and IP'],
+  ['keys','⚿','SSH keys','Which keys can log into which machine'],
+  ['secrets','⏲','Secrets age','When each secret was last changed'],
+  ['report','▤','Weekly report','Printable report (save as PDF)'],
+  ['jobs','☰','Jobs & audit','Every action, result and full log'],
+  ['modes','⚙','Modules & safety','What is live, dry run or off, and how to change it']];
+ wide(`<h2>Control centre</h2>${runnerLine()}<div class="grid">${items.map(([k,i,t,d])=>`<div class="tile" onclick="page('${k}')"><div class="ti">${i}</div><b>${t}</b><div>${d}</div></div>`).join('')}</div>`)}
+function page(k){if(k==='report'){window.open('report','_blank');return}({updates:pageUpdates,guests:pageGuests,backups:pageBackups,network:pageNetwork,scans:pageScans,maint:pageMaint,jobs:pageJobs,modes:pageModes,health:pageHealth,autopatch:pageAutopatch,trip:pageTrip,integ:pageInteg,logins:pageLogins,keys:pageKeys,secrets:pageSecrets})[k]()}
+
+// ---------- code prompt + job submit + live job view
+function askCode(title,lines,onCode){wide(`<h2>${esc(title)}</h2><pre>${esc(lines.join('\n'))}</pre>
+ <h3>ONE-TIME CODE</h3><p>Open your authenticator app → <b>STRAWHATS control</b> → type the 6 digits.</p>
+ <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="000000" class="code">
+ <div><button class="a" id="go">Confirm</button> <button class="f" onclick="openMenu()">Cancel</button></div><div id="cerr" style="color:${C.rd}"></div>`);
+ const i=$('code');i.focus();const go=()=>{if(!/^\d{6}$/.test(i.value)){$('cerr').textContent='6 digits please';return}onCode(i.value)};$('go').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
+async function submit(body){try{const r=await fetch('api/jobs',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'seccmd'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'refused');openJob(j.id)}catch(e){wide(`<h2 style="color:${C.rd}">Not sent</h2><p>${esc(e.message)}</p>${back()}`)}}
+function act(mod,title,lines,body){const md=mode(mod);if(md==='off'){wide(`<h2>${esc(title)}</h2><p>The <b>${MODS[mod]}</b> module is switched OFF on the host.</p>${back()}`);return}
+ if(md==='dry'&&!['network','maintenance'].includes(mod)||body.dry||['health_now'].includes(body.type)){submit(Object.assign({},body,{dry:true}));return}
+ askCode(title,lines,code=>submit(Object.assign({},body,{code})))}
+async function openJob(id){clearInterval(JOBPOLL);const draw=async()=>{let j;try{j=await (await fetch('api/jobs/'+id,{cache:'no-store'})).json()}catch(e){return}
+ const fin=['done','failed','rejected'].includes(j.status),c={done:C.gr,failed:C.rd,rejected:C.rd}[j.status]||C.cy;
+ const r=j.result||{};wide(`<h2>${esc(j.type)} <span style="color:${c}">${esc(j.status.toUpperCase())}</span>${j.dry||r.live===false?` <span class="b" style="color:${C.yl}">DRY RUN</span>`:''}</h2>
+ <div style="color:#71717a">${fmtT(j.created)} · job ${esc(j.id)}</div>${r.error?`<p style="color:${C.rd}">${esc(r.error)}</p>`:''}
+ ${r.guests?`<h3>RESULT PER GUEST</h3><table>${Object.entries(r.guests).map(([g,x])=>`<tr><td>${esc(gname(g))}</td><td style="color:${x.error?C.rd:C.gr}">${esc(x.error||(x.dry?`would install ${x.would_install.length} · snapshot ${x.snapshot}`:`installed ${x.installed}${x.requested?' of '+x.requested:''}${x.still_pending&&x.still_pending.length?' · still pending: '+x.still_pending.join(' '):''}${x.snapshot?' · snapshot '+x.snapshot:''}${x.reboot_required?' · REBOOT NEEDED':''}`))}</td></tr>`).join('')}</table>`:''}
+ <h3>LOG</h3><pre id="joblog" style="max-height:46vh;overflow:auto">${esc((j.log||[]).join('\n')||'waiting for the runner…')}</pre>${back()} <button class="f" onclick="pageJobs()">all jobs</button>`);
+ const L=$('joblog');if(L)L.scrollTop=L.scrollHeight;if(fin)clearInterval(JOBPOLL)};await draw();JOBPOLL=setInterval(draw,2000)}
+
+// ---------- pages
+function pageUpdates(){if(!INV)return wide(runnerLine()+back());
+ const pol=INV.policy||{},gs=Object.entries(INV.guests||{}).filter(([id,g])=>g.running);
+ let h=`<h2>Updates centre</h2>${runnerLine()}${badge('updates')}<span class="b" style="color:${C.dim}">package list ${INV.packages_time?Math.round((Date.now()/1000-INV.packages_time)/60)+' min old':'pending'}</span>
+ <p>Tick guests (or open one and tick packages). Every live update takes a <b>snapshot first</b>, so you can roll back from <i>Guests & snapshots</i>.</p>
+ <div><label><input type="radio" name="scope" value="security" checked> security only</label> &nbsp; <label><input type="radio" name="scope" value="all"> everything</label> &nbsp; <label><input type="radio" name="scope" value="selected"> only the packages I tick</label></div>`;
+ gs.forEach(([id,g])=>{const pk=g.packages,guided=(pol.guided_updates||[]).includes(id);const sec=pk?pk.filter(p=>p.security).length:0;
+  h+=`<details class="gu"><summary><input type="checkbox" class="gsel" data-g="${id}" ${guided||!pk||!pk.length?'disabled':''} onclick="event.stopPropagation()"> <b>${esc(gname(id))}</b> · <span style="color:${sec?C.or:C.gr}">${sec} security</span> · ${pk?pk.length:'?'} total ${guided?`<span class="b" style="color:${C.yl}">guided procedure (wiki)</span>`:''}</summary>
+  <table>${(pk||[]).map(p=>`<tr><td><input type="checkbox" class="psel" data-g="${id}" data-p="${esc(p.name)}" ${guided?'disabled':''}></td><td>${esc(p.name)}</td><td style="color:#71717a">${esc(p.old)} → ${esc(p.new)}</td><td>${p.security?`<span style="color:${C.or}">security</span>`:''}</td></tr>`).join('')||'<tr><td>no pending packages</td></tr>'}</table></details>`});
+ const hp=INV.host_packages;h+=`<details class="gu"><summary><b>Proxmox host</b> · ${hp?hp.filter(p=>p.security).length:'?'} security · ${hp?hp.length:'?'} total <span class="b" style="color:${C.yl}">guided procedure (wiki)</span></summary><table>${(hp||[]).map(p=>`<tr><td>${esc(p.name)}</td><td style="color:#71717a">${esc(p.old)} → ${esc(p.new)}</td><td>${p.security?`<span style="color:${C.or}">security</span>`:''}</td></tr>`).join('')}</table></details>`;
+ h+=`<div><button class="a" onclick="runUpdates(true)">Dry run (shows the plan)</button> <button class="a red" onclick="runUpdates(false)">Update selected…</button> ${back()}</div><div id="uerr" style="color:${C.rd}"></div>`;wide(h)}
+function runUpdates(dry){const scope=document.querySelector('input[name=scope]:checked').value;let guests=[...document.querySelectorAll('.gsel:checked')].map(x=>x.dataset.g);const pkgs={};
+ document.querySelectorAll('.psel:checked').forEach(x=>{(pkgs[x.dataset.g]=pkgs[x.dataset.g]||[]).push(x.dataset.p)});
+ if(scope==='selected')guests=[...new Set([...guests,...Object.keys(pkgs)])];
+ if(!guests.length){$('uerr').textContent='Tick at least one guest (or some packages with "only the packages I tick").';return}
+ if(scope==='selected'&&!Object.keys(pkgs).length){$('uerr').textContent='Tick some packages.';return}
+ const lines=guests.map(g=>`${gname(g)}: ${scope==='selected'?(pkgs[g]||[]).length+' package(s)':scope+' updates'} · snapshot first`);
+ act('updates','Update '+guests.length+' guest(s)',lines,{type:'update',dry,params:{guests,scope,pkgs:scope==='selected'?pkgs:{}}})}
+
+function pageGuests(){if(!INV)return wide(runnerLine()+back());const pol=INV.policy||{};
+ let h=`<h2>Guests & snapshots</h2>${runnerLine()}${badge('power')}${badge('snapshots')}<table>`;
+ Object.entries(INV.guests||{}).forEach(([id,g])=>{const sn=g.snapshots||[],newest=sn.length?sn[sn.length-1].name:null;
+  h+=`<tr><td><b>${esc(gname(id))}</b><br><span style="color:${g.running?C.gr:C.dim}">${g.running?'running':'stopped'}</span></td><td>
+  ${g.running?`<button class="f" onclick="power('${id}','reboot')">reboot</button>${(pol.no_stop||[]).includes(id)?'':`<button class="f" onclick="power('${id}','shutdown')">shut down</button>`}`:`<button class="f" onclick="power('${id}','start')">start</button>`}
+  <button class="f" onclick="snap('${id}','create')">+ snapshot</button></td><td>${sn.length?sn.map(s=>`<div>${esc(s.name)} <span style="color:#71717a">${fmtT(s.time)}</span>${/^sc-/.test(s.name)?` ${s.name===newest?`<button class="f" onclick="snap('${id}','rollback','${esc(s.name)}')">roll back</button>`:''}<button class="f" onclick="snap('${id}','delete','${esc(s.name)}')">delete</button>`:' <span style="color:#71717a">(not made here)</span>'}</div>`).join(''):'<span style="color:#71717a">no snapshots</span>'}</td></tr>`});
+ wide(h+`</table><p style="color:#71717a">Only snapshots made by the control centre (sc-…) can be deleted here, and you can only roll back to the newest one. VM 100 and edge can be rebooted but not shut down from here.</p>${back()}`)}
+function power(id,a){act('power',`${a} ${gname(id)}`,[`${a} ${gname(id)}`],{type:'power',params:{guest:id,action:a}})}
+function snap(id,a,name){act('snapshots',`snapshot ${a}: ${gname(id)}`,[a==='rollback'?`ROLL BACK ${gname(id)} to ${name}\n(it shuts down, rolls back, starts again: changes since then are LOST)`:a==='delete'?`delete snapshot ${name} of ${gname(id)}`:`new snapshot of ${gname(id)}`],{type:'snapshot',params:Object.assign({guest:id,action:a},name?{name}:{})})}
+
+function pageBackups(){if(!INV)return wide(runnerLine()+back());const pol=INV.policy||{};const drills=INV_JOBS.filter(j=>j.type==='drill'&&j.status==='done'&&j.result&&j.result.live);
+ let h=`<h2>Backups & restore drill</h2>${runnerLine()}${badge('backups')}${badge('drill')}<p>The <b>restore drill</b> restores the newest backup into a throwaway sandbox with its <b>network unplugged</b>, boots it, checks it, then deletes it. It's the only real proof a backup works.</p><table><tr><td><b>guest</b></td><td><b>backups</b></td><td><b>newest</b></td><td><b>last drill</b></td><td></td></tr>`;
+ Object.entries(INV.guests||{}).forEach(([id,g])=>{const b=g.backups||[],last=b[b.length-1],nb=(pol.no_backup||[]).includes(id),d=drills.find(j=>j.params.guest===id);
+  h+=`<tr><td>${esc(gname(id))}</td><td>${nb?'<span style="color:#71717a">not backed up (by design)</span>':g.backup_count}</td><td>${last?fmtT(last.time)+' · '+size(last.size):'—'}</td><td>${d?`<span style="color:${d.result.ok?C.gr:C.rd}">${d.result.ok?'✓ boots':'✗ failed'} · ${Math.round(d.result.seconds/60)} min</span>`:'—'}</td>
+  <td>${nb?'':`<button class="f" onclick="bk('${id}')">back up now</button> <button class="f" onclick="dr('${id}')">restore drill</button>`}</td></tr>`});
+ wide(h+`</table>${back()}`)}
+
+function bk(id){act('backups','Back up '+gname(id)+' now',['vzdump to pbs-ssd'],{type:'backup',params:{guest:id}})}
+function dr(id){act('drill','Restore drill: '+gname(id),['restore newest backup into a sandbox (network unplugged)','boot it, check it, delete it'],{type:'drill',params:{guest:id}})}
+
+function pageHealth(){const hc=(M&&M.health)||[];
+ wide(`<h2>App health</h2>${runnerLine()}<p>Every minute the host checks that each app <b>really answers</b>, not just that its machine is on.</p><table><tr><td><b>app</b></td><td><b>machine</b></td><td><b>result</b></td><td><b>HTTP</b></td><td><b>time</b></td></tr>
+ ${hc.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.guest==='host'?'Proxmox host':gname(c.guest))}</td><td style="color:${c.ok?C.gr:C.rd}">${c.ok?'OK':'DOWN'}</td><td>${c.code}</td><td>${c.ms} ms</td></tr>`).join('')||'<tr><td>waiting for the runner</td></tr>'}</table>
+ <button class="f" onclick="submit({type:'health_now',dry:true})">check now</button> ${back()}`)}
+function pageAutopatch(){const ap=(M&&M.autopatch)||{},cf=ap.config||{},l=ap.last;
+ wide(`<h2>Auto-patch</h2>${runnerLine()}${badge('autopatch')}<p>Every night at <b>${esc(cf.time||'?')}</b>, for ${(cf.guests||[]).map(g=>esc(gname(g))).join(', ')}: health check → <b>snapshot</b> → security updates → wait → health check again → <b>if anything got worse, roll back automatically</b> and push to your phone. Host and PBS stay on their guided procedure.</p>
+ <h3>LAST RUN ${l?'· '+fmtT(l.time)+(l.live?'':' · DRY RUN'):''}</h3>${l?`<table>${Object.entries(l.guests||{}).map(([g,r])=>`<tr><td>${esc(gname(g))}</td><td style="color:${r.rolled_back?C.rd:r.error?C.rd:C.gr}">${esc(r.skipped||r.error||(r.dry?`would install ${(r.would_install||[]).length}`:`installed ${r.installed||0}${r.rolled_back?' · ROLLED BACK ('+(r.broke||[]).join(', ')+')':''}${r.reboot_required?' · reboot needed':''}`))}</td></tr>`).join('')}</table><pre style="max-height:30vh;overflow:auto">${esc((l.log||[]).join('\n'))}</pre>`:'<p style="color:#71717a">no run yet</p>'}
+ <h3>TURN IT ON (HOST ONLY)</h3><pre>Proxmox host:  edit /etc/strawhats-runner/config.json → "autopatch": "live"  → systemctl restart strawhats-runner</pre>
+ <button class="f" onclick="act('autopatch','Run auto-patch now',['same rules as tonight: snapshot, security updates, health check, auto-rollback'],{type:'autopatch_now',params:{}})">run now…</button> ${back()}`)}
+function pageTrip(){const t=(M&&M.tripwires)||{},d=t.deployed||{};
+ wide(`<h2>Tripwires</h2>${runnerLine()}${badge('tripwires')}
+ <h3>HONEYPOT PORTS (VM 100)</h3><p>${(t.listening||[]).length?`listening on <b>${t.listening.join(', ')}</b>. Nothing legitimate ever connects to these: any connection is a scan or an attacker.`:'<span style="color:#e5484d">not listening</span>'}</p>
+ <h3>HONEY ACCOUNT</h3><p>Decoy file <b>/root/old-passwords.txt</b> names a fake account <b>${esc(t.honey_user||'')}</b>. Any login attempt with it anywhere (SSH, Authelia, Proxmox) = alarm.<br>${d.deployed?`placed on ${d.deployed.map(x=>esc(x==='host'?'host':gname(x))).join(', ')} · ${fmtT(d.time)}`:'<span style="color:#d6a038">not placed yet</span>'}</p>
+ <button class="a" onclick="act('tripwires','Place the decoy files',['/root/old-passwords.txt on the host and every running guest (mode 600)'],{type:'tripwires',params:{}})">${d.deployed?'re-place decoys…':'place decoys…'}</button>
+ <h3>HITS</h3><table>${(t.hits||[]).map(h=>`<tr style="color:#e5484d"><td>${fmtT(h.t)}</td><td>${esc(h.kind)}</td><td>${esc(h.ip||'')}</td><td>${esc(h.port||h.host||'')}</td><td style="white-space:normal">${esc(h.line||'')}</td></tr>`).join('')||'<tr><td>untouched ✓</td></tr>'}</table>${back()}`)}
+function pageInteg(){const ig=(M&&M.integrity)||{},ch=ig.changes||[];
+ wide(`<h2>Change detection</h2>${runnerLine()}${badge('integrity')}<p>${ig.count||0} critical files fingerprinted on the host and every guest (firewalls, SSH, sudo, users, crontabs, Traefik, Authelia, the control centre itself). Checked every 10 minutes.</p>
+ <h3>CHANGES NOT APPROVED · ${ch.length}</h3><table>${ch.map(c=>`<tr><td style="color:#e5484d">${esc(c.key)}</td><td>${esc(c.what)}</td><td>${fmtT(c.since)}</td><td><button class="f" onclick="acc('${esc(c.key)}')">approve</button></td></tr>`).join('')||'<tr><td>nothing changed ✓</td></tr>'}</table>
+ ${ch.length?`<button class="a" onclick="acc('ALL')">approve all…</button>`:''}<p style="color:#71717a">Approve only changes you (or an update) made. If you don't recognise one, don't approve it: check the file first.</p>${back()}`)}
+function acc(key){act('integrity','Approve config change',[key==='ALL'?'approve ALL listed changes as the new baseline':'approve '+key+' as the new baseline'],{type:'accept_change',params:{key}})}
+function pageLogins(){const L=(M&&M.logins)||[];
+ wide(`<h2>Logins</h2><p>Authelia login steps and failures (7 days). Logins over Tailscale show the host's address (192.168.0.100).</p><table><tr><td><b>time</b></td><td><b>user</b></td><td><b>IP</b></td><td><b>step</b></td><td><b>result</b></td><td><b>detail</b></td></tr>
+ ${L.map(r=>`<tr style="color:${r.failed?'#e5484d':'inherit'}"><td>${fmtT(r.t)}</td><td>${esc(r.user)}</td><td>${esc(r.ip)}</td><td>${esc(r.step)}</td><td>${r.failed?'FAILED':'ok'}</td><td style="white-space:normal">${esc(r.msg)}</td></tr>`).join('')||'<tr><td>no login events</td></tr>'}</table>${back()}`)}
+function pageKeys(){const K=(M&&M.keys)||[];
+ wide(`<h2>SSH keys</h2><p>Every key that can log into every machine. If you don't recognise one, it shouldn't be there. (Removing keys from here comes later, carefully: a wrong removal can lock you out.)</p><table><tr><td><b>machine</b></td><td><b>file</b></td><td><b>type</b></td><td><b>fingerprint</b></td><td><b>comment</b></td></tr>
+ ${K.map(k=>`<tr><td>${esc(k.where==='host'?'Proxmox host':gname(k.where))}</td><td>${esc(k.file)}</td><td>${esc(k.type)}</td><td>${esc(k.fp)}</td><td>${esc(k.comment)}</td></tr>`).join('')||'<tr><td>no keys reported yet</td></tr>'}</table>
+ <pre>Compare with a device:  ssh-keygen -lf ~/.ssh/id_ed25519.pub</pre>${back()}`)}
+function pageSecrets(){const S=(M&&M.secrets)||[],mx=(M&&M.secret_max_days)||180;
+ wide(`<h2>Secrets age</h2><p>Only the <b>date</b> each secret file last changed. Their contents are never read. Rotate anything older than ${mx} days.</p><table><tr><td><b>machine</b></td><td><b>file</b></td><td><b>age</b></td></tr>
+ ${S.sort((a,b)=>b.days-a.days).map(x=>`<tr><td>${esc(x.where==='host'?'Proxmox host':gname(x.where))}</td><td>${esc(x.file)}</td><td style="color:${x.days>mx?'#d6a038':'inherit'}">${x.days} days${x.days>mx?' · rotate':''}</td></tr>`).join('')||'<tr><td>nothing reported yet</td></tr>'}</table>${back()}`)}
+
+function pageNetwork(){if(!INV)return wide(runnerLine()+back());const n=INV.network||{devices:[]};
+ let h=`<h2>Network devices</h2>${runnerLine()}${badge('network')}<span class="b" style="color:${C.dim}">last scan ${fmtT(n.time)}</span> <button class="f" onclick="submit({type:'scan_network'})">scan now</button>
+ <p>Every device that answered on 192.168.0.0/24. <b style="color:${C.rd}">Red</b> = never seen before: check it's yours, then mark it known (needs a code).</p><table><tr><td><b>IP</b></td><td><b>MAC</b></td><td><b>vendor</b></td><td><b>name</b></td><td></td></tr>`;
+ (n.devices||[]).forEach(d=>{h+=`<tr style="color:${d.known?C.tx:C.rd}"><td>${esc(d.ip)}</td><td>${esc(d.mac||'(this server)')}</td><td>${esc(d.vendor)}</td><td>${esc(d.label||d.host||'')}</td><td>${d.known?'':`<input id="nm-${esc(d.mac).replace(/:/g,'')}" placeholder="name it" class="txt"> <button class="f" onclick="known('${esc(d.mac)}')">mark known</button>`}</td></tr>`});
+ wide(h+`</table>${back()}`)}
+function known(mac){const name=($('nm-'+mac.replace(/:/g,''))||{}).value||'';act('network','Mark device as known',[`${mac} → "${name||'known device'}"`],{type:'known_device',params:{mac,name}})}
+
+function pageScans(){if(!INV)return wide(runnerLine()+back());const l=INV.lynis||{};
+ wide(`<h2>Scans</h2>${runnerLine()}${badge('scans')}<h3>LYNIS (HOST HARDENING)</h3>${l.index==null?`<p style="color:#71717a">${esc((l.warnings||[])[0]||'no result yet')}</p><pre>Proxmox host: apt install lynis</pre>`:`<p>Hardening index <b style="font-size:28px;color:${l.index>=75?C.gr:l.index>=60?C.yl:C.rd}">${l.index}</b> / 100 · ${fmtT(l.time)}</p>
+ <h3>WARNINGS</h3><table>${(l.warnings||[]).map(w=>`<tr><td style="color:${C.rd}">${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`).join('')||'<tr><td>none</td></tr>'}</table><h3>SUGGESTIONS</h3><table>${(l.suggestions||[]).map(w=>`<tr><td style="color:${C.yl}">${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`).join('')}</table>`}
+ <button class="f" onclick="submit({type:'lynis'})">run Lynis now</button><h3>TRIVY (CONTAINER VULNERABILITIES)</h3><p style="color:#71717a">Not connected yet: Trivy isn't installed.</p>${back()}`)}
+
+function pageMaint(){if(!INV)return wide(runnerLine()+back());
+ wide(`<h2>Maintenance mode</h2>${runnerLine()}${badge('maintenance')}<p>Silences one machine's alerts while you work on it. It switches back on by itself.</p>
+ <select id="mg" class="txt"><option value="host">Proxmox host</option>${Object.keys(INV.guests||{}).map(id=>`<option value="${id}">${esc(gname(id))}</option>`).join('')}</select>
+ <select id="mm" class="txt"><option>30</option><option selected>60</option><option>120</option></select> minutes
+ <div><button class="a" onclick="act('maintenance','Maintenance mode',[$('mg').selectedOptions[0].text+' · '+$('mm').value+' min'],{type:'silence',params:{guest:$('mg').value,minutes:+$('mm').value}})">Silence…</button> ${back()}</div>`)}
+
+async function pageJobs(){clearInterval(JOBPOLL);await getInv();const c={done:C.gr,failed:C.rd,rejected:C.rd,queued:C.cy,sent:C.cy,running:C.cy};
+ wide(`<h2>Jobs & audit</h2>${runnerLine()}<h3>RECENT JOBS</h3><table>${INV_JOBS.map(j=>`<tr style="cursor:pointer" onclick="openJob('${j.id}')"><td style="color:#71717a">${fmtT(j.created)}</td><td>${esc(j.type)}</td><td>${esc(JSON.stringify(j.params).slice(0,70))}</td><td style="color:${c[j.status]}">${esc(j.status)}${j.dry||(j.result&&j.result.live===false)?' · dry':''}</td></tr>`).join('')||'<tr><td>none yet</td></tr>'}</table>
+ <h3>AUDIT LOG</h3><table>${INV_AUDIT.map(a=>`<tr><td style="color:#71717a">${fmtT(a.t)}</td><td style="color:${/DENIED|REJECTED|FAILED/.test(a.kind)?C.rd:C.cy}">${esc(a.kind)}</td><td>${esc(a.msg)}</td></tr>`).join('')}</table>${back()}`)}
+
+function pageModes(){const m=(INV&&INV.modes)||{};
+ wide(`<h2>Modules & safety</h2>${runnerLine()}<table>${Object.keys(MODS).map(k=>`<tr><td>${MODS[k]}</td><td>${badge(k)}</td></tr>`).join('')}</table>
+ <h3>HOW TO CHANGE A MODULE (ON THE HOST ONLY, ON PURPOSE)</h3><pre>Proxmox host:
+nano /etc/strawhats-runner/config.json      # "updates": "dry"  ->  "live"
+systemctl restart strawhats-runner</pre>
+ <h3>WHAT PROTECTS YOU</h3><pre>• the page can only queue a request; the host runner decides
+• fixed list of actions, validated inputs, no shell commands from the browser
+• live actions need a one-time code whose secret exists only on the host
+• 5 wrong codes = all actions locked 30 min + push to your phone
+• snapshot before every update; only the newest sc- snapshot can be rolled back
+• VM 100 and edge can't be shut down from here; host and PBS updates are guided only
+• every live action and every refused code is pushed to your phone and kept in the audit log</pre>${back()}`)}
+
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(M)draw(M)},200)});
+refresh();setInterval(refresh,10000);setInterval(tick,1000);
+</script></body></html>

@@ -1,0 +1,123 @@
+{
+  "listen": "192.168.0.101",
+  "port": 8090,
+  "prometheus_url": "http://127.0.0.1:9090",
+  "poll_seconds": 30,
+  "names": {
+    "host": "strawhats",
+    "100": "monitoring",
+    "102": "immich",
+    "103": "wikijs",
+    "104": "docs-automation",
+    "105": "pbs",
+    "106": "edge"
+  },
+  "titles": {
+    "100": "VM 100 monitor",
+    "102": "VM 102 Immich",
+    "105": "VM 105 PBS",
+    "103": "LXC 103 Wiki.js",
+    "104": "LXC 104 docs",
+    "106": "LXC 106 edge"
+  },
+  "subtitles": {
+    "100": "Prometheus \u00b7 Loki \u00b7 Grafana",
+    "102": "photos \u00b7 SSO",
+    "105": "backups \u00b7 encrypted",
+    "103": "docs",
+    "104": "wiki-push",
+    "106": "Traefik + Authelia 2FA"
+  },
+  "expected_ports": {
+    "host": [
+      22,
+      111,
+      139,
+      445,
+      2049,
+      3128,
+      8006,
+      9100
+    ],
+    "100": [
+      22,
+      2222,
+      3000,
+      3100,
+      3389,
+      5900,
+      6379,
+      8085,
+      8090,
+      9200,
+      27017
+    ],
+    "102": [
+      22,
+      111,
+      2283
+    ],
+    "103": [
+      80,
+      443
+    ],
+    "104": [
+      8443
+    ],
+    "105": [
+      22,
+      111,
+      8007
+    ],
+    "106": [
+      80,
+      443,
+      8082
+    ]
+  },
+  "host_dynamic_ports_from": 32768,
+  "known_tailscale": [
+    "strawhats",
+    "edgerouter-x-sfp-6-port",
+    "iphone-15-pro-max",
+    "luffy-14na",
+    "shelins-macbook-pro",
+    "strawhats-india"
+  ],
+  "manual_checks": {
+    "zero_open_ports": true,
+    "tailscale_acl": true,
+    "auto_security_updates": false,
+    "backups_locked": false,
+    "egress_firewall": false,
+    "tripwires": false,
+    "host_change_detection": false
+  },
+  "offsite_max_age_hours": 36,
+  "backup_max_age_hours": 26,
+  "ips": {
+    "host": "192.168.0.100",
+    "100": "192.168.0.101",
+    "102": "192.168.0.102",
+    "103": "192.168.0.103",
+    "104": "192.168.0.104",
+    "105": "192.168.0.105",
+    "106": "192.168.0.106"
+  },
+  "runner_token_file": "/etc/security-command/runner.token",
+  "runner_ip": "192.168.0.100",
+  "alertmanager_url": "http://127.0.0.1:9093",
+  "loki_url": "http://192.168.0.101:3100",
+  "honeypot_ports": [
+    2222,
+    3389,
+    5900,
+    6379,
+    9200,
+    27017
+  ],
+  "honey_user": "svc-backup-admin",
+  "report_day": 0,
+  "report_time": "08:30",
+  "secret_max_days": 180
+}
