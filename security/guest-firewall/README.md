@@ -4,7 +4,7 @@ Proxmox's per-VM NIC firewall breaks traffic the host forwards for Tailscale, so
 
 | Guest | Tool | Allowed |
 |---|---|---|
-| VM 100 monitoring | `vm100-firewall.sh` (iptables, `DOCKER-USER` for Grafana) | SSH: admin IPs. Grafana :3000: edge + admins. IPv6 22/3000 closed. Loki/ntfy rules are separate scripts |
+| VM 100 monitoring | `vm100-firewall.sh` (iptables, `DOCKER-USER` for Grafana) | SSH: admin IPs. Grafana :3000 and Security Command :8090: edge + admins. Honeypot ports open on purpose (see `../security-command`). IPv6 22/3000 closed. Loki/ntfy rules are separate scripts |
 | LXC 103 Wiki.js | nftables `inet guestfw` | 80/443: edge, docs, VM 100, admins |
 | LXC 104 docs | nftables | 8443 (wiki-push UI): edge, admins |
 | LXC 106 edge | nftables | 8082 (metrics): VM 100 only. 80/443 open (front door) |
