@@ -1,0 +1,26 @@
+{
+  "port": 8766,
+  "com_port": "COM3",
+  "theme": "stark",
+  "brightness": 60,
+  "flip": true,
+  "motion": "calm",
+  "max_fps": 8,
+  "rotate_themes_minutes": 0,
+  "pc_name": "LUFFY",
+  "lab_panel": "http://127.0.0.1:8765/api/lab",
+  "ping_targets": {
+    "LAB": [
+      "192.168.0.100",
+      8006
+    ],
+    "WEB": [
+      "1.1.1.1",
+      443
+    ],
+    "B2": [
+      "s3.eu-central-003.backblazeb2.com",
+      443
+    ]
+  }
+}
