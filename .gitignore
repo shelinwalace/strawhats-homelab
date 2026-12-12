@@ -9,3 +9,6 @@ users.yml
 *.bak*
 _raw/
 .DS_Store
+
+__pycache__/
+*.pyc
