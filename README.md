@@ -25,6 +25,7 @@ More diagrams (request flow, backup flow, alert flow): [docs/architecture.md](do
 | **LXC 103 `wikijs`** | Documentation | Runbooks, known-issues register, changelog; mirrored hourly to GitHub |
 | **LXC 104 `docs-automation`** | Inventory + docs publishing | Generates an infrastructure inventory from the Proxmox API; small web tool to publish docs |
 | **VM 105 `pbs`** | Proxmox Backup Server | Nightly backups, verification, retention 7d/4w/6m; encrypted sync to Backblaze B2 |
+| **VM 107 `ai`** | Local AI (on demand) | NVIDIA Quadro P4000 passed through (VFIO); Ollama + Open WebUI; behind Authelia with OIDC single sign-on; host firewall allows only the reverse proxy. Details: [ai/](ai/) |
 | **LXC 120 `backup-server-old`** | Decoy | Looks like a forgotten backup server; any touch is an alarm. Can't connect out |
 
 ## Security model
@@ -81,6 +82,7 @@ Backup age, verification state and off-site freshness are exported to Prometheus
 ├── traefik/               static + dynamic configuration
 ├── authelia/              configuration (secrets redacted)
 ├── systemd/               units and drop-ins (failure notifications, wait-for-PBS, …)
+├── ai/                    local AI VM: GPU passthrough, Ollama, Open WebUI with SSO
 ├── security/              guest firewall scripts; Security Command moved to its own repository
 ├── scripts/
 │   ├── exporters/         Prometheus textfile exporters (ZFS, NVMe, backups, IPMI)
@@ -100,6 +102,8 @@ Real problems and how they were found and fixed: [docs/lessons-learned.md](docs/
 - [x] Firewalls inside each guest (only the SSO path reaches apps)
 - [x] Security console with passkey unlock, deception and automated response ([Security Command](https://github.com/shelinwalace/security-command))
 - [x] Central logs (Loki + Alloy) and a dead-man's switch (healthchecks.io)
+- [x] Private local AI on a passed-through GPU (Ollama + Open WebUI, single sign-on)
+- [ ] AI answers grounded in the lab's own docs (RAG with Open WebUI Knowledge)
 - [ ] Configuration managed with Ansible from this repo
 - [ ] Local DNS (AdGuard Home on a Raspberry Pi)
 - [ ] k3s cluster with GitOps (Argo CD)

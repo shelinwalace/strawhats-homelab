@@ -11,6 +11,8 @@
 | docs-automation | LXC 104 | 192.168.0.104 | Inventory + docs publishing |
 | pbs | VM 105 | 192.168.0.105 | Proxmox Backup Server |
 | edge | LXC 106 | 192.168.0.106 | Traefik + Authelia |
+| ai | VM 107 | 192.168.0.107 | Ollama + Open WebUI on a passed-through Quadro P4000 (started on demand) |
+| backup-server-old | LXC 120 | 192.168.0.120 | Decoy: any connection is an alarm; can't connect out |
 
 Private addresses only; none of them is reachable from the internet.
 
