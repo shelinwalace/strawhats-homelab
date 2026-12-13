@@ -32,7 +32,10 @@ http:
     pbs:     { rule: "Host(`pbs.lab.devopscorp.co.uk`)",     entryPoints: [websecure], service: pbs,     middlewares: [lan-only, authelia, secure-headers] }
     grafana: { rule: "Host(`grafana.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: grafana, middlewares: [lan-only, authelia, secure-headers] }
     immich:  { rule: "Host(`immich.lab.devopscorp.co.uk`)",  entryPoints: [websecure], service: immich,  middlewares: [lan-only, authelia, secure-headers] }
+    immich-api: { rule: "Host(`immich.lab.devopscorp.co.uk`) && (PathPrefix(`/api`) || Path(`/.well-known/immich`))", entryPoints: [websecure], service: immich, priority: 100, middlewares: [lan-only, secure-headers] }
     wiki:    { rule: "Host(`wiki.lab.devopscorp.co.uk`)",    entryPoints: [websecure], service: wiki,    middlewares: [lan-only, authelia, secure-headers] }
+    security: { rule: "Host(`security.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: security, middlewares: [lan-only, authelia, secure-headers] }
+    ai:       { rule: "Host(`ai.lab.devopscorp.co.uk`)",       entryPoints: [websecure], service: ai,       middlewares: [lan-only, authelia, secure-headers] }
   services:
     authelia: { loadBalancer: { servers: [{ url: "http://127.0.0.1:9091" }] } }
     wikipush: { loadBalancer: { servers: [{ url: "https://192.168.0.104:8443" }], serversTransport: selfsigned } }
@@ -41,3 +44,5 @@ http:
     grafana: { loadBalancer: { servers: [{ url: "http://192.168.0.101:3000" }] } }
     immich:  { loadBalancer: { servers: [{ url: "http://192.168.0.102:2283" }] } }
     wiki:    { loadBalancer: { servers: [{ url: "https://192.168.0.103" }], serversTransport: selfsigned, passHostHeader: true } }
+    security: { loadBalancer: { servers: [{ url: "http://192.168.0.101:8090" }] } }
+    ai:       { loadBalancer: { servers: [{ url: "http://192.168.0.107:8080" }] } }

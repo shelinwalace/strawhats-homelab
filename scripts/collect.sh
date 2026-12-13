@@ -62,7 +62,7 @@ host /usr/local/sbin/strawhats-nvme-export.py          scripts/exporters/strawha
 host /usr/local/sbin/strawhats-backup-export.py        scripts/exporters/strawhats-backup-export.py
 host /usr/local/bin/export_ipmi_metrics.sh             scripts/exporters/export_ipmi_metrics.sh
 host /etc/systemd/system/strawhats-host-backup.service.d/wait-for-pbs.conf  systemd/strawhats-host-backup.service.d/wait-for-pbs.conf
-host /root/install-alloy.sh                           scripts/install-alloy.sh
+host /root/archive/scripts/install-alloy.sh                           scripts/install-alloy.sh
 host /etc/alloy/config.alloy                          alloy/strawhats.alloy
 host /usr/local/sbin/strawhats-sata-export.py          scripts/exporters/strawhats-sata-export.py
 host /etc/systemd/system/strawhats-sata-export.service systemd/strawhats-sata-export.service

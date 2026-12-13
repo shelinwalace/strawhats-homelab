@@ -59,7 +59,7 @@ def build():
     pct = 100 * used / total if total else 0
     avail = one(f"strawhats_backup_datastore_avail_bytes{J}", total - used)
     pts = one(f"sum(strawhats_backup_snapshot_count{J})", 0)
-    line(total > 0 and pct < 80, f"Datastore: {pct:.1f}% used, {gib(avail)} free, {pts:.0f} restore points")
+    line(total > 0 and pct < 80, f"Datastore: {pct:.1f}% used, {gib(one(f"strawhats_backup_datastore_avail_bytes{J}", total - used))} free, {pts:.0f} restore points")
 
     reach = one(f"strawhats_offsite_list_success{J}")
     oages = {m.get("name", "?"): (now - v) / 3600 for m, v in q(f"strawhats_offsite_last_timestamp_seconds{J}")}

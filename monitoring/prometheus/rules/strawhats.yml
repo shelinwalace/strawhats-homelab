@@ -20,7 +20,7 @@ groups:
           description: "Prometheus cannot scrape the Proxmox exporter for over 2 minutes."
 
       - alert: ProxmoxGuestStopped
-        expr: pve_up{id=~"qemu/.*|lxc/.*"} == 0
+        expr: pve_up{id=~"qemu/.*|lxc/.*", id!="qemu/107"} == 0   # VM 107 AI is switched on only when needed
         for: 2m
         labels:
           severity: warning
@@ -29,10 +29,10 @@ groups:
           description: "Guest {{ $labels.id }} has been reported stopped for over 2 minutes."
 
       - alert: ProxmoxGuestHighMemory
-        expr: (pve_memory_usage_bytes{ id=~"qemu/.*|lxc/.*", id!="qemu/105" } / pve_memory_size_bytes{ id=~"qemu/.*|lxc/.*", id!="qemu/105" }) * 100 > 90
+        expr: (pve_memory_usage_bytes{ id=~"qemu/.*|lxc/.*", id!~"qemu/(105|107)" } / pve_memory_size_bytes{ id=~"qemu/.*|lxc/.*", id!~"qemu/(105|107)" }) * 100 > 90
         for: 15m
         labels:
           severity: warning
         annotations:
           summary: "High memory usage on {{ $labels.id }}"
-          description: "Guest {{ $labels.id }} has exceeded 90% memory usage for 15 minutes (VM 105 PBS excluded: its file cache always counts as used)."
+          description: "Guest {{ $labels.id }} has exceeded 90% memory usage for 15 minutes (VM 105 PBS excluded: its file cache always counts as used; VM 107 AI excluded: GPU passthrough reserves all its memory)."
