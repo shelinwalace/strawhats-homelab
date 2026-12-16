@@ -1,0 +1,17 @@
+# VM 100 (monitoring): bring every monitoring container back at each boot.
+# Docker's "restart: unless-stopped" leaves a container off if it was stopped before a shutdown;
+# this makes the wanted state (everything running) apply itself after every start.
+[Unit]
+Description=Start the monitoring stack (docker compose up -d) after boot
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/monitoring
+ExecStartPre=/bin/sleep 30
+ExecStart=/usr/bin/docker compose up -d
+
+[Install]
+WantedBy=multi-user.target
