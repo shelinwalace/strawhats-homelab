@@ -31,7 +31,7 @@ More diagrams (request flow, backup flow, alert flow): [docs/architecture.md](do
 ## Security model
 
 - **Nothing listens on the internet.** No port forwarding, no DMZ. Remote access is **Tailscale** only; the single public endpoint (push notifications) goes out through a **Cloudflare Tunnel** and needs a token.
-- **One front door:** every web UI sits behind **Traefik** (valid TLS, LAN/VPN allow-list, security headers) and **Authelia** (password + TOTP).
+- **One front door:** every web UI sits behind **Traefik** (valid TLS, LAN/VPN allow-list, security headers) and **Authelia** (password + passkey/Face ID, TOTP as fallback).
 - **Single sign-on (OpenID Connect)** into Grafana, Proxmox VE, Proxmox Backup Server, Wiki.js and Immich. Every app keeps a local **break-glass** login, reachable only from inside.
 - **Secrets never in Git or the wiki:** files with `600` permissions, `*_FILE` environment variables, hashed OIDC client secrets. CI runs **gitleaks** on every push.
 - **[Security Command](https://github.com/shelinwalace/security-command)** (own repository): one console for the security state of every machine. It can patch, snapshot, block and quarantine, but only with a passkey or one-time code checked on the host. It also runs threat levels, honeypots, canary tokens, the decoy above and a TV wall. Version 13 adds an iPhone Home Screen app, hardware and fan control over in-band IPMI, safe host restart/shutdown, and "Welcome back" / "Going away" checklists for switching the server off and on.
@@ -103,7 +103,7 @@ Real problems and how they were found and fixed: [docs/lessons-learned.md](docs/
 - [x] Security console with passkey unlock, deception and automated response ([Security Command](https://github.com/shelinwalace/security-command))
 - [x] Central logs (Loki + Alloy) and a dead-man's switch (healthchecks.io)
 - [x] Private local AI on a passed-through GPU (Ollama + Open WebUI, single sign-on)
-- [ ] AI answers grounded in the lab's own docs (RAG with Open WebUI Knowledge)
+- [x] AI answers grounded in the lab's own docs (RAG with Open WebUI Knowledge)
 - [ ] Configuration managed with Ansible from this repo
 - [ ] Local DNS (AdGuard Home on a Raspberry Pi)
 - [ ] k3s cluster with GitOps (Argo CD)

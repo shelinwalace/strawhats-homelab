@@ -39,4 +39,4 @@ The Authelia client and the Traefik route are in [`authelia/configuration.yml`](
 
 ## What testing showed
 
-Small local models are good at common code (Python, bash) and spot made-up functions there, but **invent confident answers for made-up commands in niche tools** (a fake `qm turbo-mode` was "explained" by both models, even with a system prompt telling them not to guess). Next step: ground answers in real documentation with retrieval (RAG).
+Small local models are good at common code (Python, bash) and spot made-up functions there, but **invent confident answers for made-up commands in niche tools** (a fake `qm turbo-mode` was "explained" by both models, even with a system prompt telling them not to guess). **Fixed with retrieval (RAG), 14 Dec 2026:** two Open WebUI knowledge bases (the lab wiki's pages and the Proxmox man pages) and a model preset that must answer from them or say "Not in the docs". The key setting was **function calling: Legacy**: in *Native* mode the 7B model never called the knowledge tool, so the documents were ignored. After the change it answered lab questions with sources and replied "Not in the docs" to the fake command.

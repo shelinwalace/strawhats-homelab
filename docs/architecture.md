@@ -31,7 +31,7 @@ sequenceDiagram
     T->>A: forward-auth: is this person logged in?
     alt no session
         A-->>T: 302 to auth.lab…
-        T-->>B: login page (password + TOTP)
+        T-->>B: login page (password + passkey or TOTP)
         B->>A: credentials + 6-digit code
         A-->>B: session cookie for *.lab
     end

@@ -200,7 +200,7 @@ Every real problem from building STRAWHATS, written the same way each time: **wh
 
 - **What I saw:** PBS reported no pending updates.
 - **Cause:** the enterprise repository returned **401** without a subscription, so `apt update` failed for that repo and nothing new was seen.
-- **Fix:** disabled the enterprise repo, added `pbs-no-subscription`; 159 updates became visible. They're planned for a home visit outside 01:00–09:00 after a snapshot (KI-36).
+- **Fix:** disabled the enterprise repo, added `pbs-no-subscription`; 159 updates became visible. They were installed on 5 Dec 2026 after a ZFS snapshot, outside the backup window (KI-36 closed); later security updates the same way.
 - **Lesson:** "no updates" can be a broken update check. Read `apt update`'s errors, not just its last line.
 
 ---
