@@ -12,6 +12,8 @@
 | pbs | VM 105 | 192.168.0.105 | Proxmox Backup Server |
 | edge | LXC 106 | 192.168.0.106 | Traefik + Authelia |
 | ai | VM 107 | 192.168.0.107 | Ollama + Open WebUI on a passed-through Quadro P4000 (started on demand) |
+| kali | VM 108 | 192.168.0.108 | Kali Linux for security tests of the lab (started for tests, not backed up) |
+| music | LXC 109 | 192.168.0.109 | Navidrome music server; music read-only from the share; own login |
 | backup-server-old | LXC 120 | 192.168.0.120 | Decoy: any connection is an alarm; can't connect out |
 
 Private addresses only; none of them is reachable from the internet.

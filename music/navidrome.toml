@@ -1,0 +1,11 @@
+# LXC 109 /etc/navidrome/navidrome.toml (Navidrome 0.65)
+MusicFolder = "/music"            # bind mount of the share's music dataset, read-only (mp0 ... ro=1)
+DataFolder = "/var/lib/navidrome"
+Address = "0.0.0.0"               # ufw allows 4533 only from the LAN and the tailnet
+Port = 4533
+EnableInsightsCollector = false
+EnableSharing = false
+LogLevel = "info"
+
+[Scanner]
+Schedule = "@every 1h"            # safety net; the folder watcher picks up new files within seconds

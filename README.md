@@ -26,12 +26,14 @@ More diagrams (request flow, backup flow, alert flow): [docs/architecture.md](do
 | **LXC 104 `docs-automation`** | Inventory + docs publishing | Generates an infrastructure inventory from the Proxmox API; small web tool to publish docs |
 | **VM 105 `pbs`** | Proxmox Backup Server | Nightly backups, verification, retention 7d/4w/6m; encrypted sync to Backblaze B2 |
 | **VM 107 `ai`** | Local AI (on demand) | NVIDIA Quadro P4000 passed through (VFIO); Ollama + Open WebUI; behind Authelia with OIDC single sign-on; host firewall allows only the reverse proxy. Details: [ai/](ai/) |
+| **VM 108 `kali`** | Security testing (on demand) | Kali Linux for testing the lab's own defences: scans must trip the honeypots, the decoy and Security Command. Image checked against Kali's signing key; off between tests, not backed up |
+| **LXC 109 `music`** | Music streaming | Navidrome with an Apple Music-style iPhone app and offline downloads. Music mounted read-only from the share; own login (apps can't do SSO), reachable only from the LAN and Tailscale |
 | **LXC 120 `backup-server-old`** | Decoy | Looks like a forgotten backup server; any touch is an alarm. Can't connect out |
 
 ## Security model
 
 - **Nothing listens on the internet.** No port forwarding, no DMZ. Remote access is **Tailscale** only; the single public endpoint (push notifications) goes out through a **Cloudflare Tunnel** and needs a token.
-- **One front door:** every web UI sits behind **Traefik** (valid TLS, LAN/VPN allow-list, security headers) and **Authelia** (password + passkey/Face ID, TOTP as fallback).
+- **One front door:** every web UI sits behind **Traefik** (valid TLS, LAN/VPN allow-list, security headers) and **Authelia** (password + passkey/Face ID, TOTP as fallback). One deliberate exception: the music server, because music apps log in to its API directly; it keeps the LAN/VPN allow-list, its own rate-limited login and a container firewall.
 - **Single sign-on (OpenID Connect)** into Grafana, Proxmox VE, Proxmox Backup Server, Wiki.js and Immich. Every app keeps a local **break-glass** login, reachable only from inside.
 - **Secrets never in Git or the wiki:** files with `600` permissions, `*_FILE` environment variables, hashed OIDC client secrets. CI runs **gitleaks** on every push.
 - **[Security Command](https://github.com/shelinwalace/security-command)** (own repository): one console for the security state of every machine. It can patch, snapshot, block and quarantine, but only with a passkey or one-time code checked on the host. It also runs threat levels, honeypots, canary tokens, the decoy above and a TV wall. Version 13 adds an iPhone Home Screen app, hardware and fan control over in-band IPMI, safe host restart/shutdown, and "Welcome back" / "Going away" checklists for switching the server off and on.
@@ -83,6 +85,7 @@ Backup age, verification state and off-site freshness are exported to Prometheus
 ├── authelia/              configuration (secrets redacted)
 ├── systemd/               units and drop-ins (failure notifications, wait-for-PBS, …)
 ├── ai/                    local AI VM: GPU passthrough, Ollama, Open WebUI with SSO
+├── music/                 Navidrome music server (config, access design)
 ├── security/              guest firewall scripts; Security Command moved to its own repository
 ├── scripts/
 │   ├── exporters/         Prometheus textfile exporters (ZFS, NVMe, backups, IPMI)
@@ -104,6 +107,8 @@ Real problems and how they were found and fixed: [docs/lessons-learned.md](docs/
 - [x] Central logs (Loki + Alloy) and a dead-man's switch (healthchecks.io)
 - [x] Private local AI on a passed-through GPU (Ollama + Open WebUI, single sign-on)
 - [x] AI answers grounded in the lab's own docs (RAG with Open WebUI Knowledge)
+- [x] Self-hosted music with an offline iPhone app (Navidrome)
+- [ ] Security testing of the lab from a Kali VM (VM built; first tests next)
 - [ ] Configuration managed with Ansible from this repo
 - [ ] Local DNS (AdGuard Home on a Raspberry Pi)
 - [ ] k3s cluster with GitOps (Argo CD)

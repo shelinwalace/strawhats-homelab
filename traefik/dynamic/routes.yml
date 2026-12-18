@@ -36,6 +36,7 @@ http:
     wiki:    { rule: "Host(`wiki.lab.devopscorp.co.uk`)",    entryPoints: [websecure], service: wiki,    middlewares: [lan-only, authelia, secure-headers] }
     security: { rule: "Host(`security.lab.devopscorp.co.uk`)", entryPoints: [websecure], service: security, middlewares: [lan-only, authelia, secure-headers] }
     ai:       { rule: "Host(`ai.lab.devopscorp.co.uk`)",       entryPoints: [websecure], service: ai,       middlewares: [lan-only, authelia, secure-headers] }
+    music:    { rule: "Host(`music.lab.devopscorp.co.uk`)",    entryPoints: [websecure], service: music,    middlewares: [lan-only, secure-headers] }   # no authelia: phone apps log in to Navidrome directly
   services:
     authelia: { loadBalancer: { servers: [{ url: "http://127.0.0.1:9091" }] } }
     wikipush: { loadBalancer: { servers: [{ url: "https://192.168.0.104:8443" }], serversTransport: selfsigned } }
@@ -46,3 +47,4 @@ http:
     wiki:    { loadBalancer: { servers: [{ url: "https://192.168.0.103" }], serversTransport: selfsigned, passHostHeader: true } }
     security: { loadBalancer: { servers: [{ url: "http://192.168.0.101:8090" }] } }
     ai:       { loadBalancer: { servers: [{ url: "http://192.168.0.107:8080" }] } }
+    music:    { loadBalancer: { servers: [{ url: "http://192.168.0.109:4533" }] } }
